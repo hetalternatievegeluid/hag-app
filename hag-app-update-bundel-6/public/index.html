@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Het Alternatieve Geluid</title>
+<meta name="description" content="Voor wie verder kijkt dan de krantenkop.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Het Alternatieve Geluid">
+<meta property="og:title" content="Het Alternatieve Geluid – de app">
+<meta property="og:description" content="Geopolitieke analyse, live nieuws uit bronnen wereldwijd, bronvergelijking, een interactieve wereldbol en de agenda van toppen en onderhandelingen.">
+<meta property="og:url" content="https://app.hetalternatievegeluid.nl/">
+<meta property="og:image" content="https://app.hetalternatievegeluid.nl/icons/deel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://app.hetalternatievegeluid.nl/">
+<meta name="theme-color" content="#16171C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HAG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F2F3; --surface:#FFFFFF; --ink:#16171C; --muted:#5D5F68; --line:#D9DADE;
+  --accent:#C62A21; --accent-soft:#FBE7E5; --focus:#C62A21; --bar:#16171C; --bar-ink:#FFFFFF;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171C; --surface:#1F2027; --ink:#F2F2F3; --muted:#A3A5AE; --line:#2D2F38;
+    --accent:#E8463B; --accent-soft:#2F1B1B; --focus:#E8463B; --bar:#0C0D10; --bar-ink:#FFFFFF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171C; --surface:#1F2027; --ink:#F2F2F3; --muted:#A3A5AE; --line:#2D2F38;
+  --accent:#E8463B; --accent-soft:#2F1B1B; --focus:#E8463B; --bar:#0C0D10; --bar-ink:#FFFFFF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{background:var(--bar);color:var(--bar-ink);border-bottom:3px solid var(--accent)}
+.bar .brand{padding:12px 0}
+.brand a.home{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bar-ink)}
+.brand img{width:40px;height:40px;flex:none}
+.brand p{color:#B9BBC3}
+.tools{padding-top:12px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 10px}
+.brand h1{font-family:var(--serif);font-weight:700;font-size:1.35rem;letter-spacing:-.01em;margin:0}
+.brand h1 a{text-decoration:none}
+.brand p{margin:0;color:var(--muted);font-size:.82rem}
+.tools{display:flex;gap:10px;align-items:center;padding-bottom:12px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.95rem;padding:9px 0;min-width:0}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none}
+.search:focus-within{border-color:var(--focus)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-size:.9rem;font-weight:500;padding:6px 12px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tab .n{font-size:.75rem;opacity:.7;margin-left:4px}
+
+/* hero */
+.hero{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.hero .cat{background:var(--accent);color:#fff;padding:3px 10px;border-radius:999px}
+.hero .meta{color:var(--muted);font-size:.85rem;margin:0 0 14px}
+.hero h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.hero h2 a{text-decoration:none}
+.hero h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.hero .lead{font-family:var(--serif);font-weight:600;font-size:1.18rem;line-height:1.6;margin:0 0 20px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:.92rem;padding:10px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+/* timeline list */
+.month{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--muted);margin:30px 0 6px;padding-left:76px}
+ol.feed{list-style:none;margin:0;padding:0;position:relative}
+ol.feed::before{content:"";position:absolute;left:61px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.item{display:grid;grid-template-columns:52px 1fr;gap:24px;padding:14px 0;position:relative}
+.item::before{content:"";position:absolute;left:58px;top:24px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1.5px solid var(--muted)}
+.item.saved::before{background:var(--accent);border-color:var(--accent)}
+.item time{text-align:right;font-size:.8rem;line-height:1.25;color:var(--muted);padding-top:4px}
+.item time b{display:block;font-family:var(--serif);font-size:1.45rem;font-weight:600;color:var(--ink);line-height:1}
+.cat{display:inline-block;font-size:.76rem;font-weight:600;color:var(--accent);margin-bottom:3px}
+.series{font-size:.76rem;color:var(--muted);font-weight:500}
+.item h3{font-family:var(--serif);font-weight:600;font-size:1.28rem;line-height:1.22;margin:0 0 6px;letter-spacing:-.01em}
+.item h3 a{text-decoration:none}
+.item h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.item p{margin:0;color:var(--muted);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:64ch}
+.empty{padding:48px 0;text-align:center;color:var(--muted)}
+.empty strong{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--ink);margin-bottom:6px}
+
+/* reader */
+.reader{padding:22px 0 60px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;padding:6px 0;margin-bottom:22px}
+.reader .meta{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.reader .meta .cat{margin:0 8px 0 0}
+.reader h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,6.5vw,3rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 22px}
+.seriesnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted);margin:0 0 26px}
+.seriesnav a{padding:4px 11px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.seriesnav a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.reader .lead{font-family:var(--serif);font-weight:600;font-size:1.22rem;line-height:1.62;margin:0 0 30px;max-width:64ch}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;font-size:.9rem;margin:0 0 26px;max-width:64ch}
+.note p{margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.body{font-family:var(--serif);font-size:1.12rem;line-height:1.7;max-width:64ch;overflow-wrap:break-word}
+.body p{margin:0 0 1.1em}
+.body h2,.body h3,.body h4{font-family:var(--serif);font-weight:700;line-height:1.25;margin:1.7em 0 .5em}
+.body h2{font-size:1.45rem}.body h3{font-size:1.2rem}
+.body img{max-width:100%;height:auto;border-radius:4px;display:block;margin:1.2em 0}
+.body figure{margin:1.4em 0}.body figcaption{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.body a{color:var(--accent)}
+.body blockquote{border-left:3px solid var(--accent);margin:1.3em 0;padding:.1em 0 .1em 1em}
+.body ul,.body ol{padding-left:1.3em}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.headlines{margin:14px 0 6px}
+.headlines .htkop h3{font-family:var(--serif);font-size:1.3rem;margin:0}
+.hlkaart{display:flex;gap:12px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.hlkaart:hover strong{text-decoration:underline}
+.hlbeeld{flex:none;width:110px;background:var(--line)}
+.hlbeeld img{width:100%;height:100%;object-fit:cover;display:block}
+.hltekst{display:flex;flex-direction:column;gap:4px;padding:10px 12px 10px 0;min-width:0}
+.hlkaart:not(:has(.hlbeeld)) .hltekst{padding-left:12px}
+.hltekst strong{font-family:var(--serif);font-size:1.05rem;line-height:1.3}
+.hltekst .nmeta{font-size:.74rem}
+.hlkaart.groot{flex-direction:column;gap:0;border-top:4px solid var(--accent)}
+.hlkaart.groot .hlbeeld{width:100%;aspect-ratio:16/9}
+.hlkaart.groot .hltekst{padding:12px 14px}
+.hlkaart.groot strong{font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.2}
+.hlgrid{display:grid;gap:0 12px}
+@media (min-width:700px){.hlgrid{grid-template-columns:repeat(2,1fr)}}
+.vorigeweek{border-left-color:var(--ink)}
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:12px 0}
+.vgrid.klein{grid-template-columns:repeat(2,1fr)}
+.vkaart{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.vbeeld{position:relative;display:block;width:100%;aspect-ratio:9/16;max-height:420px;border:0;padding:0;background:#000;cursor:pointer}
+.vbeeld img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.2rem;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
+.vspeler{aspect-ratio:9/16;max-height:640px;background:#000}
+.vspeler iframe{width:100%;height:100%;border:0;display:block}
+.vtekst{padding:8px 10px}
+.vtekst .xtekst{font-size:.95rem;margin:0 0 4px}
+.vtekst a{color:var(--accent)}
+.vkaart.klein .vtekst .xtekst{font-size:.86rem}
+.clegenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin:2px 0 6px}
+.clegenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.schipicoon{color:#4FA3FF;font-size:.8rem;margin-right:5px;-webkit-text-stroke:.5px #08223F}
+.schipicoon.groot{font-size:1.8rem;margin:0}
+.conflictbol canvas{touch-action:none}
+.cinfo{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--sk,#4FA3FF);border-radius:0 0 10px 10px;padding:14px 16px;margin:8px 0 18px;scroll-margin-top:150px}
+.cinfokop{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.cinfokop h3{font-family:var(--serif);font-size:1.45rem;line-height:1.15;margin:2px 0 8px}
+.sluitinfo{background:none;border:0;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+.cbadge{display:inline-block;background:var(--sk);color:#fff;font-weight:700;font-size:.7rem;border-radius:4px;padding:1px 7px;text-transform:uppercase;letter-spacing:.03em;margin-right:6px}
+.cpartijen{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.cpartijen span{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.cpartijen i{width:10px;height:10px;border-radius:50%}
+.cdeel{border-left:4px solid var(--dk);padding:2px 0 2px 12px;margin:14px 0}
+.cdeel h4{font-family:var(--sans);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--dk);margin:0 0 4px}
+.cdeel > p{margin:0;font-family:var(--serif);font-size:1.03rem;line-height:1.6;max-width:66ch}
+.cdeel .fmeta{margin-top:6px}
+ul.cschepen{list-style:none;margin:0;padding:0}
+ul.cschepen button{background:none;border:0;padding:4px 0;font:inherit;font-size:.9rem;color:var(--ink);text-align:left;cursor:pointer}
+ul.cschepen button:hover{text-decoration:underline}
+.cbronnen a{color:var(--accent)}
+.contblok{margin-top:18px}
+.contkop{font-family:var(--serif);font-size:1.2rem;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.contkop .n{font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:400}
+.ckaarten{display:grid;gap:8px}
+@media (min-width:640px){.ckaarten{grid-template-columns:repeat(2,1fr)}}
+.ckaart{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sk);border-radius:6px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.ckaart.actief{box-shadow:inset 0 0 0 2px var(--sk)}
+.ckaart strong{font-family:var(--serif);font-size:1.05rem;line-height:1.25}
+.cstatus{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--sk)}
+.cstatus i{width:8px;height:8px;border-radius:50%;background:var(--sk)}
+.ckort{font-size:.82rem;color:var(--muted);line-height:1.4}
+.htkort{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0 6px}
+.htkop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.htkop h3{font-family:var(--serif);font-size:1.12rem;margin:0}
+ol.htlijst{list-style:none;margin:6px 0 0;padding:0}
+.htitem{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.htitem:last-child{border-bottom:0}
+.htnr{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1;color:var(--accent);text-align:center}
+.httitel{font-family:var(--serif);font-weight:600;font-size:1.05rem;line-height:1.3;color:var(--ink);text-decoration:none;display:block}
+.httitel:hover{text-decoration:underline}
+.htlijst.groot .httitel{font-size:1.2rem}
+.htlijst.groot .htnr{font-size:1.9rem}
+.htinhoud .nmeta{margin-top:4px;font-size:.78rem}
+.pstippen{display:inline-flex;gap:3px}
+.pstippen i{width:9px;height:9px;border-radius:50%;background:var(--pk)}
+.htdetail{margin-top:6px}
+.htdetail summary{font-size:.84rem;color:var(--accent);cursor:pointer;font-weight:600}
+.htdetail ul{list-style:none;margin:6px 0 0;padding:0}
+.htdetail li{font-size:.88rem;padding:6px 0;border-top:1px solid var(--line);line-height:1.35}
+.htdetail li a{color:var(--ink)}
+.htchips{margin-top:0}
+.htinhoud .uitgelichtlabel{display:inline-block;margin-bottom:3px}
+.persp{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.03em}
+.persp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pk)}
+.perspbalk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -20px 10px;padding:4px 20px 8px;border-bottom:1px solid var(--line)}
+.perspbalk::-webkit-scrollbar{display:none}
+.pchip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.82rem;padding:5px 11px;border-radius:999px;cursor:pointer}
+.pchip i{width:9px;height:9px;border-radius:50%;background:var(--pk)}
+.pchip .n{font-size:.72rem;color:var(--muted)}
+.pchip[aria-pressed="true"]{border-color:var(--pk,var(--ink));box-shadow:inset 0 0 0 1px var(--pk,var(--ink));font-weight:600}
+.pkolommen{display:grid;gap:12px;margin-top:12px}
+@media (min-width:700px){.pkolommen{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.pkolommen{grid-template-columns:repeat(3,1fr)}}
+.pkolom{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pk);border-radius:0 0 8px 8px;padding:12px}
+.pkolom h3{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.08rem;margin:0 0 6px}
+.pkolom h3 i{width:10px;height:10px;border-radius:50%;background:var(--pk)}
+.pkolom h3 .n{font-family:var(--sans);font-size:.75rem;color:var(--muted);font-weight:400}
+.pkolom ul{list-style:none;margin:0 0 8px;padding:0}
+.pkolom li{padding:8px 0;border-bottom:1px solid var(--line)}
+.pkolom li:last-child{border-bottom:0}
+.pkolom li .nmeta{font-size:.74rem}
+.pkolom li a{display:block;font-family:var(--serif);font-size:.98rem;line-height:1.3;color:var(--ink);text-decoration:none;margin-top:2px}
+.pkolom li a:hover{text-decoration:underline}
+.terug{flex:none;background:none;border:0;color:#fff;width:36px;height:36px;margin-left:-8px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.terug:hover{background:rgba(255,255,255,.1)}
+@media (max-width:440px){.brand h1{font-size:1.1rem}.brand .home img{width:32px;height:32px}}
+.reader > .back,.dhead > .back,.dhead .back{display:none!important}
+.xpost{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0}
+.xpost.compact{padding:10px 12px;margin:8px 0}
+.xkop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.xkop img{border-radius:50%}
+.xlabel{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.xtekst{white-space:pre-wrap;font-family:var(--serif);font-size:1.05rem;line-height:1.5;margin:4px 0 8px}
+.xorig{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;white-space:pre-wrap;font-size:.95rem}
+.xauteur{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.xauteur b{color:var(--ink)}
+.xvoet{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.xvoet a{font-size:.85rem;color:var(--accent)}
+.xembed:not(:empty){margin-top:10px}
+.xblok{margin:14px 0}
+.xblok h3{font-family:var(--serif);font-size:1.05rem;margin:0 0 4px}
+.agnieuws{margin:8px 0 2px;display:grid;gap:4px}
+.agnieuws a{display:block;font-size:.86rem;color:var(--ink);text-decoration:none;border-left:2px solid var(--line);padding-left:8px}
+.agnieuws a:hover{border-left-color:var(--accent)}
+.signalen{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
+.hagmini{vertical-align:-2px;margin-right:5px;border-radius:50%}
+.hagblok{margin:18px 0;padding:14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--surface)}
+.hagblok h3{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.08rem;margin:0 0 10px}
+.hagblok h3 img{border-radius:50%}
+.hagkaarten{display:grid;gap:10px}
+@media (min-width:640px){.hagkaarten{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.hagkaart{display:flex;gap:10px;text-decoration:none;color:var(--ink);align-items:flex-start}
+.hagkaart img{width:72px;height:72px;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
+.hktekst{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hktekst strong{font-family:var(--serif);font-size:1rem;line-height:1.25}
+.hagkaart:hover strong{text-decoration:underline}
+.uitgelichtlabel{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:3px;padding:0 5px;align-self:flex-start}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:20px 0 4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.filterkop{flex-basis:100%;margin:0;display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:600;font-size:1.05rem}
+.filterkop img{border-radius:50%}
+.filters label{display:flex;flex-direction:column;font-size:.75rem;color:var(--muted);gap:3px}
+.filters select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:160px}
+mark.framing{background:transparent;color:inherit;border-bottom:2px dotted var(--accent);cursor:help;padding:0}
+mark.framing.voorbeeld{cursor:default}
+mark.framing:focus{outline:2px solid var(--accent);outline-offset:1px}
+.framingcheck{margin:14px 0 6px}
+ul.framinglijst{list-style:none;margin:0;padding:0}
+ul.framinglijst li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.framingterm{background:none;border:0;border-bottom:2px dotted var(--accent);font:inherit;font-weight:700;color:var(--ink);padding:0;cursor:help}
+.framingkampen{display:flex;flex-wrap:wrap;gap:4px}
+.fk{font-size:.76rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.fk b{color:var(--ink)}
+.fk.staat{border-color:var(--accent)}
+.fk small{font-size:.7rem}
+#uitlegpop{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);max-width:min(92vw,520px);background:var(--bar);color:#fff;border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;font-size:.9rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+#uitlegpop.zichtbaar{opacity:1;transform:translate(-50%,0)}
+.landover{position:relative;margin:-10px 0 20px}
+.landover a{color:#fff;font-size:.88rem;text-underline-offset:3px}
+.overkop{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.overkop img{flex:none}
+.overkop h1{margin:0}
+.videokaart{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0 18px;font-family:var(--sans)}
+.videobeeld{position:relative;flex:none;width:160px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.videobeeld img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;background:rgba(0,0,0,.25)}
+.videotekst{display:flex;flex-direction:column;gap:3px;font-size:.9rem}
+.videotekst span{color:var(--muted);font-size:.82rem}
+.overlinks{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--sans);font-weight:600}
+.beursmodus .pct.up{color:#2E7D5B}
+.beursmodus .pct.down{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .beursmodus .pct.up{color:#4CC38A}:root:not([data-theme="light"]) .beursmodus .pct.down{color:var(--accent)}}
+.indexen{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;margin:16px 0 4px;color:var(--muted)}
+.indexen b{color:var(--ink)}
+.koersen{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media (min-width:640px){.koersen{grid-template-columns:repeat(4,1fr)}}
+.koers{display:grid;grid-template-columns:1fr auto;grid-template-areas:"naam sym" "koers koers" "pct pct" "spark spark";gap:2px 6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.koers.actief{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.knaam{grid-area:naam;font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ksym{grid-area:sym;font-size:.7rem;color:var(--muted);align-self:center}
+.koers .kkoers{grid-area:koers;font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.kpct{grid-area:pct;font-size:.8rem}
+.kpct small{color:var(--muted)}
+.spark{grid-area:spark;width:100%;height:34px;margin-top:4px}
+.koersdetail{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:6px 0 10px;scroll-margin-top:140px}
+.kdkop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kdkop h3{font-family:var(--serif);font-size:1.35rem;margin:0}
+.kdkop .kkoers{font-size:1.3rem;font-weight:600;font-variant-numeric:tabular-nums}
+.chips.modus{margin-bottom:0}
+.vgl{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin:14px 0}
+.vgl h3{font-family:var(--serif);font-size:1.2rem;line-height:1.25;margin:6px 0 10px}
+.vglgroepen{display:grid;gap:12px}
+@media (min-width:700px){.vglgroepen{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.vglgroep{border-top:3px solid var(--line);padding-top:6px}
+.vglgroep.west{border-top-color:var(--ink)}
+.vglgroep.staat{border-top-color:var(--accent)}
+.vglkop{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}
+.vglitem{display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.vglitem:last-child{border-bottom:0}
+.vgltitel{display:block;font-family:var(--serif);font-size:1rem;line-height:1.3;margin-top:3px}
+.vglitem:hover .vgltitel{text-decoration:underline}
+.zoekblok{margin-top:8px}
+.zoekblok .daykop .n{font-style:normal;font-size:.8rem}
+ul.zoeklijst{list-style:none;margin:0;padding:0}
+ul.zoeklijst li a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+ul.zoeklijst strong{display:block;font-family:var(--serif);font-size:1.08rem;margin-top:2px}
+.installbalk{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:18px}
+.installbalk img{border-radius:10px;flex:none}
+.installbalk div{flex:1;min-width:0;display:flex;flex-direction:column}
+.installbalk strong{font-size:.95rem}
+.installbalk span{font-size:.8rem;color:var(--muted)}
+.installbalk .sluit{background:none;border:0;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;padding:0 4px}
+ol.stappen{padding-left:1.3em;max-width:60ch}
+ol.stappen li{margin:6px 0}
+.flinks{display:flex;gap:16px;flex-wrap:wrap}
+.flinks a{color:var(--muted)}
+.privacy-pagina .body{font-size:1.02rem}
+.landing{margin:0 calc(50% - 50vw);padding:44px 20px 38px;background:var(--bar);color:#fff;text-align:center;position:relative;overflow:hidden;border-bottom:3px solid var(--accent)}
+.landing::before{content:"";position:absolute;left:50%;top:50%;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,255,255,.05);box-shadow:0 0 0 90px rgba(255,255,255,.015),0 0 0 180px rgba(255,255,255,.012);pointer-events:none}
+.landlogo{width:clamp(120px,32vw,160px);height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45));position:relative}
+.landing h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.02em;line-height:1.05;margin:0 0 10px;position:relative}
+.landtag{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,3.4vw,1.3rem);color:#D9DAE0;margin:0 0 8px;position:relative}
+.landvisie{color:#A9ACB6;font-size:.92rem;margin:0 auto 22px;max-width:44ch;position:relative}
+.landcijfers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:relative}
+.landcijfers span{border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:.82rem;color:#C9CBD2}
+.landcijfers b{color:#fff;font-variant-numeric:tabular-nums}
+.nu{padding:22px 0 4px}
+.nukop{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.15rem;margin:0 0 10px}
+.nuflits{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:var(--ink)}
+.nuflits strong{font-family:var(--serif);font-size:1.15rem;line-height:1.25}
+.nuflits>span:last-child{font-size:.86rem;color:var(--muted)}
+.tegels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px 0 6px}
+@media (min-width:640px){.tegels{grid-template-columns:repeat(3,1fr)}}
+.tegel{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;text-decoration:none;min-height:150px;transition:border-color .15s,transform .15s}
+.tegel:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tegel.breed{grid-column:1 / -1}
+.tegel.klein{min-height:0;flex-direction:row;align-items:center;gap:12px}
+.tegel.klein .tuitleg{margin-left:4px}
+.ticoon{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ttitel{font-family:var(--serif);font-weight:700;font-size:1.15rem}
+.ttitel.groot{font-size:clamp(1.3rem,4.5vw,1.7rem);line-height:1.15}
+.tlive{font-size:.82rem;line-height:1.35;color:var(--ink);background:var(--bg);border-radius:4px;padding:5px 8px;width:100%}
+.tlive .pct{font-size:.78rem}
+.tuitleg{font-size:.82rem;color:var(--muted);line-height:1.4}
+.tegel.uitgelicht{flex-direction:row;padding:0;overflow:hidden;min-height:0}
+.tegel.uitgelicht img{width:38%;max-width:260px;object-fit:cover;flex:none}
+.tinhoud{display:flex;flex-direction:column;gap:6px;padding:16px}
+@media (max-width:520px){.tegel.uitgelicht{flex-direction:column}.tegel.uitgelicht img{width:100%;max-width:none;aspect-ratio:16/9}}
+.bel{margin-left:auto;color:#fff;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%}
+.bel:hover{background:rgba(255,255,255,.1)}
+.brand p{margin-left:auto}
+.brand p + .bel{margin-left:12px}
+@media (max-width:520px){.brand .bel{margin-left:auto}}
+ul.aglist{list-style:none;margin:0;padding:0}
+.agitem{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.agitem:last-child{border-bottom:0}
+.agdag{text-align:center;border:1px solid var(--line);border-radius:6px;padding:6px 0;background:var(--surface);align-self:start}
+.agdag b{display:block;font-family:var(--serif);font-size:1.4rem;line-height:1}
+.agdag span{font-size:.72rem;color:var(--muted);text-transform:uppercase}
+.aginhoud strong{display:block;font-family:var(--serif);font-size:1.15rem;line-height:1.25;margin-top:2px}
+.aginhoud p{margin:6px 0 0;max-width:64ch;font-size:.93rem}
+.aginhoud p.ubron{font-size:.8rem;color:var(--muted)}
+.aginhoud p.ubron a{color:var(--accent)}
+.agstatus{font-size:.7rem;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.st-officieel .agstatus{background:var(--ink);color:var(--bg)}
+.st-deels .agstatus{border:1px solid var(--accent);color:var(--accent)}
+.st-speculatie .agstatus{border:1px dashed var(--muted);color:var(--muted)}
+.st-speculatie .aginhoud strong{font-style:italic}
+.agaftel{margin-left:auto;font-weight:600;color:var(--ink)}
+ul.aguitleg{list-style:none;padding:0;margin:10px 0 0;font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+.onderwerpen{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px}
+.onderwerpen legend{margin:0 0 6px;padding:0}
+.rform .onderwerpen label{display:flex;align-items:center;gap:10px;font-weight:500;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.rform .onderwerpen input{width:18px;height:18px;flex:none;padding:0;accent-color:var(--accent)}
+.voorlees{display:flex;gap:8px;align-items:center;margin:0 0 22px}
+.btn.small{padding:6px 12px;font-size:.84rem}
+.snelheid{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;font:inherit;font-size:.8rem;padding:5px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ticker{display:flex;align-items:stretch;background:var(--bar);color:#E9EAEE;border-bottom:1px solid #000;font-size:.86rem;height:34px;overflow:hidden}
+.tlabel{flex:none;display:flex;align-items:center;background:var(--accent);color:#fff;font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:0 12px}
+.tvenster{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.tband{display:inline-flex;align-items:center;height:34px;white-space:nowrap;animation:tick 120s linear infinite;will-change:transform}
+.tkopie{display:inline-flex;align-items:center}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .tband,.ticker:focus-within .tband,.ticker.gepauzeerd .tband{animation-play-state:paused}
+.titem{color:#E9EAEE;text-decoration:none;padding:0 4px}
+.titem b{font-weight:700;color:#fff;margin-right:4px}
+.titem.flits b{color:#fff;background:var(--accent);border-radius:3px;padding:0 5px;text-transform:uppercase;font-size:.72rem;letter-spacing:.04em}
+.titem:hover{text-decoration:underline}
+.tsep{color:var(--accent);padding:0 10px}
+.tpauze{flex:none;background:none;border:0;border-left:1px solid #2D2F38;color:#9EA1AB;width:36px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tpauze[aria-pressed="true"]{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){
+  .tband{animation:none}
+  .tvenster{overflow-x:auto;scrollbar-width:none;mask-image:none;-webkit-mask-image:none}
+  .tkopie{display:none}
+  .tpauze{display:none}
+}
+.stand{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;margin:18px 0 0}
+.stand p{font-family:var(--serif);font-size:1.12rem;line-height:1.5;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0 6px}
+.kpi{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.ksoort{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.ksoort .ind{color:var(--accent)}
+.kpi strong{font-family:var(--serif);font-size:1rem;line-height:1.2}
+.kwaarde{font-size:1.45rem;font-weight:600;font-variant-numeric:tabular-nums}
+.kwaarde small,.kver small{font-size:.75rem;color:var(--muted);font-weight:400}
+.kver{font-size:.85rem;display:flex;gap:4px;align-items:baseline;flex-wrap:wrap}
+.pct{font-weight:700;font-variant-numeric:tabular-nums}
+.pct.up{color:var(--accent)}
+.pct.down{color:#2E7D5B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pct.down{color:#4CC38A}}
+.grafiek{margin:6px 0 2px;min-height:220px}
+.grafiek svg{display:block;touch-action:pan-y}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.legenda i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.bew{border-top:1px solid var(--line);padding:14px 0;transition:background .4s}
+.bew.flash{background:var(--accent-soft)}
+.bew .nmeta{font-size:.85rem}
+.duiding{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:8px 0}
+.duiding p{margin:2px 0 0;font-family:var(--serif);font-size:1.02rem}
+.newslist.compact .news{padding:8px 0}
+.newslist.compact .ntitle{font-size:.98rem}
+.opbouw{margin:26px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.opbouw summary{font-family:var(--serif);font-weight:600;font-size:1.1rem;cursor:pointer}
+.opbouw p{max-width:64ch;line-height:1.6}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.rcard{display:flex;flex-direction:column;gap:5px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 6px 6px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.rcard:hover{border-color:var(--accent)}
+.rcard strong{font-family:var(--serif);font-size:1.15rem}
+.romschr{font-size:.85rem;color:var(--muted)}
+.redlbl{font-size:.7rem;font-weight:700;background:var(--accent);color:#fff;border-radius:4px;padding:0 6px}
+ul.rlist li.isred{border-left:3px solid var(--accent);padding-left:12px}
+ul.rlist li.flash{background:var(--accent-soft)}
+ul.rlist li{transition:background .4s}
+.macties{margin-left:auto;display:flex;gap:10px}
+.antw{background:none;border:0;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;padding:0}
+.macties .meld{margin-left:0}
+.citaat{display:block;width:100%;text-align:left;background:var(--bg);border:0;border-left:3px solid var(--line);border-radius:0 4px 4px 0;padding:6px 10px;margin:6px 0 2px;font:inherit;font-size:.84rem;color:var(--muted);cursor:pointer}
+.citaat b{color:var(--ink)}
+#antwoordbalk{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-left:3px solid var(--accent);padding:8px 10px;margin:10px 0 0;font-size:.86rem}
+.heroimg{display:block;margin:0 0 18px;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:var(--line)}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.irow{display:flex;gap:14px;align-items:flex-start}
+.irow>div{flex:1;min-width:0}
+.thumb{flex:none;width:92px;height:92px;border-radius:6px;overflow:hidden;background:var(--line);margin-top:4px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:520px){.thumb{width:72px;height:72px}}
+.readimg{margin:0 0 26px}
+.readimg img{width:100%;max-height:440px;object-fit:cover;border-radius:8px;display:block}
+.news.heeftbeeld{display:grid;grid-template-columns:1fr 76px;column-gap:12px}
+.news.heeftbeeld>*{grid-column:1}
+.nthumb{grid-column:2!important;grid-row:1 / span 4;width:76px;height:76px;object-fit:cover;border-radius:6px;background:var(--line)}
+.nplaats{display:inline-block;margin-top:4px;font-size:.74rem;color:var(--muted)}
+.nplaats::before{content:"● ";color:var(--accent)}
+.periode{margin-top:0}
+.bolvak{position:relative;display:flex;justify-content:center;margin:10px 0 6px}
+.bolvak canvas{cursor:grab;max-width:100%;touch-action:none}
+.bolvak canvas:active{cursor:grabbing}
+.bolstatus{position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--muted);font-size:.9rem;margin:0;pointer-events:none}
+.plekchips{display:flex;gap:6px;flex-wrap:wrap}
+.plekchips .n{font-size:.75rem;opacity:.7;margin-left:2px}
+.flitsen{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.flitsen h2{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:1.15rem;margin:0 0 12px}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent)}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,42,33,.55)}70%{box-shadow:0 0 0 9px rgba(198,42,33,0)}100%{box-shadow:0 0 0 0 rgba(198,42,33,0)}}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fcard{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.fcard:hover{border-color:var(--accent)}
+.fcard strong{font-family:var(--serif);font-size:1.12rem;line-height:1.25}
+.ftag{font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--accent);text-transform:uppercase}
+.flast{font-size:.86rem;color:var(--ink)}
+.flast b{font-variant-numeric:tabular-nums;margin-right:4px}
+.fmeta{font-size:.78rem;color:var(--muted)}
+.flits h2.kop{font-family:var(--serif);font-size:1.35rem;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.aanleiding{font-size:.9rem;color:var(--muted)}
+.aanleiding a,.ubron a{color:var(--accent)}
+ol.tijdlijn{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+ol.tijdlijn li{position:relative;padding:0 0 20px 6px}
+ol.tijdlijn li::before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+ol.tijdlijn p{margin:4px 0 0;font-family:var(--serif);font-size:1.06rem;line-height:1.55;max-width:64ch}
+ol.tijdlijn p.ubron{font-family:var(--sans);font-size:.82rem;color:var(--muted)}
+.ulbl{font-size:.74rem;font-weight:700;border-radius:4px;padding:0 6px}
+.ulbl.bevestigd{background:var(--ink);color:var(--bg)}
+.ulbl.claim{border:1px solid var(--accent);color:var(--accent)}
+.ulbl.onbevestigd{border:1px dashed var(--muted);color:var(--muted)}
+.uitleg{margin-top:4px}
+ul.rlist{list-style:none;margin:0 0 10px;padding:0}
+ul.rlist li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.rlist p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:break-word;max-width:64ch}
+.meld{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:.76rem;cursor:pointer;text-decoration:underline}
+.rform{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:14px}
+.rform label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+.rform input,.rform textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.rform textarea{min-height:100px;resize:vertical}
+.rform .note{margin:12px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.privacy{margin-top:12px;font-size:.78rem}
+.stroomblok{padding:26px 0 10px;border-bottom:1px solid var(--line)}
+.stroomblok h2{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:0 0 4px}
+.stroom-intro{color:var(--muted);font-size:.85rem;margin:0 0 8px;max-width:62ch}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ul.newslist{list-style:none;margin:0;padding:0}
+.news{padding:12px 0;border-bottom:1px solid var(--line)}
+.news:last-child{border-bottom:0}
+.nmeta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:4px}
+.nmeta time{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.nmeta b{color:var(--ink);font-weight:600}
+.lbl{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.lbl.staat{border-color:var(--accent);color:var(--accent)}
+.ntitle{font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.3;text-decoration:none;display:block}
+.ntitle:hover{text-decoration:underline;text-underline-offset:3px}
+.news p{margin:4px 0 0;font-size:.88rem;color:var(--muted);max-width:64ch}
+.daykop{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--muted);margin:24px 0 2px;font-size:1rem}
+.related{margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
+.related h2{font-family:var(--serif);font-weight:600;font-size:1.1rem;margin:0 0 6px}
+.related a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--serif);font-size:1.08rem}
+.related a span{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+
+.dossiers{padding:26px 0 10px;border-bottom:1px solid var(--line)}
+.dossiers h2{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:0 0 12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.dcard{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 6px 6px;padding:12px 14px;cursor:pointer}
+.dcard:hover{border-color:var(--accent)}
+.dcard strong{display:block;font-family:var(--serif);font-size:1.1rem}
+.dcard span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.dcard em{display:block;font-family:var(--serif);font-style:normal;font-size:.95rem;line-height:1.35;margin-top:8px}
+.dhead{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.dhead .back{margin-bottom:12px}
+.dhead h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,5.5vw,2.4rem);letter-spacing:-.02em;margin:0 0 6px}
+.dhead p{margin:0;color:var(--muted);font-size:.9rem}
+.dhead .actions{margin-top:14px}
+footer{color:var(--muted);font-size:.85rem;padding:36px 20px 44px;border-top:1px solid var(--line);margin-top:40px}
+footer .vision{font-family:var(--serif);font-size:1.08rem;line-height:1.5;color:var(--ink);max-width:52ch;margin:0 0 16px}
+footer .social{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 16px}
+footer .social a{font-weight:600;text-decoration:none;color:var(--ink)}
+footer .social a:hover{text-decoration:underline}
+@media (max-width:520px){
+  .brand p{display:none}
+  .month{padding-left:58px}
+  ol.feed::before{left:45px}
+  .item{grid-template-columns:38px 1fr;gap:20px}
+  .item::before{left:42px}
+  .item time b{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .reader{animation:in .25s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar"><div class="wrap">
+    <div class="brand">
+      <button class="terug" id="terug" aria-label="Terug naar de vorige pagina" title="Terug" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h1><a href="#" id="home" class="home"><img src="/icons/logo.png" alt="">Het Alternatieve Geluid</a></h1>
+      <p>Voor wie verder kijkt dan de krantenkop.</p>
+      <a class="bel" href="#meldingen" aria-label="Meldingen instellen" title="Meldingen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a>
+    </div>
+  </div></div>
+  <div class="ticker" id="ticker" hidden>
+    <span class="tlabel">Nieuws</span>
+    <div class="tvenster"><div class="tband" id="tband"></div></div>
+    <button class="tpauze" id="tpauze" aria-label="Nieuwsbalk pauzeren" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg></button>
+  </div>
+  <div class="wrap">
+    <div class="tools" id="tools">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Zoek in alles" aria-label="Zoek in alles" autocomplete="off">
+      </label>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Categorieën"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="wrap">
+  <p class="vision">Zo bouwen we bruggen: kritisch maar open, onafhankelijk maar verbonden.</p>
+  <nav class="social" aria-label="Sociale media">
+    <a href="https://x.com/HetAlternatieve" target="_blank" rel="noopener">X</a>
+    <a href="https://tiktok.com/@hetalternatievegeluid" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://youtube.com/@HetAlternatieveGeluid" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://instagram.com/hetalternatievegeluid" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://hetalternatievegeluid.substack.com/" target="_blank" rel="noopener">Substack</a>
+  </nav>
+  <p>Contact: <a href="mailto:hetalternatievegeluid@gmail.com">hetalternatievegeluid@gmail.com</a></p>
+  <p class="flinks"><a href="#over">Over Het Alternatieve Geluid</a><a href="#privacy">Privacyverklaring</a><a href="#installeren">App op je beginscherm</a><a href="#meldingen">Meldingen</a></p>
+  <p id="updated"></p>
+  <p>© 2024–2026 Het Alternatieve Geluid</p>
+</footer>
+
+<script>
+const SITE = "https://www.hetalternatievegeluid.nl";
+const CATS = [
+  {id:"start", name:"Start"},
+  {id:"alles", name:"Artikelen"},
+  {id:"stroom", name:"Nieuwsstroom"},
+  {id:"wereld", name:"Conflictenkaart"},
+  {id:"agenda", name:"Agenda"},
+  {id:"energie", name:"Energie"},
+  {id:"tech", name:"Tech & AI"},
+  {id:"gesprek", name:"Gesprekken"},
+  {id:"video", name:"Video's"},
+  {id:"nieuws", name:"Nieuws"},
+  {id:"onderzoek", name:"Onderzoek"},
+  {id:"analyse", name:"Analyse"},
+  {id:"anderekijk", name:"Een Andere Kijk"},
+  {id:"bewaard", name:"Bewaard"}
+];
+const CATNAME = {nieuws:"Nieuws", onderzoek:"Onderzoek", analyse:"Analyse", anderekijk:"Een Andere Kijk"};
+const RUBRIEK = {nieuws:"Nieuws Artikel", onderzoek:"Onderzoeks Artikel", analyse:"Analyse Artikel", anderekijk:"Een Andere Kijk"};
+let DOSSIERS = [];
+const rubriekShort = a => a.deel ? `Een Andere Kijk: Deel ${a.deel}` : RUBRIEK[a.cat];
+const rubriekFull = a => a.deel ? rubriekShort(a) : `${RUBRIEK[a.cat]}: ${numDate(new Date(a.date))}`;
+const fmtShort = new Intl.DateTimeFormat("nl-NL",{day:"numeric",month:"long"});
+const numDate = d => `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+let followed = new Set();
+try { followed = new Set(JSON.parse(localStorage.getItem("hag-follow") || "[]")); } catch(e) {}
+function persistFollow(){ try { localStorage.setItem("hag-follow", JSON.stringify([...followed])); } catch(e) {} }
+function dossierLine(a){
+  const ds = DOSSIERS.filter(d=>d.ids.includes(a.id));
+  return ds.length ? `<nav class="seriesnav" aria-label="Dossiers">Dossier: ${ds.map(d=>`<a href="#" data-act="dossier" data-id="${d.id}">${esc(d.name)}</a>`).join("")}</nav>` : "";
+}
+
+let ARTICLES = [];
+
+/* ---------- state ---------- */
+const state = {cont:"", conflict:null, schip:null, htPeriode:"dag", persp:"", fDossier:"", fJaar:"", aandeel:"NVDA", koersBereik:90, stroomModus:"lijst", cat:"start", q:"", dossier:null, sectie:null, limit:80, periode:24, plek:null, reeks:"brent", bereik:365};
+let saved = new Set();
+try { saved = new Set(JSON.parse(localStorage.getItem("hag-saved") || "[]")); } catch(e) {}
+function persist(){ try { localStorage.setItem("hag-saved", JSON.stringify([...saved])); } catch(e) {} }
+
+const fmtDay = new Intl.DateTimeFormat("nl-NL",{day:"numeric"});
+const fmtMon = new Intl.DateTimeFormat("nl-NL",{month:"short"});
+const fmtMonth = new Intl.DateTimeFormat("nl-NL",{month:"long",year:"numeric"});
+const fmtFull = new Intl.DateTimeFormat("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const fmtTime = new Intl.DateTimeFormat("nl-NL",{hour:"2-digit",minute:"2-digit"});
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let sorted = [];
+let UPDATED = null;
+const byId = id => ARTICLES.find(a=>a.id===id);
+
+/* ---------- tabs ---------- */
+function renderTabs(){
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = CATS.map(c=>{
+    const n = ["start","stroom","wereld","gesprek","energie","agenda","tech","video"].includes(c.id) ? null : c.id==="alles" ? ARTICLES.length : c.id==="bewaard" ? saved.size : ARTICLES.filter(a=>a.cat===c.id).length;
+    return `<button class="tab" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${c.name}${n===null ? "" : `<span class="n">${n}</span>`}</button>`;
+  }).join("");
+}
+document.getElementById("tabs").addEventListener("click", e=>{
+  const b = e.target.closest(".tab"); if(!b) return;
+  state.cat = b.dataset.cat;
+  state.agendaFilter = state.agendaFilter || "";
+  state.dossier = null; state.sectie = null; state.persp = ""; state.limit = 80;
+  if(state.cat==="gesprek") RUIMTES = null;
+  if(location.hash) location.hash = ""; else renderList();
+  renderTabs();
+});
+document.getElementById("q").addEventListener("input", e=>{
+  state.q = e.target.value;
+  if(location.hash) location.hash = ""; else renderList();
+});
+
+/* ---------- list ---------- */
+function filtered(){
+  const q = norm(state.q.trim());
+  return sorted.filter(a=>{
+    if(state.cat==="bewaard" && !saved.has(a.id)) return false;
+    if(state.dossier && !DOSSIERS.find(d=>d.id===state.dossier).ids.includes(a.id)) return false;
+    if(state.fDossier && !(a.dossiers || []).includes(state.fDossier)) return false;
+    if(state.fJaar && !String(a.date).startsWith(state.fJaar)) return false;
+    if(!["alles","bewaard"].includes(state.cat) && a.cat!==state.cat) return false;
+    if(q && !norm(a.title+" "+a.intro+" "+(a.series||"")).includes(q)) return false;
+    return true;
+  });
+}
+function seriesLabel(a){ return a.series ? `<span class="series">Reeks ${esc(a.series)}, deel ${a.part}</span>` : ""; }
+
+function renderList(){ renderListBinnen(); naRender(); }
+function renderListBinnen(){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = false;
+  document.getElementById("tabs").hidden = false;
+  stopBol();
+  if(state.q.trim() && ["start","wereld","energie","gesprek","agenda","tech"].includes(state.cat)){ main.innerHTML = zoekView(); return; }
+  if(state.cat==="stroom"){ main.innerHTML = state.stroomModus==="hoogtepunten" ? hoogtepuntenView() : state.stroomModus==="vergelijk" ? vergelijkView() : state.stroomModus==="perspectief" ? perspectiefView() : stroomView(); return; }
+  if(state.cat==="wereld"){ main.innerHTML = wereldView(); startBol(); return; }
+  if(state.cat==="start"){ main.innerHTML = startView(); return; }
+  if(state.cat==="agenda"){
+    if(!AGENDA){ main.innerHTML = `<p class="loading">Agenda laden…</p>`; laadAgenda(); return; }
+    main.innerHTML = agendaView(); return;
+  }
+  if(state.cat==="video"){
+    if(!VIDEOS){ main.innerHTML = `<p class="loading">Video's laden…</p>`; laadVideos(); return; }
+    main.innerHTML = videoView(); return;
+  }
+  if(state.cat==="tech"){
+    if(!BEURS){ main.innerHTML = `<p class="loading">Tech & AI laden…</p>`; laadBeurs(); return; }
+    main.innerHTML = `<div class="beursmodus">${techView()}</div>`; tekenKoers(); return;
+  }
+  if(state.cat==="energie"){
+    if(!PRIJZEN){ main.innerHTML = `<p class="loading">Energieprijzen laden…</p>`; laadPrijzen(); return; }
+    main.innerHTML = energieView(); tekenGrafiek(); return;
+  }
+  if(state.cat==="gesprek"){
+    if(!RUIMTES){ main.innerHTML = `<p class="loading">Gesprekken laden…</p>`; laadRuimtes(); return; }
+    main.innerHTML = gesprekView(); return;
+  }
+  let list = filtered();
+  let html = "";
+
+  if(state.dossier){
+    const ds = DOSSIERS.find(x=>x.id===state.dossier);
+    const items = sorted.filter(a=>ds.ids.includes(a.id));
+    const first = new Date(items[items.length-1].date), last = new Date(items[0].date);
+    const f = followed.has(ds.id);
+    html += `<section class="dhead">
+      <button class="back" data-act="clear-dossier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Alle artikelen</button>
+      <h2>${esc(ds.name)}</h2>
+      <p>${items.length} artikelen, van ${fmtShort.format(first)} tot ${fmtShort.format(last)}.</p>
+      <div class="actions"><button class="btn ${f?"":"ghost"}" data-act="follow" data-id="${ds.id}" aria-pressed="${f}">${f?"Je volgt dit dossier":"Volg dit dossier"}</button></div>
+    </section>
+    ${uitgelichtBlok(ds.id)}
+    ${stroomBlok(ds.id,5)}`;
+  } else if(state.cat==="alles" && !state.q.trim() && !state.fDossier && !state.fJaar){
+    const h = list[0];
+    const d = new Date(h.date);
+    html += flitsenBlok() + agendaBlok() + `<section class="hero">
+      <p class="meta"><span class="cat">${rubriekFull(h)}</span></p>
+      ${h.image ? `<a href="#artikel-${h.id}" class="heroimg"><img src="${esc(h.image)}" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
+      <h2><a href="#artikel-${h.id}">${esc(h.title)}</a></h2>
+      <p class="lead">${esc(h.intro)}</p>
+      <a class="btn" href="#artikel-${h.id}">Lees meer »</a>
+    </section>
+    ${stroomBlok(null,5)}
+    <section class="dossiers">
+      <h2>Lopende dossiers</h2>
+      <div class="dgrid">${DOSSIERS.map(ds=>{
+        const latest = sorted.find(a=>ds.ids.includes(a.id));
+        return `<button class="dcard" data-act="dossier" data-id="${ds.id}"><strong>${esc(ds.name)}</strong><span>${ds.ids.length} artikelen, laatst op ${fmtShort.format(new Date(latest.date))}</span><em>${esc(latest.title)}</em></button>`;
+      }).join("")}</div>
+    </section>
+    <section class="dossiers">
+      <h2>Video’s</h2>
+      <p style="margin:0 0 14px;color:var(--muted);max-width:60ch">Korte infographic-video’s die je in een paar minuten bijpraten over een complex onderwerp.</p>
+      <div class="actions" style="margin-bottom:18px">
+        <a class="btn" href="https://tiktok.com/@hetalternatievegeluid" target="_blank" rel="noopener">Bekijk op TikTok</a>
+        <a class="btn ghost" href="https://youtube.com/@HetAlternatieveGeluid" target="_blank" rel="noopener">Bekijk op YouTube</a>
+      </div>
+    </section>`;
+    list = list.slice(1);
+  }
+
+  if(!list.length){
+    let msg;
+    if(state.q.trim()) msg = `<strong>Niets gevonden voor “${esc(state.q.trim())}”</strong>Probeer een ander woord, of zoek in alle categorieën.`;
+    else if(state.cat==="bewaard") msg = `<strong>Nog niets bewaard</strong>Open een artikel en tik op Bewaar om het hier terug te vinden.`;
+    else msg = `<strong>Nog geen artikelen in ${CATNAME[state.cat]}</strong>Kom later terug voor nieuwe stukken.`;
+    main.innerHTML = html + `<div class="empty">${msg}</div>`;
+    return;
+  }
+
+  if(["alles","nieuws","onderzoek","analyse","anderekijk"].includes(state.cat) && !state.dossier) html += artikelFilters();
+  let month = "", open = false;
+  for(const a of list){
+    const d = new Date(a.date);
+    const m = fmtMonth.format(d);
+    if(m!==month){
+      if(open) html += `</ol>`;
+      html += `<h2 class="month">${cap(m)}</h2><ol class="feed">`;
+      month = m; open = true;
+    }
+    html += `<li class="item${saved.has(a.id)?" saved":""}">
+      <time datetime="${a.date}"><b>${fmtDay.format(d)}</b>${fmtMon.format(d).replace(".","")}</time>
+      <div class="irow">
+        <div>
+          <span class="cat"><img class="hagmini" src="/icons/logo.png" alt="" width="14" height="14">${rubriekShort(a)}</span> ${seriesLabel(a)}
+          <h3><a href="#artikel-${a.id}">${esc(a.title)}</a></h3>
+          ${a.intro ? `<p>${esc(a.intro)}</p>` : ""}
+        </div>
+        ${a.image ? `<a href="#artikel-${a.id}" class="thumb" tabindex="-1" aria-hidden="true"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
+      </div>
+    </li>`;
+  }
+  if(open) html += `</ol>`;
+  main.innerHTML = html;
+}
+
+/* ---------- reader ---------- */
+function renderReader(a){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true;
+  document.getElementById("tabs").hidden = true;
+  if(!a.html && a.heeftTekst && a.html !== ""){
+    main.innerHTML = `<p class="loading">Artikel laden…</p>`;
+    fetch(`/api/artikelen?id=${encodeURIComponent(a.id)}`).then(r => r.ok ? r.json() : {html:""}).then(j => { a.html = j.html || ""; }).catch(() => { a.html = ""; })
+      .finally(() => { if(location.hash === "#artikel-" + a.id) renderReader(a); });
+    return;
+  }
+  const d = new Date(a.date);
+  let seriesNav = "";
+  if(a.series){
+    const parts = sorted.filter(x=>x.series===a.series).sort((x,y)=>x.part-y.part);
+    seriesNav = `<nav class="seriesnav" aria-label="Reeks">Reeks ${esc(a.series)}:
+      ${parts.map(p=>`<a href="#artikel-${p.id}" ${p.id===a.id?'aria-current="page"':""}>Deel ${p.part}</a>`).join("")}</nav>`;
+  }
+  const others = sorted.filter(x=>x.id!==a.id && x.cat===a.cat).slice(0,3);
+  const isSaved = saved.has(a.id);
+  main.innerHTML = `<article class="reader">
+    <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Alle artikelen</button>
+    <p class="meta"><span class="cat">${rubriekShort(a)}</span> ${cap(fmtFull.format(d))}, ${fmtTime.format(d)}</p>
+    <h1>${esc(a.title)}</h1>
+    ${seriesNav}
+    ${dossierLine(a)}
+    ${a.image && !/<img/i.test(a.html || "") ? `<figure class="readimg"><img src="${esc(a.image)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></figure>` : ""}
+    ${"speechSynthesis" in window ? `<div class="voorlees" id="voorlees"><button class="btn ghost small" id="vl-start"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3z"/><path d="M16 8a5 5 0 0 1 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>Voorlezen</span></button><button class="btn ghost small" id="vl-stop" hidden>Stoppen</button><button class="snelheid" id="vl-snel" aria-label="Voorleessnelheid">1×</button></div>` : ""}
+    ${a.html ? `<div class="body">${a.html}</div>` : `${a.intro ? `<p class="lead">${esc(a.intro)}</p>` : ""}<div class="note"><p>De volledige tekst van dit artikel staat (nog) niet in de app.</p></div>`}
+    <div class="actions">
+      <button class="btn" id="save" aria-pressed="${isSaved}">${isSaved ? "Bewaard" : "Bewaar"}</button>
+      <a class="btn ghost" href="${esc(a.url)}" target="_blank" rel="noopener">${a.source==="substack" ? "Bekijk op Substack" : "Bekijk op de website"}</a>
+    </div>
+    ${others.length ? `<section class="related"><h2>Meer ${CATNAME[a.cat].toLowerCase()}</h2>
+      ${others.map(o=>`<a href="#artikel-${o.id}"><span>${cap(fmtFull.format(new Date(o.date)))}</span>${esc(o.title)}</a>`).join("")}</section>` : ""}
+  </article>`;
+  document.getElementById("back").onclick = ()=>{ location.hash = ""; };
+  koppelVoorlezen(a);
+  document.getElementById("save").onclick = (e)=>{
+    if(saved.has(a.id)) saved.delete(a.id); else saved.add(a.id);
+    persist();
+    const on = saved.has(a.id);
+    e.currentTarget.textContent = on ? "Bewaard" : "Bewaar";
+    e.currentTarget.setAttribute("aria-pressed", on);
+    renderTabs();
+  };
+  window.scrollTo(0,0);
+}
+
+/* ---------- nieuwsstroom ---------- */
+let NIEUWS = null;
+async function loadNieuws(){
+  try {
+    const r = await fetch("/api/nieuws", {cache:"no-cache"});
+    if(!r.ok) throw new Error(r.status);
+    NIEUWS = await r.json(); FRAMING_REGELS = null;
+  } catch(e) {
+    if(!NIEUWS) NIEUWS = {fout:true, berichten:[], secties:[]};
+  }
+  updateTicker();
+  if(!location.hash && ARTICLES.length) renderList();
+}
+function nTijd(iso){
+  const d = new Date(iso), nu = new Date(), dag = x => x.toDateString();
+  const t = fmtTime.format(d);
+  if(dag(d)===dag(nu)) return t;
+  const gister = new Date(nu); gister.setDate(nu.getDate()-1);
+  if(dag(d)===dag(gister)) return "gisteren " + t;
+  return fmtShort.format(d) + " " + t;
+}
+function newsItem(b, alleenTijd){
+  const d = new Date(b.tijd);
+  return `<li class="news${b.beeld ? " heeftbeeld" : ""}">${b.beeld ? `<img class="nthumb" src="${esc(b.beeld)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div class="nmeta"><time datetime="${esc(b.tijd)}">${alleenTijd ? fmtTime.format(d) : nTijd(b.tijd)}</time>${perspBadge(b)}<b>${esc(b.bron)}</b><span class="lbl${b.staat ? " staat" : ""}">${esc(b.label)}</span></div><a class="ntitle" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.titel)}</a>${b.samenvatting ? `<p>${esc(b.samenvatting)}</p>` : ""}${b.plaats ? `<span class="nplaats">${esc(b.plaats.naam)}</span>` : ""}</li>`;
+}
+function stroomBlok(sectie, n){
+  if(!NIEUWS) return `<section class="stroomblok"><h2>Nieuwsstroom</h2><p class="stroom-intro">Laden…</p></section>`;
+  const lijst = NIEUWS.berichten.filter(b => !sectie || b.secties.includes(sectie)).slice(0, n);
+  if(!lijst.length) return "";
+  const naam = sectie ? (NIEUWS.secties.find(s => s.id===sectie) || {}).naam : "";
+  return `<section class="stroomblok"><h2>Nieuwsstroom${naam ? ": " + esc(naam) : ""}</h2>
+    <p class="stroom-intro">Koppen uit andere media, automatisch verzameld en niet door ons gecontroleerd.</p>
+    <ul class="newslist">${lijst.map(b => newsItem(b, false)).join("")}</ul>
+    <p><button class="btn ghost" data-act="stroom" data-id="${sectie || ""}">Hele nieuwsstroom</button></p></section>`;
+}
+function stroomView(){
+  if(!NIEUWS) return `<p class="loading">Nieuwsstroom laden…</p>`;
+  let html = `<section class="dhead"><h2>Nieuwsstroom</h2><p>Koppen uit andere media, elk kwartier automatisch verzameld. Deze berichten zijn niet door Het Alternatieve Geluid gecontroleerd. Bij elk bericht staat wie het meldt en wat voor bron dat is; staatsmedia zijn rood gemarkeerd.</p></section>`;
+  if(NIEUWS.fout && !NIEUWS.berichten.length) return html + `<div class="empty"><strong>De nieuwsstroom is nu niet bereikbaar</strong>Probeer het over een paar minuten opnieuw.</div>`;
+  html += modusChips();
+  html += `<div class="chips">` + [{id:"", naam:"Alles"}, ...NIEUWS.secties].map(s => `<button class="chip" data-act="sectie" data-id="${s.id}" aria-pressed="${(state.sectie || "")===s.id}">${esc(s.naam)}</button>`).join("") + `</div>`;
+  if(!state.sectie && !state.persp && !state.q.trim()) html += headlinesBlok() + hoogtepuntenKort() + vorigeWeekBlok();
+  html += perspChips();
+  if(state.sectie) html += hagBlok(state.sectie, null, "Van Het Alternatieve Geluid over dit onderwerp") + videoBlok(state.sectie);
+  const q = norm(state.q.trim());
+  const lijst = NIEUWS.berichten.filter(b => (!state.sectie || b.secties.includes(state.sectie)) && (!state.persp || b.perspectief === state.persp) && (!q || norm(b.titel + " " + b.samenvatting + " " + b.bron).includes(q)));
+  if(!lijst.length) return html + `<div class="empty"><strong>Geen berichten gevonden</strong>Kies een andere sectie of zoekterm.</div>`;
+  const toon = lijst.slice(0, state.limit);
+  let dag = "";
+  html += toon.map(b => {
+    const k = cap(fmtFull.format(new Date(b.tijd)));
+    let pre = "";
+    if(k!==dag){ pre = (dag ? `</ul>` : "") + `<h3 class="daykop">${k}</h3><ul class="newslist">`; dag = k; }
+    return pre + newsItem(b, true);
+  }).join("") + `</ul>`;
+  if(lijst.length > toon.length) html += `<p><button class="btn ghost" data-act="meer">Meer laden</button></p>`;
+  html += `<p class="stroom-intro">Bijgewerkt om ${fmtTime.format(new Date(NIEUWS.bijgewerkt))}.</p>`;
+  return html;
+}
+
+/* ---------- hoogtepunten ---------- */
+let HOOGTE = null, hoogteBezig = false;
+async function laadHoogtepunten(){
+  if(hoogteBezig) return; hoogteBezig = true;
+  try { const r = await fetch("/api/hoogtepunten"); HOOGTE = r.ok ? await r.json() : {fout:true}; } catch(e){ HOOGTE = {fout:true}; }
+  hoogteBezig = false;
+  if(state.cat==="stroom" && !location.hash) renderList();
+}
+const HT_PERIODE = {dag:"Vandaag", week:"Deze week", vorigeWeek:"Vorige week", maand:"Deze maand"};
+function perspStippen(ids){ return `<span class="pstippen">${(ids || []).map(id => { const p = perspInfo(id); return `<i style="--pk:${esc(p.kleur)}" title="${esc(p.naam)}"></i>`; }).join("")}</span>`; }
+let HT_LIJST_HUIDIG = [];
+const HT_VAST_TELLER = (h, i) => HT_LIJST_HUIDIG.slice(0, i).filter(x => x.vast).length;
+function htItem(h, i, uitgebreid){
+  const eerste = h.berichten[0];
+  const dagen = h.dagen?.length || 1;
+  return `<li class="htitem">
+    <span class="htnr">${h.vast ? "★" : i + 1 - (HT_VAST_TELLER(h, i))}</span>
+    <div class="htinhoud">
+      ${h.vast ? `<span class="uitgelichtlabel">Uitgelicht door de redactie</span>` : ""}
+      <a class="httitel" href="${esc(eerste?.url || "#")}" target="_blank" rel="noopener">${esc(h.kop)}</a>
+      <div class="nmeta"><b>${h.bronnen.length} bronnen</b><span>${h.perspectieven.length} ${h.perspectieven.length===1 ? "perspectief" : "perspectieven"}</span>${perspStippen(h.perspectieven)}${h.plaats ? `<span class="nplaats">${esc(h.plaats)}</span>` : ""}${dagen > 1 ? `<span>${dagen} dagen in het nieuws</span>` : `<span>${nTijd(h.laatst)}</span>`}</div>
+      ${uitgebreid ? `<details class="htdetail"><summary>Zo brachten de bronnen het</summary><ul>${h.berichten.map(b => `<li>${b.perspectief ? perspBadge(b) : ""} <b>${esc(b.bron)}</b>${b.staat ? ` <span class="lbl staat">staatsmedia</span>` : ""} <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.titel)}</a> <span class="fmeta">${nTijd(b.tijd)}</span></li>`).join("")}</ul></details>` : ""}
+    </div></li>`;
+}
+function hoogtepuntenKort(){
+  if(!HOOGTE){ laadHoogtepunten(); return ""; }
+  const l = HOOGTE.dag?.items || [];
+  if(!l.length) return "";
+  HT_LIJST_HUIDIG = l;
+  return `<section class="htkort"><div class="htkop"><h3>Hoogtepunten van vandaag</h3><button class="btn ghost small" data-act="htnaar" data-id="dag">Dag, week en maand</button></div><ol class="htlijst">${l.slice(0, 3).map((h, i) => htItem(h, i, false)).join("")}</ol></section>`;
+}
+function hoogtepuntenView(){
+  let html = `<section class="dhead"><h2>Hoogtepunten</h2><p>De gebeurtenissen waarover de meeste bronnen en perspectieven berichtten. Hoe meer verschillende media, uit hoe meer delen van de wereld, en hoe meer dagen achter elkaar, hoe hoger een gebeurtenis staat. De rangschikking gebeurt automatisch op basis van de koppen in de nieuwsstroom; het is een maat voor aandacht, niet voor belang of juistheid.</p></section>`;
+  html += modusChips();
+  if(!HOOGTE){ laadHoogtepunten(); return html + `<p class="loading">Hoogtepunten laden…</p>`; }
+  if(HOOGTE.fout) return html + `<div class="empty"><strong>De hoogtepunten zijn nu niet bereikbaar</strong>Probeer het later opnieuw.</div>`;
+  const per = state.htPeriode || "dag";
+  html += `<div class="chips htchips">${Object.entries(HT_PERIODE).map(([k, t]) => `<button class="chip" data-act="htperiode" data-id="${k}" aria-pressed="${per===k}">${t}</button>`).join("")}</div>`;
+  const blok = HOOGTE[per] || {items: []};
+  const f = d => d ? fmtShort.format(new Date(d + "T12:00:00")) : "";
+  const sub = per === "dag" ? (blok.datum && blok.datum !== vandaagIso() ? `Van ${f(blok.datum)}; vandaag is er nog weinig nieuws.` : "")
+    : per === "week" ? `Van ${f(blok.vanaf)} tot vandaag.` : per === "vorigeWeek" ? `Maandag ${f(blok.vanaf)} tot en met zondag ${f(blok.tot)}.` : `Van ${f(blok.vanaf)} tot vandaag${blok.dagen < 28 ? `. De maandlijst wordt opgebouwd sinds de invoering: nu ${blok.dagen} ${blok.dagen===1 ? "dag" : "dagen"}.` : "."}`;
+  if(sub) html += `<p class="stroom-intro">${sub}</p>`;
+  if(!blok.items.length) return html + `<div class="empty"><strong>Nog geen hoogtepunten</strong>Zodra meerdere bronnen over hetzelfde berichten, verschijnen ze hier.</div>`;
+  HT_LIJST_HUIDIG = blok.items;
+  html += `<ol class="htlijst groot">${blok.items.map((h, i) => htItem(h, i, true)).join("")}</ol>`;
+  return html;
+}
+
+/* ---------- perspectieven ---------- */
+const PERSP_VOLGORDE = ["west","rusland","oekraine","midden-oosten","china","korea","japan-azie","india","afrika","latam","tech"];
+const perspInfo = id => (NIEUWS?.perspectieven || {})[id] || {naam: id || "Overig", kleur: "#6B7280"};
+function perspBadge(b){ if(!b.perspectief) return ""; const p = perspInfo(b.perspectief); return `<span class="persp" style="--pk:${esc(p.kleur)}">${esc(p.naam)}</span>`; }
+function perspTelling(lijst){ const t = {}; lijst.forEach(b => { if(b.perspectief) t[b.perspectief] = (t[b.perspectief] || 0) + 1; }); return t; }
+function perspChips(){
+  const basis = (NIEUWS?.berichten || []).filter(b => !state.sectie || b.secties.includes(state.sectie));
+  const t = perspTelling(basis);
+  const ids = PERSP_VOLGORDE.filter(id => t[id]);
+  if(ids.length < 2) return "";
+  return `<div class="perspbalk" role="group" aria-label="Filter op perspectief"><button class="pchip" data-act="persp" data-id="" aria-pressed="${!state.persp}">Alle perspectieven</button>${ids.map(id => { const p = perspInfo(id); return `<button class="pchip" style="--pk:${esc(p.kleur)}" data-act="persp" data-id="${id}" aria-pressed="${state.persp===id}"><i></i>${esc(p.naam)} <span class="n">${t[id]}</span></button>`; }).join("")}</div>`;
+}
+function perspectiefView(){
+  if(!NIEUWS) return `<p class="loading">Nieuwsstroom laden…</p>`;
+  let html = `<section class="dhead"><h2>Nieuwsstroom per perspectief</h2><p>De nieuwste koppen naast elkaar, gegroepeerd naar waar de bron vandaan komt. Zo zie je in één oogopslag waar westerse, Russische, Chinese, Indiase, Koreaanse en Midden-Oosterse media nu over berichten, en waarover juist niet. Staatsmedia hebben een rood label.</p></section>`;
+  html += modusChips();
+  html += `<div class="chips">` + [{id:"", naam:"Alle onderwerpen"}, ...NIEUWS.secties].map(s => `<button class="chip" data-act="sectie" data-id="${s.id}" aria-pressed="${(state.sectie || "")===s.id}">${esc(s.naam)}</button>`).join("") + `</div>`;
+  const q = norm(state.q.trim());
+  const lijst = NIEUWS.berichten.filter(b => (!state.sectie || b.secties.includes(state.sectie)) && (!q || norm(b.titel + " " + b.bron).includes(q)));
+  const groepen = PERSP_VOLGORDE.map(id => ({id, p: perspInfo(id), l: lijst.filter(b => b.perspectief === id)})).filter(g => g.l.length);
+  if(!groepen.length) return html + `<div class="empty"><strong>Geen berichten gevonden</strong>Kies een ander onderwerp.</div>`;
+  html += `<div class="pkolommen">${groepen.map(g => `<section class="pkolom" style="--pk:${esc(g.p.kleur)}">
+    <h3><i></i>${esc(g.p.naam)} <span class="n">${g.l.length}</span></h3>
+    <ul>${g.l.slice(0, 6).map(b => `<li><span class="nmeta"><time>${nTijd(b.tijd)}</time><b>${esc(b.bron)}</b>${b.staat ? `<span class="lbl staat">staatsmedia</span>` : ""}</span><a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.titel)}</a></li>`).join("")}</ul>
+    ${g.l.length > 6 ? `<button class="btn ghost small" data-act="perspnaar" data-id="${g.id}">Alle ${g.l.length} berichten</button>` : ""}
+  </section>`).join("")}</div>`;
+  return html;
+}
+
+/* ---------- flitsen ---------- */
+let FLITSEN = [], flitsTimer = null;
+const ULABEL = {bevestigd:"Bevestigd", claim:"Claim", onbevestigd:"Onbevestigd"};
+const sectieNaam = id => (NIEUWS?.secties || []).find(s=>s.id===id)?.naam || (DOSSIERS.find(d=>d.id===id)||{}).name || "";
+async function loadFlitsen(){
+  try { const r = await fetch("/api/flitsen", {cache:"no-cache"}); if(r.ok) FLITSEN = (await r.json()).flitsen || []; } catch(e) {}
+  updateTicker();
+  if(!location.hash && ARTICLES.length) renderList();
+}
+function flitsenBlok(){
+  const actief = FLITSEN.filter(f=>f.status==="actief");
+  if(!actief.length) return "";
+  return `<section class="flitsen"><h2><span class="pulse" aria-hidden="true"></span>Flitsen</h2>
+    <div class="fgrid">${actief.map(f=>`<a class="fcard" href="#flits-${f.id}">
+      <span class="ftag">Flits${sectieNaam(f.sectie) ? " · " + esc(sectieNaam(f.sectie)) : ""}</span>
+      <strong>${esc(f.titel)}</strong>
+      ${f.laatste ? `<span class="flast"><b>${nTijd(f.laatste.tijd)}</b> ${esc(f.laatste.tekst.slice(0,140))}${f.laatste.tekst.length>140?"…":""}</span>` : ""}
+      <span class="fmeta">${f.updates} ${f.updates===1?"update":"updates"} · bijgewerkt ${nTijd(f.bijgewerkt)}</span>
+    </a>`).join("")}</div></section>`;
+}
+function communityLabel(u){
+  try { const h = new URL(u).hostname; if(/substack/.test(h)) return "Praat mee op Substack"; if(/t\.me|telegram/.test(h)) return "Praat mee op Telegram"; } catch(e) {}
+  return "Praat mee in de community";
+}
+async function renderFlits(id){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true;
+  document.getElementById("tabs").hidden = true;
+  main.innerHTML = `<p class="loading">Laden…</p>`;
+  window.scrollTo(0,0);
+  let f, rx;
+  try {
+    const [a, b] = await Promise.all([fetch(`/api/flitsen?id=${id}`), fetch(`/api/reacties?flits=${id}`)]);
+    if(!a.ok) throw new Error("niet gevonden");
+    f = await a.json(); rx = b.ok ? await b.json() : {reacties:[], chat:"gesloten"};
+  } catch(e) {
+    main.innerHTML = `<div class="empty"><strong>Deze flits bestaat niet (meer)</strong><p><a class="btn" href="#">Naar de startpagina</a></p></div>`;
+    return;
+  }
+  document.title = f.titel + " | Het Alternatieve Geluid";
+  const open = f.status==="actief" && rx.chat!=="gesloten";
+  main.innerHTML = `<article class="reader flits">
+    <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug</button>
+    <p class="meta"><span class="ftag">${f.status==="actief" ? "Flits" : "Flits · archief"}${sectieNaam(f.sectie) ? " · " + esc(sectieNaam(f.sectie)) : ""}</span></p>
+    <h1>${esc(f.titel)}</h1>
+    <p class="meta">Gevolgd sinds ${fmtShort.format(new Date(f.gemaakt))} · bijgewerkt ${nTijd(f.bijgewerkt)}</p>
+    ${f.context ? `<p class="lead">${esc(f.context)}</p>` : ""}
+    ${f.bron?.naam ? `<p class="aanleiding">Aanleiding: ${f.bron.url ? `<a href="${esc(f.bron.url)}" target="_blank" rel="noopener">${esc(f.bron.naam)}</a>` : esc(f.bron.naam)}${f.bron.label ? ` <span class="lbl">${esc(f.bron.label)}</span>` : ""}</p>` : ""}
+    ${hagBlok(f.sectie, null, "Lees de analyse van Het Alternatieve Geluid")}
+    ${videoBlok(f.sectie)}
+    ${f.community ? `<p><a class="btn ghost" href="${esc(f.community)}" target="_blank" rel="noopener">${communityLabel(f.community)}</a></p>` : ""}
+    <h2 class="kop">Ontwikkelingen</h2>
+    ${f.updates.length ? `<ol class="tijdlijn">${f.updates.map(u=>`<li>
+      <div class="nmeta"><time datetime="${esc(u.tijd)}">${nTijd(u.tijd)}</time><span class="ulbl ${esc(u.label)}">${ULABEL[u.label]||""}</span>${u.bijgewerkt ? `<span>bijgewerkt ${nTijd(u.bijgewerkt)}${u.geschiedenis?.length ? `, eerder: ${esc(ULABEL[u.geschiedenis[u.geschiedenis.length-1].label]||"")}` : ""}</span>` : ""}</div>
+      <p>${esc(u.tekst)}</p>
+      ${u.bron?.naam ? `<p class="ubron">Bron: ${u.bron.url ? `<a href="${esc(u.bron.url)}" target="_blank" rel="noopener">${esc(u.bron.naam)}</a>` : esc(u.bron.naam)}</p>` : ""}
+    </li>`).join("")}</ol>` : `<p class="stroom-intro">Nog geen ontwikkelingen.</p>`}
+    <p class="stroom-intro uitleg"><b>Bevestigd</b>: door meerdere onafhankelijke bronnen gemeld of officieel bevestigd. <b>Claim</b>: een bewering van een betrokken partij. <b>Onbevestigd</b>: gemeld, maar nog niet te verifiëren.</p>
+    <h2 class="kop">Gesprek</h2>
+    <div id="reacties">${reactiesHTML(rx.reacties)}</div>
+    ${open ? `<form class="rform" id="rform" novalidate>
+      <p class="stroom-intro">Reageer op de inhoud, niet op personen. Geen beledigingen, bedreigingen of oproepen tot geweld. ${rx.chat==="gemodereerd" ? "Reacties verschijnen na goedkeuring." : "Reacties met een link verschijnen pas na goedkeuring."}</p>
+      <label for="rnaam">Naam</label><input id="rnaam" maxlength="40" autocomplete="nickname">
+      <label for="rtekst">Je reactie</label><textarea id="rtekst" maxlength="1000"></textarea>
+      <div class="hp" aria-hidden="true"><label>Laat leeg <input id="rweb" tabindex="-1" autocomplete="off"></label></div>
+      <div class="actions"><button class="btn" type="submit">Plaatsen</button></div>
+      <div id="rmsg" role="status"></div>
+      <p class="stroom-intro privacy">We bewaren alleen de naam die je kiest en je reactie, geen e-mailadres of IP-adres. Om spam te beperken gebruiken we een versleutelde code van je verbinding die na tien minuten niet meer meetelt. <a href="#privacy">Privacyverklaring</a></p>
+    </form>` : `<p class="stroom-intro">Het gesprek bij deze flits is gesloten.</p>`}
+  </article>`;
+  document.getElementById("back").onclick = () => { location.hash = ""; };
+  const form = document.getElementById("rform");
+  const t0 = Date.now();
+  if(form){
+    try { document.getElementById("rnaam").value = localStorage.getItem("hag-naam") || ""; } catch(e) {}
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const knop = form.querySelector("button"), msg = document.getElementById("rmsg");
+      knop.disabled = true;
+      const naam = document.getElementById("rnaam").value;
+      try {
+        const r = await fetch("/api/reacties", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({flits:id, naam, tekst:document.getElementById("rtekst").value, website:document.getElementById("rweb").value, t:t0})});
+        const j = await r.json();
+        if(!r.ok) throw new Error(j.fout || "Er ging iets mis.");
+        try { localStorage.setItem("hag-naam", naam); } catch(e) {}
+        document.getElementById("rtekst").value = "";
+        msg.innerHTML = `<div class="note"><p>${j.status==="zichtbaar" ? "Je reactie staat erbij." : "Bedankt. Je reactie verschijnt zodra hij is goedgekeurd."}</p></div>`;
+        if(j.status==="zichtbaar") verversReacties(id);
+      } catch(err) {
+        msg.innerHTML = `<div class="note"><p>${esc(err.message)}</p></div>`;
+      } finally { knop.disabled = false; }
+    };
+  }
+  document.getElementById("reacties").onclick = async e => {
+    const b = e.target.closest("[data-meld]"); if(!b) return;
+    if(!confirm("Deze reactie melden als ongepast?")) return;
+    b.disabled = true; b.textContent = "Gemeld";
+    try { await fetch("/api/reacties", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({flits:id, actie:"meld", id:b.dataset.meld})}); } catch(err) {}
+  };
+  flitsTimer = setInterval(()=>verversReacties(id), 45000);
+}
+function reactiesHTML(lijst){
+  if(!lijst.length) return `<p class="stroom-intro">Nog geen reacties.</p>`;
+  return `<ul class="rlist">${lijst.map(r=>`<li><div class="nmeta"><b>${esc(r.naam)}</b><time datetime="${esc(r.tijd)}">${nTijd(r.tijd)}</time><button class="meld" data-meld="${esc(r.id)}">Melden</button></div><p>${esc(r.tekst)}</p></li>`).join("")}</ul>`;
+}
+async function verversReacties(id){
+  try { const r = await fetch(`/api/reacties?flits=${id}`, {cache:"no-cache"}); if(!r.ok) return; const j = await r.json(); const box = document.getElementById("reacties"); if(box) box.innerHTML = reactiesHTML(j.reacties); } catch(e) {}
+}
+
+/* ---------- wereldbol ---------- */
+const BIB = {
+  d3: "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+  topo: "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js",
+  land: "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json"
+};
+let bol = null, LAND = null;
+function laadScript(src){ return new Promise((ok, nee) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = nee; document.head.appendChild(s); }); }
+async function laadBolBibliotheken(){
+  if(!window.d3) await laadScript(BIB.d3);
+  if(!window.topojson) await laadScript(BIB.topo);
+  if(!LAND){ const w = await (await fetch(BIB.land)).json(); LAND = topojson.feature(w, w.objects.countries); }
+}
+let CONFLICT = null, conflictBezig = false;
+async function laadConflicten(){
+  if(conflictBezig) return; conflictBezig = true;
+  try { const r = await fetch("/api/conflicten"); CONFLICT = r.ok ? await r.json() : {fout:true}; } catch(e){ CONFLICT = {fout:true}; }
+  conflictBezig = false;
+  if(state.cat==="wereld" && !location.hash) renderList();
+}
+const STATUS_ERNST = {actief:4, spanning:3, bevroren:2, vredesproces:1};
+const statusInfo = s => (CONFLICT?.statussen || {})[s] || {naam: s, kleur: "#888"};
+const zichtbareConflicten = () => (CONFLICT?.conflicten || []).filter(c => !state.cont || c.continent === state.cont);
+const kort1 = t => { const m = /^[\s\S]*?[.!?](\s|$)/.exec(t || ""); return (m ? m[0] : t || "").trim(); };
+function afstandKm(a, b){ const r = Math.PI/180, d = Math.sin((b.lat-a.lat)*r/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2; return 12742 * Math.asin(Math.sqrt(d)); }
+function wereldView(){
+  let html = `<section class="dhead"><h2>Conflictenkaart</h2><p>De gewapende conflicten, spanningen en bevroren conflicten in de wereld, per continent. Tik op een conflict op de wereldbol of in de lijst voor het begin, de achtergrond, het verloop en de actuele stand, met het laatste nieuws erbij. De blauwe driehoekjes zijn grote marineschepen, met hun positie volgens openbare rapportages.</p></section>`;
+  if(!CONFLICT){ laadConflicten(); return html + `<p class="loading">Conflictenkaart laden…</p>`; }
+  if(CONFLICT.fout) return html + `<div class="empty"><strong>De conflictenkaart is nu niet bereikbaar</strong>Probeer het later opnieuw.</div>`;
+  const alle = CONFLICT.conflicten;
+  html += `<div class="chips">${[["", "Hele wereld"], ...Object.entries(CONFLICT.continenten).map(([k, v]) => [k, v.naam])].map(([k, t]) => `<button class="chip" data-act="continent" data-id="${k}" aria-pressed="${(state.cont || "")===k}">${esc(t)} <span class="n">${k ? alle.filter(c => c.continent===k).length : alle.length}</span></button>`).join("")}</div>`;
+  html += `<div class="clegenda">${Object.entries(CONFLICT.statussen).map(([k, s]) => `<span><i style="background:${esc(s.kleur)}"></i>${esc(s.naam)}</span>`).join("")}<span><b class="schipicoon">▲</b>Marineschip</span></div>`;
+  html += `<div class="bolvak conflictbol"><canvas id="bol" aria-label="Draaibare wereldbol met conflicten" role="img"></canvas><p class="bolstatus" id="bolstatus">Wereldbol laden…</p></div>`;
+  html += `<div id="conflictinfo"></div>`;
+  html += conflictLijst();
+  return html;
+}
+function conflictLijst(){
+  const per = {};
+  zichtbareConflicten().forEach(c => (per[c.continent] = per[c.continent] || []).push(c));
+  return Object.entries(CONFLICT.continenten).filter(([k]) => per[k]).map(([k, v]) => {
+    const l = per[k].sort((a, b) => STATUS_ERNST[b.status] - STATUS_ERNST[a.status]);
+    return `<section class="contblok"><h3 class="contkop">${esc(v.naam)} <span class="n">${l.length}</span></h3><div class="ckaarten">${l.map(c => { const s = statusInfo(c.status); return `<button class="ckaart${state.conflict===c.id ? " actief" : ""}" style="--sk:${esc(s.kleur)}" data-act="conflict" data-id="${esc(c.id)}"><span class="cstatus"><i></i>${esc(s.naam)}</span><strong>${esc(c.naam)}</strong><span class="ckort">${esc(kort1(c.stand))}</span></button>`; }).join("")}</div></section>`;
+  }).join("");
+}
+function sectieBlok(titel, kleur, inhoud, extra = ""){ return inhoud ? `<section class="cdeel" style="--dk:${kleur}"><h4>${titel}</h4><p>${esc(inhoud)}</p>${extra}</section>` : ""; }
+function renderConflictInfo(){
+  const box = document.getElementById("conflictinfo"); if(!box) return;
+  if(state.schip){
+    const s = (CONFLICT.vloot.schepen || []).find(x => x.id === state.schip);
+    if(s){ box.innerHTML = `<article class="cinfo schipinfo"><div class="cinfokop"><span class="schipicoon groot">▲</span><div><p class="meta">${esc(s.type || "Marineschip")} · ${esc(s.marine || "")}</p><h3>${esc(s.naam)}</h3></div><button class="sluitinfo" data-act="infodicht" aria-label="Sluiten">×</button></div>
+      <p><b>Gebied:</b> ${esc(s.regio)}</p><p class="fmeta">Positie bij benadering, volgens ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.bron || "bron")}</a>` : esc(s.bron || "openbare rapportage")}${s.datum ? ` (${fmtShort.format(new Date(s.datum + "T12:00:00"))})` : ""}. Militaire schepen melden hun exacte positie niet; dit is het gebied waar ze volgens die rapportage opereren.</p></article>`; return; }
+  }
+  const c = (CONFLICT.conflicten || []).find(x => x.id === state.conflict);
+  if(!c){ box.innerHTML = ""; return; }
+  const s = statusInfo(c.status);
+  const schepen = (CONFLICT.vloot.schepen || []).filter(x => afstandKm(x, c) < 2200);
+  box.innerHTML = `<article class="cinfo" style="--sk:${esc(s.kleur)}">
+    <div class="cinfokop"><div><p class="meta"><span class="cbadge">${esc(s.naam)}</span> ${esc(CONFLICT.continenten[c.continent]?.naam || "")}</p><h3>${esc(c.naam)}</h3></div><button class="sluitinfo" data-act="infodicht" aria-label="Sluiten">×</button></div>
+    <div class="cpartijen">${c.partijen.map(p => `<span><i style="background:${esc(p.kleur)}"></i>${esc(p.naam)}</span>`).join("")}</div>
+    ${sectieBlok("Begin", "#6B7280", c.start)}
+    ${sectieBlok("Achtergrond", "#8A6D3B", c.geschiedenis)}
+    ${sectieBlok("Verloop", "#2F5D9A", c.verloop)}
+    ${sectieBlok("Actuele stand", s.kleur, c.stand, `<p class="fmeta">Stand: ${esc(c.standDatum || "")}${c.standRedactie ? " · bijgewerkt door de redactie" : ""}. Het laatste nieuws staat hieronder.</p>`)}
+    ${schepen.length ? `<section class="cdeel" style="--dk:#4FA3FF"><h4>Marineschepen in de regio</h4><ul class="cschepen">${schepen.map(x => `<li><button data-act="schip" data-id="${esc(x.id)}"><b>${esc(x.naam)}</b> · ${esc(x.type || "")} · ${esc(x.regio)}</button></li>`).join("")}</ul></section>` : ""}
+    ${c.laatste?.length ? `<section class="cdeel" style="--dk:var(--accent)"><h4>Laatste nieuws</h4><ul class="newslist compact">${c.laatste.map(n => `<li class="news"><div class="nmeta"><time>${nTijd(n.tijd)}</time>${perspBadge(n)}<b>${esc(n.bron)}</b>${n.staat ? `<span class="lbl staat">staatsmedia</span>` : ""}</div><a class="ntitle" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titel)}</a></li>`).join("")}</ul></section>` : ""}
+    ${c.sectie ? hagBlok(c.sectie, null, "Van Het Alternatieve Geluid") : ""}
+    ${c.bronnen?.length ? `<p class="fmeta cbronnen">Bronnen actuele stand: ${c.bronnen.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>` : ""}
+  </article>`;
+}
+async function startBol(){
+  if(!CONFLICT || CONFLICT.fout) return;
+  try { await laadBolBibliotheken(); }
+  catch(e){ const st = document.getElementById("bolstatus"); if(st) st.textContent = "De wereldbol kon niet worden geladen. Controleer je verbinding."; return; }
+  const canvas = document.getElementById("bol"); if(!canvas) return;
+  document.getElementById("bolstatus").textContent = "";
+  renderConflictInfo();
+  const w = Math.min(canvas.parentNode.clientWidth, 600), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = w * dpr; canvas.height = w * dpr; canvas.style.width = w + "px"; canvas.style.height = w + "px";
+  const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
+  const proj = d3.geoOrthographic().scale(w/2 - 6).translate([w/2, w/2]).clipAngle(90);
+  const pad = d3.geoPath(proj, ctx), graticule = d3.geoGraticule10();
+  const doelPunt = () => { const c = CONFLICT.conflicten.find(x => x.id === state.conflict); if(c) return [c.lon, c.lat]; const k = CONFLICT.continenten[state.cont]; return k ? [k.lon, k.lat] : [35, 25]; };
+  const [l0, b0] = doelPunt(); proj.rotate([-l0, -b0 * 0.7, 0]);
+  // landkleuren
+  const vul = new Map();
+  const gekozen = CONFLICT.conflicten.find(x => x.id === state.conflict);
+  if(gekozen) gekozen.partijen.forEach(p => p.landen.forEach(id => vul.set(id, {kleur: p.kleur, alpha: .85})));
+  else zichtbareConflicten().forEach(c => c.partijen.forEach(p => p.landen.forEach(id => { const o = vul.get(id); if(!o || STATUS_ERNST[c.status] > o.ernst) vul.set(id, {kleur: statusInfo(c.status).kleur, alpha: .45, ernst: STATUS_ERNST[c.status]}); })));
+  // schepen: kleine verschuiving als er meer in hetzelfde gebied liggen
+  const perRegio = {};
+  const schepen = (CONFLICT.vloot.schepen || []).map(s => { const i = perRegio[s.regio] = (perRegio[s.regio] ?? -1) + 1; const hoek = i * 2.1; return {...s, plat: s.lat + (i ? Math.sin(hoek) * 1.3 * Math.ceil(i/5) : 0), plon: s.lon + (i ? Math.cos(hoek) * 1.6 * Math.ceil(i/5) : 0)}; });
+  let laatsteActie = gekozen ? Date.now() + 1e9 : 0, anim = null;
+  bol = {stop:false, raf:0};
+  const css = getComputedStyle(document.documentElement);
+  function zichtbaar(lon, lat){ return d3.geoDistance([lon, lat], [-proj.rotate()[0], -proj.rotate()[1]]) < Math.PI/2 - .04; }
+  const doelen = [];
+  function teken(){
+    const t = performance.now(); doelen.length = 0;
+    ctx.clearRect(0, 0, w, w);
+    ctx.beginPath(); pad({type:"Sphere"}); ctx.fillStyle = "#0F1A2A"; ctx.fill();
+    ctx.beginPath(); pad(graticule); ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.lineWidth = .6; ctx.stroke();
+    for(const f of LAND.features){
+      ctx.beginPath(); pad(f);
+      const v = vul.get(f.id);
+      ctx.fillStyle = "#3A3F4B"; ctx.fill();
+      if(v){ ctx.globalAlpha = v.alpha; ctx.fillStyle = v.kleur; ctx.fill(); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = .5; ctx.stroke();
+    }
+    for(const c of zichtbareConflicten()){
+      if(!zichtbaar(c.lon, c.lat)) continue;
+      const [x, y] = proj([c.lon, c.lat]), kl = statusInfo(c.status).kleur, sel = c.id === state.conflict, r = sel ? 9 : 6.5;
+      if(c.status === "actief"){ const f = (t / 1500 + c.lon / 50) % 1; ctx.beginPath(); ctx.arc(x, y, r + f * 16, 0, 2*Math.PI); ctx.strokeStyle = kl; ctx.globalAlpha = (1 - f) * .7; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1; }
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 2*Math.PI); ctx.fillStyle = kl; ctx.fill();
+      ctx.lineWidth = sel ? 3 : 1.5; ctx.strokeStyle = sel ? "#fff" : "rgba(0,0,0,.5)"; ctx.stroke();
+      doelen.push({soort:"conflict", id:c.id, x, y, r: r + 6});
+      if(sel || w > 480){ ctx.font = `${sel ? 700 : 600} ${sel ? 13 : 11}px system-ui, sans-serif`; ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.lineWidth = 3; const lab = c.naam.split(" (")[0]; ctx.strokeText(lab, x + r + 4, y + 4); ctx.fillText(lab, x + r + 4, y + 4); }
+    }
+    for(const s of schepen){
+      if(!zichtbaar(s.plon, s.plat)) continue;
+      const [x, y] = proj([s.plon, s.plat]), sel = s.id === state.schip, g = sel ? 8 : 6;
+      ctx.beginPath(); ctx.moveTo(x, y - g); ctx.lineTo(x + g * .85, y + g * .7); ctx.lineTo(x - g * .85, y + g * .7); ctx.closePath();
+      ctx.fillStyle = "#4FA3FF"; ctx.fill(); ctx.lineWidth = sel ? 2.5 : 1.2; ctx.strokeStyle = sel ? "#fff" : "#08223F"; ctx.stroke();
+      doelen.push({soort:"schip", id:s.id, x, y, r: 12});
+    }
+    ctx.beginPath(); pad({type:"Sphere"}); ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 1; ctx.stroke();
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lus(){
+    if(bol.stop) return;
+    if(anim){ const f = Math.min(1, (performance.now() - anim.t0) / 900); proj.rotate(anim.ip(d3.easeCubicInOut(f))); if(f >= 1) anim = null; }
+    else if(Date.now() - laatsteActie > 5000 && !reduce){ const r = proj.rotate(); proj.rotate([r[0] + .1, r[1], r[2]]); }
+    teken();
+    bol.raf = requestAnimationFrame(lus);
+  }
+  bol.draaiNaar = (lon, lat) => { laatsteActie = Date.now() + 1e9; const doel = [-lon, -lat * 0.85, 0]; if(reduce){ proj.rotate(doel); teken(); } else anim = {t0: performance.now(), ip: d3.interpolate(proj.rotate(), doel)}; };
+  bol.ververs = () => { vul.clear(); const g = CONFLICT.conflicten.find(x => x.id === state.conflict); if(g) g.partijen.forEach(p => p.landen.forEach(id => vul.set(id, {kleur: p.kleur, alpha: .85}))); else zichtbareConflicten().forEach(c => c.partijen.forEach(p => p.landen.forEach(id => { const o = vul.get(id); if(!o || STATUS_ERNST[c.status] > o.ernst) vul.set(id, {kleur: statusInfo(c.status).kleur, alpha: .45, ernst: STATUS_ERNST[c.status]}); }))); if(reduce) teken(); };
+  d3.select(canvas).call(d3.drag()
+    .on("start", () => { laatsteActie = Date.now(); anim = null; })
+    .on("drag", e => { laatsteActie = Date.now(); const r = proj.rotate(), k = 75 / proj.scale(); proj.rotate([r[0] + e.dx * k, Math.max(-85, Math.min(85, r[1] - e.dy * k)), r[2]]); if(reduce) teken(); }));
+  canvas.addEventListener("click", e => {
+    const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    let beste = null, d0 = Infinity;
+    for(const d of doelen){ const d1 = Math.hypot(d.x - x, d.y - y); if(d1 < d.r && d1 < d0){ d0 = d1; beste = d; } }
+    if(!beste) return;
+    if(beste.soort === "schip"){ state.schip = beste.id; } else { state.schip = null; state.conflict = beste.id; }
+    kiesConflictUI(false);
+  });
+  if(gekozen) bol.draaiNaar(gekozen.lon, gekozen.lat);
+  if(reduce) teken(); else lus();
+}
+function kiesConflictUI(draai){
+  renderConflictInfo();
+  document.querySelectorAll(".ckaart").forEach(k => k.classList.toggle("actief", k.dataset.id === state.conflict));
+  const c = CONFLICT.conflicten.find(x => x.id === state.conflict);
+  if(bol?.ververs) bol.ververs();
+  if(draai && c && bol?.draaiNaar) bol.draaiNaar(c.lon, c.lat);
+  if(state.schip && bol?.draaiNaar){ const s = CONFLICT.vloot.schepen.find(x => x.id === state.schip); if(s && draai) bol.draaiNaar(s.lon, s.lat); }
+  document.getElementById("conflictinfo")?.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function stopBol(){ if(bol){ bol.stop = true; cancelAnimationFrame(bol.raf); bol = null; } }
+
+/* ---------- gesprekken ---------- */
+let RUIMTES = null, ruimteTimer = null, antwoordOp = null;
+const HUISREGELS = `Reageer op de inhoud, niet op personen. Geen beledigingen, bedreigingen, discriminatie of oproepen tot geweld. Noem je bron als je een bewering doet. Berichten die deze regels overtreden, worden verwijderd.`;
+async function laadRuimtes(){
+  try { const r = await fetch("/api/gesprek", {cache:"no-cache"}); RUIMTES = r.ok ? (await r.json()).ruimtes : []; }
+  catch(e){ RUIMTES = []; }
+  if(["gesprek","start"].includes(state.cat) && !location.hash) renderList();
+}
+function gesprekView(){
+  let html = `<section class="dhead"><h2>Gesprekken</h2><p>Praat mee met andere lezers over de grote ontwikkelingen. ${HUISREGELS}</p></section>`;
+  if(!RUIMTES.length) return html + `<div class="empty"><strong>De gesprekken zijn nu niet bereikbaar</strong>Probeer het over een paar minuten opnieuw.</div>`;
+  return html + `<div class="rgrid">${RUIMTES.map(r => `<a class="rcard" href="#ruimte-${esc(r.id)}">
+    <strong>${esc(r.naam)}</strong>
+    <span class="romschr">${esc(r.omschrijving)}</span>
+    ${r.laatste ? `<span class="flast"><b>${esc(r.laatste.naam)}</b> ${esc(r.laatste.tekst)}${r.laatste.tekst.length>=120?"…":""}</span>` : `<span class="fmeta">Nog geen berichten. Begin het gesprek.</span>`}
+    <span class="fmeta">${r.aantal} ${r.aantal===1?"bericht":"berichten"}${r.laatste ? " · laatst " + nTijd(r.laatste.tijd) : ""}${r.modus==="gesloten" ? " · gesloten" : ""}</span>
+  </a>`).join("")}</div>`;
+}
+function berichtHTML(m, perId){
+  const ouder = m.antwoordOp && perId.get(m.antwoordOp);
+  return `<li id="m-${esc(m.id)}" class="${m.redactie ? "isred" : ""}">
+    <div class="nmeta"><b>${esc(m.naam)}</b>${m.redactie ? `<span class="redlbl">Redactie</span>` : ""}<time datetime="${esc(m.tijd)}">${nTijd(m.tijd)}</time>
+      <span class="macties"><button class="antw" data-antw="${esc(m.id)}">Reageer</button>${m.redactie ? "" : `<button class="meld" data-meld="${esc(m.id)}">Melden</button>`}</span></div>
+    ${ouder ? `<button class="citaat" data-naar="${esc(ouder.id)}"><b>${esc(ouder.naam)}</b> ${esc(ouder.tekst.slice(0,90))}${ouder.tekst.length>90?"…":""}</button>` : ""}
+    <p>${esc(m.tekst)}</p>
+  </li>`;
+}
+function berichtenHTML(lijst){
+  if(!lijst.length) return `<p class="stroom-intro">Nog geen berichten. Jij kunt het gesprek beginnen.</p>`;
+  const perId = new Map(lijst.map(m => [m.id, m]));
+  return `<ul class="rlist">${lijst.slice().reverse().map(m => berichtHTML(m, perId)).join("")}</ul>`;
+}
+let RUIMTE_BERICHTEN = [];
+async function renderRuimte(id){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true;
+  document.getElementById("tabs").hidden = true;
+  main.innerHTML = `<p class="loading">Laden…</p>`;
+  window.scrollTo(0,0);
+  antwoordOp = null;
+  let data;
+  try { const r = await fetch(`/api/gesprek?ruimte=${encodeURIComponent(id)}`, {cache:"no-cache"}); if(!r.ok) throw 0; data = await r.json(); }
+  catch(e){ main.innerHTML = `<div class="empty"><strong>Deze ruimte bestaat niet (meer)</strong><p><a class="btn" href="#">Naar de startpagina</a></p></div>`; return; }
+  RUIMTE_BERICHTEN = data.berichten;
+  const r = data.ruimte;
+  document.title = r.naam + " · Gesprekken | Het Alternatieve Geluid";
+  const open = r.modus !== "gesloten";
+  main.innerHTML = `<article class="reader flits">
+    <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Alle gesprekken</button>
+    <p class="meta"><span class="ftag">Gesprek</span></p>
+    <h1>${esc(r.naam)}</h1>
+    <p class="aanleiding">${esc(r.omschrijving)}</p>
+    ${open ? `<form class="rform" id="rform" novalidate>
+      <p class="stroom-intro">${HUISREGELS} ${r.modus==="gemodereerd" ? "Berichten verschijnen na goedkeuring." : "Berichten met een link verschijnen pas na goedkeuring."}</p>
+      <div id="antwoordbalk" hidden></div>
+      <label for="rnaam">Naam</label><input id="rnaam" maxlength="40" autocomplete="nickname">
+      <label for="rtekst">Je bericht</label><textarea id="rtekst" maxlength="1000"></textarea>
+      <div class="hp" aria-hidden="true"><label>Laat leeg <input id="rweb" tabindex="-1" autocomplete="off"></label></div>
+      <div class="actions"><button class="btn" type="submit">Plaatsen</button></div>
+      <div id="rmsg" role="status"></div>
+      <p class="stroom-intro privacy">We bewaren alleen de naam die je kiest en je bericht, geen e-mailadres of IP-adres. Om spam te beperken gebruiken we een versleutelde code van je verbinding die na tien minuten niet meer meetelt. <a href="#privacy">Privacyverklaring</a></p>
+    </form>` : `<p class="note"><span>Deze ruimte is op dit moment gesloten.</span></p>`}
+    <h2 class="kop">Berichten</h2>
+    <div id="berichten">${berichtenHTML(RUIMTE_BERICHTEN)}</div>
+  </article>`;
+  document.getElementById("back").onclick = () => { state.cat = "gesprek"; RUIMTES = null; renderTabs(); location.hash = ""; };
+  const form = document.getElementById("rform"), t0 = Date.now();
+  const zetAntwoord = mid => {
+    antwoordOp = mid;
+    const balk = document.getElementById("antwoordbalk"); if(!balk) return;
+    const m = RUIMTE_BERICHTEN.find(x => x.id===mid);
+    if(!m){ balk.hidden = true; balk.innerHTML = ""; return; }
+    balk.hidden = false;
+    balk.innerHTML = `<span>Je reageert op <b>${esc(m.naam)}</b>: ${esc(m.tekst.slice(0,70))}${m.tekst.length>70?"…":""}</span><button type="button" class="antw" id="geenantw">Annuleren</button>`;
+    document.getElementById("geenantw").onclick = () => zetAntwoord(null);
+  };
+  if(form){
+    try { document.getElementById("rnaam").value = localStorage.getItem("hag-naam") || ""; } catch(e) {}
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const knop = form.querySelector('button[type="submit"]'), msg = document.getElementById("rmsg"), naam = document.getElementById("rnaam").value;
+      knop.disabled = true;
+      try {
+        const res = await fetch("/api/gesprek", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({ruimte:id, naam, tekst:document.getElementById("rtekst").value, antwoordOp, website:document.getElementById("rweb").value, t:t0})});
+        const j = await res.json();
+        if(!res.ok) throw new Error(j.fout || "Er ging iets mis.");
+        try { localStorage.setItem("hag-naam", naam); } catch(err) {}
+        document.getElementById("rtekst").value = ""; zetAntwoord(null);
+        msg.innerHTML = `<div class="note"><p>${j.status==="zichtbaar" ? "Je bericht staat erbij." : "Bedankt. Je bericht verschijnt zodra het is goedgekeurd."}</p></div>`;
+        if(j.status==="zichtbaar") verversRuimte(id);
+      } catch(err){ msg.innerHTML = `<div class="note"><p>${esc(err.message)}</p></div>`; }
+      finally { knop.disabled = false; }
+    };
+  }
+  document.getElementById("berichten").onclick = async e => {
+    const a = e.target.closest("[data-antw]");
+    if(a && form){ zetAntwoord(a.dataset.antw); form.scrollIntoView({behavior:"smooth", block:"start"}); document.getElementById("rtekst").focus({preventScroll:true}); return; }
+    const n = e.target.closest("[data-naar]");
+    if(n){ const el = document.getElementById("m-" + n.dataset.naar); if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"), 1600); } return; }
+    const b = e.target.closest("[data-meld]");
+    if(b){
+      if(!confirm("Dit bericht melden als ongepast?")) return;
+      b.disabled = true; b.textContent = "Gemeld";
+      try { await fetch("/api/gesprek", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({ruimte:id, actie:"meld", id:b.dataset.meld})}); } catch(err) {}
+    }
+  };
+  ruimteTimer = setInterval(() => verversRuimte(id), 20000);
+}
+async function verversRuimte(id){
+  try {
+    const r = await fetch(`/api/gesprek?ruimte=${encodeURIComponent(id)}`, {cache:"no-cache"}); if(!r.ok) return;
+    const j = await r.json();
+    if(j.berichten.length === RUIMTE_BERICHTEN.length && j.berichten.at(-1)?.id === RUIMTE_BERICHTEN.at(-1)?.id) return;
+    RUIMTE_BERICHTEN = j.berichten;
+    const box = document.getElementById("berichten"); if(box) box.innerHTML = berichtenHTML(RUIMTE_BERICHTEN);
+  } catch(e) {}
+}
+
+/* ---------- energie ---------- */
+let PRIJZEN = null;
+const GRAFIEKEN = {
+  brent: {naam:"Brent", reeksen:["brent"]},
+  ttf: {naam:"TTF-gas", reeksen:["ttf"]},
+  pomp: {naam:"Pompprijzen NL", reeksen:["diesel_nl","euro95_nl"]},
+  olievspomp: {naam:"Olie vs pomp", reeksen:["diesel_nl","euro95_nl","brent_eur_l"]},
+  henryhub: {naam:"Henry Hub", reeksen:["henryhub"]},
+  diesel_vs: {naam:"Diesel VS", reeksen:["diesel_vs"]}
+};
+const KLEUREN = ["var(--accent)", "var(--ink)", "var(--muted)"];
+const nf = (v, d=2) => new Intl.NumberFormat("nl-NL", {minimumFractionDigits:d, maximumFractionDigits:d}).format(v);
+const decimalen = k => /_nl|brent_eur_l|diesel_vs/.test(k) ? 3 : 2;
+async function laadPrijzen(){
+  try { const r = await fetch("/api/prijzen", {cache:"no-cache"}); PRIJZEN = r.ok ? await r.json() : {fout:true}; }
+  catch(e){ PRIJZEN = {fout:true}; }
+  if(state.cat==="energie" && !location.hash) renderList();
+}
+function verandering(punten, dagen){
+  if(!punten || punten.length < 2) return null;
+  const [d, v] = punten[punten.length-1];
+  const grens = new Date(d); grens.setDate(grens.getDate() - dagen);
+  const g = grens.toISOString().slice(0,10);
+  let ref = null; for(let i = punten.length-2; i >= 0; i--){ if(punten[i][0] <= g){ ref = punten[i]; break; } }
+  if(!ref) return null;
+  return (v - ref[1]) / ref[1] * 100;
+}
+function pctHTML(p){ if(p===null || !isFinite(p)) return ""; const c = p > 0.05 ? "up" : p < -0.05 ? "down" : ""; return `<span class="pct ${c}">${p>0?"+":""}${nf(p,1)}%</span>`; }
+function energieView(){
+  let html = `<section class="dhead"><h2>Energie</h2><p>Wat olie, gas en brandstof kosten, in Nederland en op de wereldmarkt, en welk nieuws er speelde rond grote prijsbewegingen.</p></section>`;
+  if(PRIJZEN.fout || !PRIJZEN.reeksen) return html + `<div class="empty"><strong>De energieprijzen zijn nu niet bereikbaar</strong>Probeer het later opnieuw.</div>`;
+  const P = PRIJZEN.reeksen, I = PRIJZEN.info;
+  if(PRIJZEN.stand) html += `<div class="stand"><span class="ftag">Stand van de energiemarkt</span><p>${esc(PRIJZEN.stand.tekst)}</p><span class="fmeta">Duiding van de redactie${PRIJZEN.stand.tijd ? " · " + nTijd(PRIJZEN.stand.tijd) : ""}</span></div>`;
+  html += `<div class="kpis">${["brent","ttf","diesel_nl","euro95_nl","henryhub","diesel_vs"].filter(k => P[k]?.length).map(k => {
+    const p = P[k], [d, v] = p[p.length-1], pomp = /_nl|_vs/.test(k);
+    return `<div class="kpi"><span class="ksoort">${esc(I[k].soort)}${I[k].bron?.type==="indicatief" ? ` · <span class="ind">indicatief</span>` : ""}</span>
+      <strong>${esc(I[k].naam)}</strong>
+      <span class="kwaarde">${nf(v, decimalen(k))} <small>${esc(I[k].eenheid)}</small></span>
+      <span class="kver">${pctHTML(verandering(p, pomp ? 7 : 1))} <small>${pomp ? "week" : "dag"}</small> ${pctHTML(verandering(p, 30))} <small>maand</small></span>
+      <span class="fmeta">Stand ${fmtShort.format(new Date(d))}</span></div>`;
+  }).join("")}</div>`;
+  html += `<h3 class="daykop">Verloop</h3>
+    <div class="chips">${Object.entries(GRAFIEKEN).filter(([,g]) => g.reeksen.some(k => P[k]?.length)).map(([k,g]) => `<button class="chip" data-act="reeks" data-id="${k}" aria-pressed="${state.reeks===k}">${g.naam}</button>`).join("")}</div>
+    <div class="chips periode">${[[90,"3 maanden"],[365,"1 jaar"],[730,"2 jaar"]].map(([d,t]) => `<button class="chip" data-act="bereik" data-id="${d}" aria-pressed="${state.bereik===d}">${t}</button>`).join("")}</div>
+    <div class="grafiek" id="grafiek"><p class="stroom-intro">Grafiek laden…</p></div>
+    <p class="stroom-intro" id="bronregel"></p>`;
+  const bew = PRIJZEN.bewegingen || [];
+  html += `<h3 class="daykop">Opvallende bewegingen</h3>
+    <p class="stroom-intro">Dagen waarop een prijs sterk steeg of daalde, met het energienieuws uit de nieuwsstroom van rond dat moment. Dat nieuws gebeurde tegelijk, maar is niet per se de oorzaak: prijzen bewegen ook door vraag, voorraden, de dollarkoers, het weer en belastingen. Waar de redactie een duiding heeft gegeven, staat die erbij.${PRIJZEN.archiefVanaf ? ` Het nieuwsarchief loopt vanaf ${fmtShort.format(new Date(PRIJZEN.archiefVanaf))} ${new Date(PRIJZEN.archiefVanaf).getFullYear()}.` : ""}</p>
+    ${bew.length ? bew.slice(0,15).map(b => `<div class="bew" id="b-${esc(b.sleutel)}">
+      <div class="nmeta"><time datetime="${esc(b.datum)}">${fmtShort.format(new Date(b.datum))}</time><b>${esc(I[b.reeks]?.naam || b.reeks)}</b>${pctHTML(b.pct)}<span>van ${nf(b.van, decimalen(b.reeks))} naar ${nf(b.naar, decimalen(b.reeks))} ${esc(I[b.reeks]?.eenheid || "")}</span></div>
+      ${b.duiding ? `<div class="duiding"><span class="ftag">Duiding van de redactie</span><p>${esc(b.duiding.tekst)}</p></div>` : ""}
+      ${b.nieuws.length ? `<p class="fmeta">Nieuws rond dit moment</p><ul class="newslist compact">${b.nieuws.map(n => `<li class="news"><div class="nmeta"><time>${nTijd(n.tijd)}</time><b>${esc(n.bron)}</b><span class="lbl${n.staat?" staat":""}">${esc(n.label)}</span></div><a class="ntitle" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titel)}</a></li>`).join("")}</ul>` : `<p class="fmeta">Geen energienieuws in het archief rond deze datum.</p>`}
+    </div>`).join("") : `<p class="stroom-intro">Geen opvallende bewegingen in de afgelopen periode.</p>`}
+    <details class="opbouw"><summary>Hoe komt de pompprijs tot stand?</summary>
+      <p>De prijs aan de pomp bestaat uit vier delen: de inkoop van ruwe olie, het raffineren tot benzine of diesel, transport en de marge van het tankstation, en belastingen (accijns en btw). De accijns ligt per liter vast en is een groot deel van de pompprijs. Daardoor beweegt de pompprijs procentueel minder dan de olieprijs.</p>
+      <p>Een stijging van Brent komt meestal met enkele dagen tot weken vertraging aan de pomp aan. Diesel reageert daarnaast op de raffinagemarge: vallen raffinaderijen uit, bijvoorbeeld door aanvallen of sancties, dan kan diesel duurder worden terwijl ruwe olie gelijk blijft. In de grafiek “Olie vs pomp” zie je ruwe olie en de pompprijzen naast elkaar, alle drie in euro per liter.</p>
+    </details>`;
+  return html;
+}
+async function tekenGrafiek(){
+  const box = document.getElementById("grafiek"); if(!box || !PRIJZEN?.reeksen) return;
+  try { if(!window.d3) await laadScript(BIB.d3); } catch(e){ box.innerHTML = `<p class="stroom-intro">De grafiek kon niet worden geladen.</p>`; return; }
+  const g = GRAFIEKEN[state.reeks] || GRAFIEKEN.brent;
+  const grens = new Date(); grens.setDate(grens.getDate() - state.bereik);
+  const gs = grens.toISOString().slice(0,10);
+  const lijnen = g.reeksen.filter(k => PRIJZEN.reeksen[k]?.length).map((k,i) => ({k, kleur:KLEUREN[i], punten:PRIJZEN.reeksen[k].filter(p => p[0] >= gs).map(([d,v]) => ({d:new Date(d), v}))})).filter(l => l.punten.length);
+  if(!lijnen.length){ box.innerHTML = `<p class="stroom-intro">Geen gegevens voor deze periode.</p>`; return; }
+  const W = box.clientWidth || 600, H = Math.round(Math.min(340, Math.max(220, W * .55))), m = {t:12, r:12, b:26, l:46};
+  const alle = lijnen.flatMap(l => l.punten);
+  const x = d3.scaleTime().domain(d3.extent(alle, p => p.d)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain(d3.extent(alle, p => p.v)).nice().range([H - m.b, m.t]);
+  const eenheid = PRIJZEN.info[lijnen[0].k].eenheid;
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("role", "img").attr("aria-label", `${g.naam} in ${eenheid}`);
+  svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 480 ? 4 : 7).tickSizeOuter(0).tickFormat(d3.timeFormat(state.bereik > 200 ? "%b %y" : "%e %b")));
+  svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => nf(v, eenheid.includes("liter") ? 2 : 0)));
+  svg.selectAll(".tick line").attr("stroke", "var(--line)"); svg.selectAll(".domain").attr("stroke", "var(--line)"); svg.selectAll("text").attr("fill", "var(--muted)").attr("font-size", 11);
+  const lijn = d3.line().x(p => x(p.d)).y(p => y(p.v));
+  for(const l of lijnen) svg.append("path").attr("d", lijn(l.punten)).attr("fill", "none").attr("stroke", l.kleur).attr("stroke-width", 2).attr("stroke-dasharray", l.k==="brent_eur_l" ? "4 3" : null);
+  const bew = (PRIJZEN.bewegingen || []).filter(b => g.reeksen.includes(b.reeks) && b.datum >= gs);
+  for(const b of bew){
+    const cx = x(new Date(b.datum)), cy = y(b.naar);
+    svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 5).attr("fill", "var(--bg)").attr("stroke", "var(--accent)").attr("stroke-width", 2).style("cursor", "pointer")
+      .attr("data-act", "beweging").attr("data-id", b.sleutel).append("title").text(`${fmtShort.format(new Date(b.datum))}: ${b.pct>0?"+":""}${nf(b.pct,1)}%`);
+  }
+  const hulp = svg.append("g").style("display", "none");
+  hulp.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "var(--muted)").attr("stroke-dasharray", "2 2");
+  const tekst = hulp.append("text").attr("y", m.t + 12).attr("font-size", 12).attr("fill", "var(--ink)").attr("font-weight", 600);
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+    .on("pointermove", e => {
+      const [px] = d3.pointer(e); const d = x.invert(px);
+      const delen = lijnen.map(l => { const i = Math.min(l.punten.length-1, d3.bisector(p => p.d).center(l.punten, d)); return `${nf(l.punten[i].v, decimalen(l.k))}`; });
+      hulp.style("display", null).attr("transform", `translate(${px},0)`);
+      tekst.attr("text-anchor", px > W/2 ? "end" : "start").attr("x", px > W/2 ? -6 : 6).text(`${d3.timeFormat("%e %b %Y")(d)}: ${delen.join(" / ")}`);
+    })
+    .on("pointerleave", () => hulp.style("display", "none"));
+  svg.selectAll("circle").raise();
+  box.innerHTML = "";
+  if(lijnen.length > 1) box.insertAdjacentHTML("beforeend", `<div class="legenda">${lijnen.map(l => `<span><i style="background:${l.kleur}"></i>${esc(PRIJZEN.info[l.k].naam)}</span>`).join("")}</div>`);
+  box.append(svg.node());
+  document.getElementById("bronregel").innerHTML = `In ${esc(eenheid)}. Bron: ${[...new Set(lijnen.map(l => PRIJZEN.info[l.k].bron?.naam).filter(Boolean))].map(esc).join("; ")}. Rode rondjes zijn opvallende bewegingen; tik erop voor het nieuws van dat moment.`;
+}
+let grafiekTimer = null;
+window.addEventListener("resize", () => { clearTimeout(grafiekTimer); grafiekTimer = setTimeout(() => { if(state.cat==="energie" && !location.hash) tekenGrafiek(); }, 250); });
+
+/* ---------- nieuwsbalk ---------- */
+let tickerSig = "";
+function updateTicker(){
+  const balk = document.getElementById("ticker"), band = document.getElementById("tband");
+  if(!balk || !band) return;
+  const flitsen = (FLITSEN || []).filter(f => f.status==="actief").map(f => ({flits:true, url:`#flits-${f.id}`, bron:"Flits", titel: f.laatste ? `${f.titel}: ${f.laatste.tekst}` : f.titel}));
+  const koppen = (NIEUWS?.berichten || []).slice(0, 25).map(b => ({url:b.url, bron: b.bron + (b.staat ? " (staatsmedia)" : ""), titel:b.titel}));
+  const items = [...flitsen, ...koppen];
+  if(!items.length){ balk.hidden = true; return; }
+  const sig = items.map(i => i.url).join("|");
+  if(sig === tickerSig) return;
+  tickerSig = sig;
+  const html = items.map(i => `<a class="titem${i.flits ? " flits" : ""}" href="${esc(i.url)}"${i.flits ? "" : ` target="_blank" rel="noopener"`}><b>${esc(i.bron)}</b> ${esc(i.titel.length > 160 ? i.titel.slice(0,157) + "…" : i.titel)}</a><span class="tsep" aria-hidden="true">•</span>`).join("");
+  band.innerHTML = html + `<span aria-hidden="true" class="tkopie">${html}</span>`;
+  band.querySelectorAll(".tkopie a").forEach(a => a.tabIndex = -1);
+  balk.hidden = false;
+  requestAnimationFrame(() => {
+    const breedte = band.scrollWidth / 2;
+    band.style.animationDuration = Math.max(30, breedte / 70) + "s";
+  });
+}
+document.getElementById("tpauze").addEventListener("click", e => {
+  const b = e.currentTarget, balk = document.getElementById("ticker");
+  const aan = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", aan); balk.classList.toggle("gepauzeerd", aan);
+  b.setAttribute("aria-label", aan ? "Nieuwsbalk hervatten" : "Nieuwsbalk pauzeren");
+});
+
+/* ---------- agenda ---------- */
+let AGENDA = null, AGENDA_EXTRA = {signalen: [], perItem: {}};
+const STATUS = {
+  officieel: {naam:"Officieel aangekondigd", kort:"Officieel", uitleg:"aangekondigd door de organisator of alle betrokken partijen"},
+  deels: {naam:"Aangekondigd door één partij", kort:"Niet door alle partijen bevestigd", uitleg:"aangekondigd door één partij, nog niet door alle betrokkenen bevestigd"},
+  speculatie: {naam:"Speculatie", kort:"Speculatie", uitleg:"verwacht op basis van berichtgeving of anonieme bronnen, niet aangekondigd"}
+};
+async function laadAgenda(){
+  try { const r = await fetch("/api/agenda", {cache:"no-cache"}); const j = r.ok ? await r.json() : {}; AGENDA = j.items || []; AGENDA_EXTRA = {signalen: j.signalen || [], perItem: j.perItem || {}, bijgewerkt: j.signalenBijgewerkt}; } catch(e){ AGENDA = []; }
+  if(!location.hash && ["agenda","alles","start"].includes(state.cat)) renderList();
+}
+const vandaagIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+function aftellen(i){
+  const v = vandaagIso();
+  if(i.start <= v && (i.eind || i.start) >= v) return "nu bezig";
+  if((i.eind || i.start) < v) return "afgelopen";
+  const dagen = Math.round((new Date(i.start) - new Date(v)) / 864e5);
+  return dagen===1 ? "morgen" : `over ${dagen} dagen`;
+}
+function datumKort(i){
+  if(i.datumTekst) return i.datumTekst;
+  const f = d => fmtShort.format(new Date(d + "T12:00:00"));
+  if(i.eind && i.eind !== i.start){
+    const a = new Date(i.start), b = new Date(i.eind);
+    return a.getMonth()===b.getMonth() ? `${a.getDate()}–${b.getDate()} ${new Intl.DateTimeFormat("nl-NL",{month:"long"}).format(b)}` : `${f(i.start)} – ${f(i.eind)}`;
+  }
+  return f(i.start);
+}
+function agendaItemHTML(i, compact){
+  const st = STATUS[i.status] || STATUS.speculatie;
+  const d = new Date(i.start + "T12:00:00");
+  return `<li class="agitem st-${esc(i.status)}">
+    <div class="agdag"><b>${i.datumTekst ? "±" : d.getDate()}</b><span>${new Intl.DateTimeFormat("nl-NL",{month:"short"}).format(d).replace(".","")}</span></div>
+    <div class="aginhoud">
+      <div class="nmeta"><span class="agstatus">${esc(st.kort)}</span><span>${esc(datumKort(i))}${i.plaats ? " · " + esc(i.plaats) : ""}</span><span class="agaftel">${aftellen(i)}</span></div>
+      <strong>${esc(i.titel)}</strong>
+      ${!compact && i.toelichting ? `<p>${esc(i.toelichting)}</p>` : ""}
+      ${!compact && AGENDA_EXTRA.perItem[i.id]?.length && (i.eind || i.start) >= vandaagIso() ? `<div class="agnieuws"><p class="fmeta">Laatste nieuws hierover</p>${AGENDA_EXTRA.perItem[i.id].map(n => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.bron)}</b>${n.staat ? ` <span class="lbl staat">staatsmedia</span>` : ""} ${esc(n.titel)} <span class="fmeta">${nTijd(n.tijd)}</span></a>`).join("")}</div>` : ""}
+      ${!compact && i.bron?.naam ? `<p class="ubron">Bron: ${i.bron.url ? `<a href="${esc(i.bron.url)}" target="_blank" rel="noopener">${esc(i.bron.naam)}</a>` : esc(i.bron.naam)}${sectieNaam(i.sectie) ? " · " + esc(sectieNaam(i.sectie)) : ""}</p>` : ""}
+    </div></li>`;
+}
+function agendaBlok(){
+  if(!AGENDA){ laadAgenda(); return ""; }
+  const v = vandaagIso();
+  const komend = AGENDA.filter(i => (i.eind || i.start) >= v).slice(0, 3);
+  if(!komend.length) return "";
+  return `<section class="stroomblok"><h2>Binnenkort</h2><ul class="aglist">${komend.map(i => agendaItemHTML(i, true)).join("")}</ul>
+    <p><button class="btn ghost" data-act="naaragenda">Hele agenda</button></p></section>`;
+}
+function agendaView(){
+  const v = vandaagIso(), f = state.agendaFilter || "";
+  let html = `<section class="dhead"><h2>Agenda</h2><p>Aangekondigde toppen, onderhandelingen en vaststaande momenten, en wat er op basis van het nieuws wordt verwacht. Elk punt heeft een label:</p>
+    <ul class="aguitleg">${Object.entries(STATUS).map(([k,s]) => `<li class="st-${k}"><span class="agstatus">${esc(s.kort)}</span> ${esc(s.uitleg)}</li>`).join("")}</ul></section>`;
+  html += `<div class="chips">${[["","Alles"],["officieel","Alleen officieel"],["deels","Niet door alle partijen bevestigd"],["speculatie","Speculatie"]].map(([k,t]) => `<button class="chip" data-act="agendafilter" data-id="${k}" aria-pressed="${f===k}">${t}</button>`).join("")}</div>`;
+  const lijst = AGENDA.filter(i => !f || i.status===f);
+  const komend = lijst.filter(i => (i.eind || i.start) >= v), voorbij = lijst.filter(i => (i.eind || i.start) < v).reverse();
+  if(!komend.length) html += `<div class="empty"><strong>Geen komende punten</strong></div>`;
+  let maand = "";
+  html += komend.map(i => {
+    const m = cap(new Intl.DateTimeFormat("nl-NL",{month:"long", year:"numeric"}).format(new Date(i.start + "T12:00:00")));
+    const kop = m !== maand ? `${maand ? "</ul>" : ""}<h3 class="daykop">${m}</h3><ul class="aglist">` : "";
+    maand = m; return kop + agendaItemHTML(i, false);
+  }).join("") + (komend.length ? "</ul>" : "");
+  const sig = AGENDA_EXTRA.signalen || [];
+  if(sig.length) html += `<section class="signalen"><h3 class="daykop">Signalen uit het nieuws</h3><p class="stroom-intro">Koppen van de afgelopen twee dagen die wijzen op een aankomende top, onderhandeling, stemming of deadline. Automatisch verzameld en elke ochtend bijgewerkt, maar niet door de redactie bevestigd. Pas als iets bevestigd is, komt het in de agenda hierboven.</p><ul class="newslist compact">${sig.slice(0, 15).map(n => `<li class="news"><div class="nmeta"><time>${nTijd(n.tijd)}</time><b>${esc(n.bron)}</b><span class="lbl${n.staat ? " staat" : ""}">${esc(n.label)}</span></div><a class="ntitle" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titel)}</a></li>`).join("")}</ul></section>`;
+  if(voorbij.length) html += `<details class="opbouw"><summary>Afgelopen (${voorbij.length})</summary><ul class="aglist">${voorbij.map(i => agendaItemHTML(i, false)).join("")}</ul></details>`;
+  return html;
+}
+
+/* ---------- meldingen ---------- */
+const b64naarBytes = b => { const p = "=".repeat((4 - b.length % 4) % 4); const r = atob((b + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function renderMeldingen(){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true; document.getElementById("tabs").hidden = true;
+  window.scrollTo(0,0);
+  const kan = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  let html = `<article class="reader"><button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug</button>
+    <h1>Meldingen</h1><p class="aanleiding">Kies waarover je een melding wilt krijgen: een nieuw artikel, of een nieuwe ontwikkeling in een flits of op de agenda binnen een onderwerp. Je kunt dit altijd weer aanpassen.</p>`;
+  if(ios && !standalone){
+    main.innerHTML = html + `<div class="note"><p>Op een iPhone of iPad werken meldingen alleen als je de app eerst op je beginscherm zet: tik in Safari op <b>Deel</b> en kies <b>Zet op beginscherm</b>. Open de app daarna vanaf je beginscherm en kom hier terug.</p></div></article>`;
+    document.getElementById("back").onclick = () => history.back(); return;
+  }
+  if(!kan){ main.innerHTML = html + `<div class="note"><p>Deze browser ondersteunt geen pushmeldingen.</p></div></article>`; document.getElementById("back").onclick = () => history.back(); return; }
+  main.innerHTML = html + `<p class="loading">Laden…</p></article>`;
+  let info, sub = null, huidig = [];
+  try {
+    info = await (await fetch("/api/push")).json();
+    const reg = await navigator.serviceWorker.ready;
+    sub = await reg.pushManager.getSubscription();
+    if(sub) huidig = (await (await fetch("/api/push", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({actie:"onderwerpen", endpoint:sub.endpoint})})).json()).onderwerpen || [];
+  } catch(e){ main.innerHTML = html + `<div class="note"><p>Meldingen zijn nu niet bereikbaar. Probeer het later opnieuw.</p></div></article>`; document.getElementById("back").onclick = () => history.back(); return; }
+  const geweigerd = Notification.permission === "denied";
+  main.innerHTML = html + `
+    ${geweigerd ? `<div class="note"><p>Je hebt meldingen voor deze site geblokkeerd. Zet ze eerst weer aan in de instellingen van je browser of telefoon.</p></div>` : ""}
+    <div class="rform"><fieldset class="onderwerpen"><legend class="daykop">Onderwerpen</legend>
+      ${info.onderwerpen.map(o => `<label><input type="checkbox" value="${esc(o.id)}" ${huidig.includes(o.id) ? "checked" : ""}> ${esc(o.naam)}</label>`).join("")}
+    </fieldset>
+    <div class="actions"><button class="btn" id="mbewaar" ${geweigerd ? "disabled" : ""}>${sub && huidig.length ? "Opslaan" : "Meldingen aanzetten"}</button>${sub && huidig.length ? `<button class="btn ghost" id="muit">Alle meldingen uit</button>` : ""}</div>
+    <div id="mmsg" role="status"></div>
+    <p class="stroom-intro privacy">Voor meldingen bewaren we alleen het technische adres dat je browser hiervoor aanmaakt en de onderwerpen die je kiest. Geen naam, e-mailadres of telefoonnummer. <a href="#privacy">Privacyverklaring</a></p></div>`;
+  document.getElementById("back").onclick = () => history.back();
+  const msg = t => document.getElementById("mmsg").innerHTML = `<div class="note"><p>${esc(t)}</p></div>`;
+  document.getElementById("mbewaar").onclick = async () => {
+    const gekozen = [...document.querySelectorAll(".onderwerpen input:checked")].map(i => i.value);
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      if(!gekozen.length){ if(sub){ await fetch("/api/push", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({actie:"afmelden", endpoint:sub.endpoint})}); await sub.unsubscribe(); } msg("Je ontvangt geen meldingen meer."); return; }
+      if(await Notification.requestPermission() !== "granted"){ msg("Je hebt geen toestemming gegeven voor meldingen."); return; }
+      sub = sub || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64naarBytes(info.sleutel)});
+      const r = await fetch("/api/push", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({actie:"abonneer", abonnement:sub.toJSON(), onderwerpen:gekozen})});
+      if(!r.ok) throw new Error();
+      msg("Opgeslagen. Je krijgt voortaan meldingen over de gekozen onderwerpen.");
+    } catch(e){ msg("Het aanzetten van meldingen is niet gelukt. Probeer het opnieuw."); }
+  };
+  const uit = document.getElementById("muit");
+  if(uit) uit.onclick = async () => { document.querySelectorAll(".onderwerpen input").forEach(i => i.checked = false); document.getElementById("mbewaar").click(); };
+}
+
+/* ---------- voorlezen ---------- */
+let VL = null;
+function voorleesTekst(a){
+  const delen = [a.title];
+  if(a.html){ const d = document.createElement("div"); d.innerHTML = a.html; d.querySelectorAll("p, h2, h3, h4, li, blockquote").forEach(el => { if(!el.closest("li") || el.tagName==="LI") { const t = el.textContent.replace(/\s+/g, " ").trim(); if(t) delen.push(t); } }); }
+  else if(a.intro) delen.push(a.intro);
+  const zinnen = [];
+  for(const blok of delen){ for(const z of blok.match(/[^.!?…]+[.!?…]+[”’"')]*\s*|[^.!?…]+$/g) || [blok]){ let t = z.trim(); while(t.length > 220){ const knip = t.lastIndexOf(" ", 220); zinnen.push(t.slice(0, knip)); t = t.slice(knip + 1); } if(t) zinnen.push(t); } }
+  return zinnen;
+}
+function stem(){ const s = speechSynthesis.getVoices(); return s.find(v => /^nl(-|_)NL/i.test(v.lang)) || s.find(v => /^nl/i.test(v.lang)) || null; }
+function koppelVoorlezen(a){
+  const start = document.getElementById("vl-start"); if(!start) return;
+  const stop = document.getElementById("vl-stop"), snel = document.getElementById("vl-snel");
+  let tempo = 1; try { tempo = +localStorage.getItem("hag-tempo") || 1; } catch(e) {}
+  snel.textContent = String(tempo).replace(".", ",") + "×";
+  const label = t => start.querySelector("span").textContent = t;
+  const spreek = () => {
+    if(!VL || VL.i >= VL.zinnen.length){ stopVoorlezen(); return; }
+    const u = new SpeechSynthesisUtterance(VL.zinnen[VL.i]);
+    u.lang = "nl-NL"; const v = stem(); if(v) u.voice = v; u.rate = tempo;
+    u.onend = () => { if(VL && !VL.gepauzeerd){ VL.i++; spreek(); } };
+    u.onerror = () => { if(VL && !VL.gepauzeerd){ VL.i++; spreek(); } };
+    speechSynthesis.speak(u);
+  };
+  start.onclick = () => {
+    if(!VL){ speechSynthesis.cancel(); VL = {zinnen: voorleesTekst(a), i:0, gepauzeerd:false, knop:start, stop}; stop.hidden = false; label("Pauzeren"); spreek(); return; }
+    if(VL.gepauzeerd){ VL.gepauzeerd = false; label("Pauzeren"); speechSynthesis.cancel(); spreek(); }
+    else { VL.gepauzeerd = true; label("Verder lezen"); speechSynthesis.cancel(); }
+  };
+  stop.onclick = () => stopVoorlezen();
+  snel.onclick = () => {
+    tempo = tempo >= 1.5 ? 0.8 : tempo >= 1.25 ? 1.5 : tempo >= 1 ? 1.25 : 1;
+    snel.textContent = String(tempo).replace(".", ",") + "×";
+    try { localStorage.setItem("hag-tempo", tempo); } catch(e) {}
+    if(VL && !VL.gepauzeerd){ speechSynthesis.cancel(); spreek(); }
+  };
+}
+function stopVoorlezen(){
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  if(VL){ const k = VL.knop; if(k?.isConnected){ k.querySelector("span").textContent = "Voorlezen"; VL.stop.hidden = true; } VL = null; }
+}
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+
+/* ---------- startpagina ---------- */
+let KORT = null, kortBezig = false;
+async function laadKort(){
+  if(kortBezig) return; kortBezig = true;
+  try { const r = await fetch("/api/prijzen?kort=1"); KORT = r.ok ? (await r.json()).kort : {}; } catch(e){ KORT = {}; }
+  if(state.cat==="start" && !location.hash) renderList();
+}
+const ICOON = {
+  artikelen:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/>',
+  stroom:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.5"/>',
+  flits:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  agenda:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  wereld:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  energie:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M12 11v6"/>',
+  gesprek:'<path d="M4 5h16v11H9l-5 4z"/>',
+  bel:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+  tech:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  vergelijk:'<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5.5 9h2M5.5 13h2M16.5 9h2M16.5 13h2"/>'
+};
+const ico = k => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICOON[k]}</svg>`;
+function startView(){
+  if(!AGENDA) laadAgenda();
+  if(!KORT) laadKort();
+  if(!KORTB) laadKortB();
+  if(!VIDEOS) laadVideos();
+  if(!CONFLICT) laadConflicten();
+  if(!RUIMTES) laadRuimtes();
+  const v = vandaagIso();
+  const laatste = sorted[0];
+  const actief = (FLITSEN || []).filter(f => f.status==="actief");
+  const volgende = (AGENDA || []).find(i => (i.eind || i.start) >= v);
+  const vandaag = (NIEUWS?.berichten || []).filter(b => Date.now() - new Date(b.tijd) < 864e5);
+  const bronnen = new Set((NIEUWS?.berichten || []).map(b => b.bron)).size;
+  const plekken = {}; vandaag.forEach(b => { if(b.plaats) plekken[b.plaats.naam] = (plekken[b.plaats.naam] || 0) + 1; });
+  const top = Object.entries(plekken).sort((a,b) => b[1]-a[1]).slice(0,3).map(([n]) => n);
+  const ruimte = (RUIMTES || []).filter(r => r.laatste).sort((a,b) => b.laatste.tijd.localeCompare(a.laatste.tijd))[0];
+  const prijs = k => KORT?.[k] ? `${esc(KORT[k].naam.split(" (")[0])} ${nf(KORT[k].waarde, /_nl/.test(k) ? 3 : 2)} ${pctHTML(KORT[k].pct)}` : "";
+  const tegel = (doel, icoon, titel, live, uitleg, breed) => `<button class="tegel${breed ? " breed" : ""}" data-act="ga" data-id="${doel}">
+      <span class="ticoon">${ico(icoon)}</span><span class="ttitel">${titel}</span>
+      ${live ? `<span class="tlive">${live}</span>` : ""}<span class="tuitleg">${uitleg}</span></button>`;
+  return `<section class="landing">
+      <img class="landlogo" src="/icons/logo-groot.png" alt="Logo Het Alternatieve Geluid" width="160" height="160">
+      <h1>Het Alternatieve Geluid</h1>
+      <p class="landtag">Voor wie verder kijkt dan de krantenkop.</p>
+      <p class="landvisie">Geopolitieke analyse, nieuws en duiding. Kritisch maar open, onafhankelijk maar verbonden.</p>
+      <p class="landover"><a href="#over">Over de maker en de werkwijze</a></p>
+      <div class="landcijfers">
+        <span><b>${ARTICLES.length}</b> artikelen</span>
+        <span><b>${vandaag.length || "–"}</b> berichten vandaag</span>
+        <span><b>${bronnen || "–"}</b> bronnen</span>
+        <span><b>${actief.length}</b> ${actief.length===1 ? "flits" : "flitsen"} actief</span>
+      </div>
+    </section>
+    ${actief.length ? `<section class="nu"><h2 class="nukop"><span class="pulse" aria-hidden="true"></span>Nu</h2>${actief.slice(0,2).map(f => `<a class="nuflits" href="#flits-${f.id}"><span class="ftag">Flits${sectieNaam(f.sectie) ? " · " + esc(sectieNaam(f.sectie)) : ""}</span><strong>${esc(f.titel)}</strong>${f.laatste ? `<span>${nTijd(f.laatste.tijd)} · ${esc(f.laatste.tekst.slice(0,110))}${f.laatste.tekst.length>110?"…":""}</span>` : ""}</a>`).join("")}</section>` : ""}
+    ${uitgelichtStart()}
+    ${installBalk()}
+    <section class="tegels">
+      ${laatste ? `<a class="tegel breed uitgelicht" href="#artikel-${laatste.id}">
+        ${laatste.image ? `<img src="${esc(laatste.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+        <span class="tinhoud"><span class="ftag">Nieuwste ${esc(rubriekShort(laatste))}</span><span class="ttitel groot">${esc(laatste.title)}</span><span class="tuitleg">${esc((laatste.intro || "").slice(0,160))}${(laatste.intro||"").length>160?"…":""}</span></span></a>` : ""}
+      ${tegel("alles", "artikelen", "Artikelen", "", "Nieuws, onderzoek, analyse en Een Andere Kijk, met dossiers per onderwerp.")}
+      ${tegel("stroom", "stroom", "Nieuwsstroom", vandaag[0] ? `<b>${esc(vandaag[0].bron)}</b> ${esc(vandaag[0].titel.slice(0,80))}${vandaag[0].titel.length>80?"…":""}` : "", "Koppen uit media wereldwijd, met bij elke bron wat voor bron het is.")}
+      ${tegel("tech", "tech", "Tech & AI", KORTB?.length ? KORTB.slice().sort((a,b) => Math.abs(b.pct||0) - Math.abs(a.pct||0)).slice(0,2).map(a => `<span class="beursmodus">${esc(a.naam)} ${pctHTML(a.pct)}</span>`).join(" · ") : "", "Big Tech, AI en chips: het nieuws en de koersen van de grote techbedrijven.")}
+      ${tegel("vergelijk", "vergelijk", "Bronvergelijking", NIEUWS?.vergelijking?.[0] ? `<b>${NIEUWS.vergelijking[0].berichten.length} bronnen</b> ${esc(NIEUWS.vergelijking[0].kop.slice(0,70))}${NIEUWS.vergelijking[0].kop.length>70?"…":""}` : "", "Hetzelfde nieuws naast elkaar, zoals verschillende media het brengen.")}
+      ${tegel("agenda", "agenda", "Agenda", volgende ? `<b>${aftellen(volgende)}</b> ${esc(volgende.titel)}` : "", "Toppen en onderhandelingen: officieel, deels bevestigd of speculatie.")}
+      ${tegel("wereld", "wereld", "Conflictenkaart", CONFLICT?.conflicten ? `<b>${CONFLICT.conflicten.filter(c => c.status==="actief").length} actieve oorlogen</b>, ${CONFLICT.conflicten.filter(c => c.status!=="actief").length} spanningen en bevroren conflicten` : "", "Interactieve wereldbol met alle conflicten per continent, met achtergrond en actuele stand.")}
+      ${tegel("energie", "energie", "Energie", [prijs("brent"), prijs("diesel_nl")].filter(Boolean).join(" · "), "Olie, gas en de pompprijs, en het nieuws rond grote prijsbewegingen.")}
+      ${tegel("video", "video", "Video's", VIDEOS?.[0] ? esc((VIDEOS[0].titel || "").slice(0, 90)) : "", "De infographic-video's van Het Alternatieve Geluid van TikTok.")}
+      ${tegel("gesprek", "gesprek", "Gesprekken", ruimte ? `<b>${esc(ruimte.naam)}</b> · laatst ${nTijd(ruimte.laatste.tijd)}` : "", "Praat mee met andere lezers per onderwerp.")}
+      ${tegel("#meldingen", "bel", "Meldingen", "", "Kies per onderwerp waarover je een melding wilt krijgen.", true).replace('class="tegel breed"', 'class="tegel breed klein"')}
+    </section>
+    ${DOSSIERS.length ? `<section class="stroomblok"><h2>Dossiers</h2><div class="dgrid">${DOSSIERS.map(ds => { const l = sorted.find(a => ds.ids.includes(a.id)); return `<button class="dcard" data-act="dossier" data-id="${ds.id}"><strong>${esc(ds.name)}</strong><span>${ds.ids.length} artikelen${l ? ", laatst op " + fmtShort.format(new Date(l.date)) : ""}</span></button>`; }).join("")}</div></section>` : ""}`;
+}
+
+/* ---------- bronvergelijking ---------- */
+function modusChips(){
+  const n = NIEUWS?.vergelijking?.length || 0;
+  return `<div class="chips modus"><button class="chip" data-act="modus" data-id="hoogtepunten" aria-pressed="${state.stroomModus==="hoogtepunten"}">Hoogtepunten</button><button class="chip" data-act="modus" data-id="lijst" aria-pressed="${state.stroomModus==="lijst"}">Tijdlijn</button><button class="chip" data-act="modus" data-id="perspectief" aria-pressed="${state.stroomModus==="perspectief"}">Per perspectief</button><button class="chip" data-act="modus" data-id="vergelijk" aria-pressed="${state.stroomModus==="vergelijk"}">Bronvergelijking${n ? ` <span class="n">${n}</span>` : ""}</button></div>`;
+}
+function vergelijkView(){
+  let html = `<section class="dhead"><h2>Bronvergelijking en framing-check</h2><p>Hetzelfde nieuws, naast elkaar gezet per soort bron: westers, Russisch, Oekraïens, Iraans, Israëlisch, uit de Golfstaten, Turks, Chinees en meer. Zo zie je wat elke kant benadrukt, welke woorden ze kiezen en wat ze weglaten. Woorden met politieke lading zijn <mark class="framing voorbeeld">gemarkeerd</mark>: tik erop voor uitleg. De app groepeert automatisch op overeenkomende woorden in de koppen; soms belandt er een bericht in de verkeerde groep.</p></section>`;
+  if(!NIEUWS) return html + `<p class="loading">Laden…</p>`;
+  html += modusChips();
+  const secties = NIEUWS.secties || [];
+  html += `<div class="chips">` + [{id:"", naam:"Alles"}, ...secties].map(s => `<button class="chip" data-act="sectie" data-id="${s.id}" aria-pressed="${(state.sectie || "")===s.id}">${esc(s.naam)}</button>`).join("") + `</div>`;
+  if(state.sectie) html += hagBlok(state.sectie, null, "Van Het Alternatieve Geluid over dit onderwerp");
+  html += framingOverzicht();
+  const lijst = (NIEUWS.vergelijking || []).filter(c => !state.sectie || c.secties.includes(state.sectie));
+  if(!lijst.length) return html + `<div class="empty"><strong>Nog geen vergelijkingen</strong>Zodra meerdere bronnen over hetzelfde voorval berichten, verschijnen ze hier.</div>`;
+  return html + `<h3 class="daykop">Zelfde nieuws, verschillende bronnen</h3>` + lijst.map(c => {
+    const g = {};
+    c.berichten.forEach(b => { const k = b.kamp || (b.staat ? "staat" : "overig"); (g[k] = g[k] || []).push(b); });
+    const kampen = Object.keys(g).sort((a, b) => KAMPVOLGORDE.indexOf(a) - KAMPVOLGORDE.indexOf(b));
+    return `<article class="vgl"><div class="nmeta"><span class="ftag">${c.berichten.length} bronnen · ${kampen.length} ${kampen.length===1 ? "perspectief" : "perspectieven"}</span>${c.plaats ? `<span class="nplaats">${esc(c.plaats)}</span>` : ""}<span>laatst ${nTijd(c.laatst)}</span></div>
+      <h3>${markeer(c.kop)}</h3>
+      <div class="vglgroepen">${kampen.map(k => `<div class="vglgroep ${kampKlasse(k)}"><p class="vglkop">${esc(kampNaam(k))}</p>${g[k].map(b => `<a class="vglitem" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="nmeta"><b>${esc(b.bron)}</b><span class="lbl${b.staat ? " staat" : ""}">${esc(b.label)}</span></span><span class="vgltitel">${markeer(b.titel)}</span></a>`).join("")}</div>`).join("")}</div>
+    </article>`;
+  }).join("");
+}
+
+/* ---------- zoeken in alles ---------- */
+function zoekView(){
+  const q = norm(state.q.trim());
+  if(!AGENDA) laadAgenda();
+  const art = sorted.filter(a => norm(a.title + " " + a.intro + " " + (a.series || "")).includes(q));
+  const fl = (FLITSEN || []).filter(f => norm(f.titel + " " + (f.laatste?.tekst || "")).includes(q));
+  const ag = (AGENDA || []).filter(i => norm(i.titel + " " + (i.toelichting || "") + " " + (i.plaats || "")).includes(q));
+  const nw = (NIEUWS?.berichten || []).filter(b => norm(b.titel + " " + b.samenvatting + " " + b.bron).includes(q));
+  const totaal = art.length + fl.length + ag.length + nw.length;
+  let html = `<section class="dhead"><h2>Zoeken: “${esc(state.q.trim())}”</h2><p>${totaal ? `${totaal} ${totaal===1 ? "resultaat" : "resultaten"} in artikelen, flitsen, agenda en nieuwsstroom.` : "Geen resultaten. Probeer een ander woord."}</p></section>`;
+  const blok = (titel, n, inhoud, meer) => n ? `<section class="zoekblok"><h3 class="daykop">${titel} <span class="n">${n}</span></h3>${inhoud}${meer || ""}</section>` : "";
+  html += blok("Flitsen", fl.length, `<div class="fgrid">${fl.slice(0,4).map(f => `<a class="fcard" href="#flits-${f.id}"><span class="ftag">Flits</span><strong>${esc(f.titel)}</strong>${f.laatste ? `<span class="flast">${esc(f.laatste.tekst.slice(0,120))}</span>` : ""}</a>`).join("")}</div>`);
+  html += blok("Artikelen", art.length, `<ul class="zoeklijst">${art.slice(0,6).map(a => `<li><a href="#artikel-${a.id}"><span class="cat">${rubriekShort(a)}</span> <span class="fmeta">${fmtShort.format(new Date(a.date))}</span><strong>${esc(a.title)}</strong></a></li>`).join("")}</ul>`, art.length > 6 ? `<p><button class="btn ghost" data-act="ga" data-id="alles">Alle ${art.length} artikelen</button></p>` : "");
+  html += blok("Agenda", ag.length, `<ul class="aglist">${ag.slice(0,4).map(i => agendaItemHTML(i, true)).join("")}</ul>`, `<p><button class="btn ghost" data-act="ga" data-id="agenda">Naar de agenda</button></p>`);
+  html += blok("Nieuwsstroom", nw.length, `<ul class="newslist">${nw.slice(0,8).map(b => newsItem(b, false)).join("")}</ul>`, nw.length > 8 ? `<p><button class="btn ghost" data-act="ga" data-id="stroom">Alle ${nw.length} berichten</button></p>` : "");
+  return html;
+}
+
+/* ---------- installeren ---------- */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
+window.addEventListener("appinstalled", () => { installPrompt = null; try { localStorage.setItem("hag-install-weg", "1"); } catch(e) {} });
+const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function installBalk(){
+  if(isStandalone()) return "";
+  try { if(localStorage.getItem("hag-install-weg")) return ""; } catch(e) {}
+  return `<div class="installbalk"><img src="/icons/icon-192.png" alt="" width="44" height="44"><div><strong>Zet de app op je beginscherm</strong><span>Altijd één tik weg, en nodig voor meldingen op de iPhone.</span></div>
+    <button class="btn small" data-act="installeer">Installeren</button><button class="sluit" data-act="installweg" aria-label="Niet meer tonen">×</button></div>`;
+}
+async function installeer(){
+  if(installPrompt){ installPrompt.prompt(); const k = await installPrompt.userChoice; installPrompt = null; if(k.outcome==="accepted"){ document.querySelector(".installbalk")?.remove(); } return; }
+  location.hash = "#installeren";
+}
+function renderInstalleren(){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true; document.getElementById("tabs").hidden = true; window.scrollTo(0,0);
+  const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua), android = /android/i.test(ua);
+  main.innerHTML = `<article class="reader"><button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug</button>
+    <h1>App op je beginscherm</h1>
+    ${isStandalone() ? `<div class="note"><p>Je gebruikt de app al vanaf je beginscherm.</p></div>` : ""}
+    <p class="aanleiding">Je hoeft niets te downloaden uit een appwinkel. Zet Het Alternatieve Geluid op je beginscherm, dan opent hij als een gewone app, met het logo als icoon.</p>
+    ${installPrompt ? `<p><button class="btn" data-act="installeer">Nu installeren</button></p>` : ""}
+    <h2 class="kop">${ios ? "Op je iPhone of iPad" : "iPhone en iPad"}</h2>
+    <ol class="stappen"><li>Open deze pagina in <b>Safari</b>.</li><li>Tik onderaan op het <b>deelicoon</b> (het vierkantje met de pijl omhoog).</li><li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li><li>Open de app voortaan vanaf je beginscherm. Pas dan werken ook de meldingen.</li></ol>
+    <h2 class="kop">${android ? "Op je Android-telefoon" : "Android"}</h2>
+    <ol class="stappen"><li>Open deze pagina in <b>Chrome</b>.</li><li>Tik rechtsboven op de <b>drie puntjes</b>.</li><li>Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li></ol>
+    <h2 class="kop">Op je computer</h2>
+    <ol class="stappen"><li>In Chrome of Edge staat rechts in de adresbalk een <b>installeer-icoon</b> (een schermpje met een pijl).</li><li>Klik erop en kies <b>Installeren</b>.</li></ol>
+  </article>`;
+  document.getElementById("back").onclick = () => history.back();
+}
+
+/* ---------- privacyverklaring ---------- */
+function renderPrivacy(){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true; document.getElementById("tabs").hidden = true; window.scrollTo(0,0);
+  main.innerHTML = `<article class="reader privacy-pagina"><button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug</button>
+  <h1>Privacyverklaring</h1>
+  <p class="meta">Laatst bijgewerkt: 10 november 2026</p>
+  <div class="body">
+  <p>Deze verklaring gaat over de app van Het Alternatieve Geluid. We verwerken zo weinig mogelijk gegevens. Je hebt geen account nodig, we plaatsen geen trackingcookies en we gebruiken geen advertenties of bezoekersstatistieken.</p>
+  <h2>Wie is verantwoordelijk?</h2>
+  <p>Het Alternatieve Geluid, Ilias Tahiri. Contact: <a href="mailto:hetalternatievegeluid@gmail.com">hetalternatievegeluid@gmail.com</a>.</p>
+  <h2>Welke gegevens en waarom?</h2>
+  <p><b>Reacties en gesprekken.</b> Als je reageert bij een flits of meepraat in Gesprekken, bewaren we de naam die je zelf kiest, je tekst en het tijdstip. Dat is nodig om je bericht te tonen en te modereren. We vragen geen e-mailadres. Kies dus gerust een naam die niet naar jou herleidbaar is. Grondslag: ons gerechtvaardigd belang bij een open en veilig gesprek.</p>
+  <p><b>Spambescherming.</b> Om te voorkomen dat iemand de app volspamt, maken we van je internetverbinding een versleutelde code die elke dag verandert. Je IP-adres zelf bewaren we niet. De code telt na tien minuten niet meer mee.</p>
+  <p><b>Meldingen.</b> Zet je meldingen aan, dan bewaren we het technische adres dat je browser daarvoor aanmaakt, en de onderwerpen die je kiest. Geen naam, e-mailadres of telefoonnummer. Grondslag: jouw toestemming. Je trekt die in door meldingen uit te zetten via het belletje. Daarna verwijderen we het adres.</p>
+  <p><b>Op je eigen toestel.</b> Sommige keuzes bewaart de app alleen op je eigen telefoon of computer: bewaarde artikelen, gevolgde dossiers, je gekozen naam voor reacties en je voorleessnelheid. Die gegevens komen niet bij ons.</p>
+  <h2>Hoe lang bewaren we het?</h2>
+  <p>Reacties en berichten bewaren we zolang de flits of gespreksruimte bestaat, tenzij je vraagt om verwijdering. Meldingsadressen bewaren we tot je je afmeldt, of tot ze niet meer werken. Wekelijks maken we een versleutelde back-up, waarvan we de laatste twaalf bewaren.</p>
+  <h2>Wie helpt ons daarbij?</h2>
+  <p>De app draait bij <b>Netlify</b> (hosting en opslag), en de broncode en versleutelde back-ups staan bij <b>GitHub</b>. Beide zijn Amerikaanse bedrijven, dus gegevens kunnen buiten de EU worden verwerkt. Meldingen worden afgeleverd via de dienst van de maker van je browser, zoals Google, Apple of Mozilla. Bij het laden van de app worden lettertypen opgehaald bij <b>Google Fonts</b> en voor de wereldbol en grafieken onderdelen bij <b>jsDelivr</b>. Daarbij ziet die dienst je IP-adres. Afbeeldingen bij berichten in de nieuwsstroom komen rechtstreeks van de nieuwsbron. Op de pagina Over staat een voorvertoning van een YouTube-video; die afbeelding wordt geladen bij YouTube (Google). Bij video's worden voorbeeldafbeeldingen bij TikTok geladen, en de video zelf pas als je op afspelen tikt; vanaf dat moment kan TikTok gegevens over je bezoek verwerken.</p>
+  <h2>Je rechten</h2>
+  <p>Je kunt ons vragen welke gegevens we van je hebben, en vragen om ze te verbeteren of te verwijderen. Mail ons, en noem erbij welke reactie of welk bericht het gaat. Omdat we geen accounts hebben, kunnen we je alleen helpen als je aangeeft om welke berichten het gaat. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+  <h2>Wijzigingen</h2>
+  <p>Verandert er iets in hoe de app met gegevens omgaat, dan passen we deze verklaring aan. De datum bovenaan laat zien wanneer dat voor het laatst gebeurde.</p>
+  </div></article>`;
+  document.getElementById("back").onclick = () => history.back();
+}
+
+/* ---------- tech & AI ---------- */
+let BEURS = null, KORTB = null, kortBBezig = false;
+async function laadBeurs(){
+  try { const r = await fetch("/api/beurs", {cache:"no-cache"}); BEURS = r.ok ? await r.json() : {fout:true}; } catch(e){ BEURS = {fout:true}; }
+  if(state.cat==="tech" && !location.hash) renderList();
+}
+async function laadKortB(){
+  if(kortBBezig) return; kortBBezig = true;
+  try { const r = await fetch("/api/beurs?kort=1"); KORTB = r.ok ? (await r.json()).aandelen : []; } catch(e){ KORTB = []; }
+  if(state.cat==="start" && !location.hash) renderList();
+}
+const valutaTeken = v => ({USD:"$", EUR:"€"}[v] || (v ? v + " " : ""));
+function sparkline(punten, n = 60){
+  const p = punten.slice(-n); if(p.length < 2) return "";
+  const vs = p.map(x => x[1]), min = Math.min(...vs), max = Math.max(...vs), w = 120, h = 34;
+  const pts = vs.map((v,i) => `${(i/(vs.length-1)*w).toFixed(1)},${(h - 2 - (max===min ? .5 : (v-min)/(max-min)) * (h-4)).toFixed(1)}`).join(" ");
+  const op = vs.at(-1) >= vs[0];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${op ? "#2E7D5B" : "var(--accent)"}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const TECH_RE = /(^|[^\p{L}])(nvidia|openai|anthropic|chatgpt|gemini|copilot|artificial intelligence|kunstmatige intelligentie|ai|agi|apple|iphone|microsoft|google|alphabet|meta|zuckerberg|amazon|tesla|musk|tsmc|asml|samsung|intel|amd|broadcom|huawei|bytedance|tiktok|deepseek|chips?|chipmaker|semiconductors?|halfgeleiders?|datacent(er|re)s?|data cent(er|re)s?|cyber\w*|hack\w*|quantum|robot\w*|big tech)(?![\p{L}])/iu;
+const BEDRIJF_WOORDEN = {NVDA:"nvidia|jensen huang", MSFT:"microsoft|nadella", AAPL:"apple|iphone|tim cook", GOOGL:"google|alphabet|pichai|gemini", AMZN:"amazon|aws|bezos|jassy", META:"meta|zuckerberg|facebook|instagram|whatsapp", TSLA:"tesla|musk", AVGO:"broadcom", TSM:"tsmc|taiwan semiconductor", "ASML.AS":"asml", AMD:"amd", INTC:"intel"};
+function bedrijfNieuws(g){
+  const w = BEDRIJF_WOORDEN[g.symbool]; if(!w) return [];
+  const re = new RegExp(`(^|[^\\p{L}])(${w})(?![\\p{L}])`, "iu");
+  return (NIEUWS?.berichten || []).filter(b => re.test(" " + b.titel + " ")).slice(0, 8);
+}
+function techView(){
+  let html = `<section class="dhead"><h2>Tech &amp; AI</h2><p>De AI-race, chips, Big Tech en wat technologie met macht doet: het nieuws uit techmedia wereldwijd, naast de koersen van de grote techbedrijven. Koersen komen van Yahoo Finance, zijn indicatief en kunnen een kwartier vertraagd zijn. Dit is geen beleggingsadvies.</p></section>`;
+  if(BEURS.fout || !BEURS.aandelen) html += `<div class="note"><p>De koersen zijn nu niet bereikbaar. Het nieuws hieronder werkt wel.</p></div>`;
+  else {
+    const idx = BEURS.aandelen.filter(a => a.soort==="index"), aand = BEURS.aandelen.filter(a => a.soort==="aandeel");
+    if(idx.length) html += `<div class="indexen">${idx.map(a => `<span><b>${esc(a.naam)}</b> ${nf(a.koers, 0)} ${pctHTML(a.pct)}</span>`).join("")}</div>`;
+    html += `<div class="koersen">${aand.map(a => `<button class="koers${state.aandeel===a.symbool ? " actief" : ""}" data-act="aandeel" data-id="${esc(a.symbool)}">
+        <span class="knaam">${esc(a.naam)}</span><span class="ksym">${esc(a.symbool.replace(".AS",""))}</span>
+        <span class="kkoers">${valutaTeken(a.valuta)}${nf(a.koers, 2)}</span><span class="kpct">${pctHTML(a.pct)} <small>vandaag</small></span>${sparkline(a.punten)}</button>`).join("")}</div>`;
+    const g = BEURS.aandelen.find(a => a.symbool===state.aandeel) || aand[0];
+    if(g){
+      html += `<section class="koersdetail" id="koersdetail"><div class="kdkop"><h3>${esc(g.naam)}</h3><span class="kkoers">${valutaTeken(g.valuta)}${nf(g.koers, 2)}</span>${pctHTML(g.pct)}</div>
+        <p class="fmeta">Maand ${g.maand!==null ? pctHTML(g.maand) : "–"} · Jaar ${g.jaar!==null ? pctHTML(g.jaar) : "–"}${g.tijd ? " · koers van " + nTijd(g.tijd) : ""}</p>
+        <div class="chips periode">${[[30,"1 maand"],[90,"3 maanden"],[365,"1 jaar"]].map(([d,t]) => `<button class="chip" data-act="koersbereik" data-id="${d}" aria-pressed="${state.koersBereik===d}">${t}</button>`).join("")}</div>
+        <div class="grafiek" id="koersgrafiek"></div>
+        <h4 class="daykop">Nieuws over ${esc(g.naam)}</h4>
+        ${(g.nieuws = g.nieuws?.length ? g.nieuws : bedrijfNieuws(g)).length ? `<ul class="newslist compact">${g.nieuws.map(n => `<li class="news"><div class="nmeta"><time>${nTijd(n.tijd)}</time><b>${esc(n.bron)}</b><span class="lbl${n.staat?" staat":""}">${esc(n.label)}</span></div><a class="ntitle" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titel)}</a></li>`).join("")}</ul>` : `<p class="fmeta">Nog geen nieuws over ${esc(g.naam)} in het archief. Dat vult zich vanzelf naarmate de nieuwsstroom draait.</p>`}
+      </section>`;
+    }
+    if(BEURS.bewegingen?.length) html += `<h3 class="daykop">Opvallende koersbewegingen (afgelopen maand)</h3>
+      <p class="stroom-intro">Dagen waarop een aandeel meer dan 5 procent steeg of daalde, met het nieuws over dat bedrijf van rond dat moment. Gelijktijdig nieuws is niet per se de oorzaak: koersen bewegen ook door kwartaalcijfers, rentebesluiten en de stemming op de beurs als geheel.</p>
+      ${BEURS.bewegingen.slice(0,8).map(b => `<div class="bew"><div class="nmeta"><time>${fmtShort.format(new Date(b.datum))}</time><b>${esc(b.naam)}</b>${pctHTML(b.pct)}<span>van ${valutaTeken(b.valuta)}${nf(b.van,2)} naar ${valutaTeken(b.valuta)}${nf(b.naar,2)}</span></div>
+        ${b.nieuws.length ? `<ul class="newslist compact">${b.nieuws.map(n => `<li class="news"><div class="nmeta"><time>${nTijd(n.tijd)}</time><b>${esc(n.bron)}</b></div><a class="ntitle" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.titel)}</a></li>`).join("")}</ul>` : `<p class="fmeta">Geen nieuws over dit bedrijf in het archief rond deze datum.</p>`}</div>`).join("")}`;
+  }
+  const vgl = (NIEUWS?.vergelijking || []).filter(c => c.secties.includes("tech")).slice(0,2);
+  if(vgl.length) html += `<h3 class="daykop">Bronvergelijking</h3>${vgl.map(c => `<article class="vgl"><div class="nmeta"><span class="ftag">${c.berichten.length} bronnen</span><span>laatst ${nTijd(c.laatst)}</span></div><h3>${esc(c.kop)}</h3>${c.berichten.slice(0,4).map(b => `<a class="vglitem" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="nmeta"><b>${esc(b.bron)}</b><span class="lbl${b.staat?" staat":""}">${esc(b.label)}</span></span><span class="vgltitel">${esc(b.titel)}</span></a>`).join("")}</article>`).join("")}`;
+  const ag = (AGENDA || []).filter(i => i.sectie==="tech" && (i.eind || i.start) >= vandaagIso()).slice(0,3);
+  if(ag.length) html += `<h3 class="daykop">Op de agenda</h3><ul class="aglist">${ag.map(i => agendaItemHTML(i, true)).join("")}</ul>`;
+  let nw = (NIEUWS?.berichten || []).filter(b => b.secties.includes("tech"));
+  if(!nw.length) nw = (NIEUWS?.berichten || []).filter(b => TECH_RE.test(" " + b.titel + " "));
+  nw = nw.slice(0, 15);
+  html += hagBlok("tech", null, "Van Het Alternatieve Geluid over tech en AI");
+  html += `<h3 class="daykop">Laatste tech- en AI-nieuws</h3>${nw.length ? `<ul class="newslist">${nw.map(b => newsItem(b, false)).join("")}</ul><p><button class="btn ghost" data-act="stroom" data-id="tech">Alle tech- en AI-berichten</button></p>` : `<p class="stroom-intro">Nog geen berichten.</p>`}`;
+  return html;
+}
+async function tekenKoers(){
+  const box = document.getElementById("koersgrafiek"); if(!box || !BEURS?.aandelen) return;
+  const g = BEURS.aandelen.find(a => a.symbool===state.aandeel) || BEURS.aandelen.find(a => a.soort==="aandeel"); if(!g) return;
+  try { if(!window.d3) await laadScript(BIB.d3); } catch(e){ box.innerHTML = `<p class="stroom-intro">De grafiek kon niet worden geladen.</p>`; return; }
+  const grens = new Date(); grens.setDate(grens.getDate() - state.koersBereik); const gs = grens.toISOString().slice(0,10);
+  const p = g.punten.filter(x => x[0] >= gs).map(([d,v]) => ({d:new Date(d), v}));
+  if(p.length < 2){ box.innerHTML = `<p class="stroom-intro">Te weinig gegevens.</p>`; return; }
+  const W = box.clientWidth || 600, H = Math.round(Math.min(300, Math.max(200, W * .5))), m = {t:12, r:12, b:26, l:50};
+  const x = d3.scaleTime().domain(d3.extent(p, q => q.d)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain(d3.extent(p, q => q.v)).nice().range([H - m.b, m.t]);
+  const svg = d3.create("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("role", "img").attr("aria-label", `Koers ${g.naam}`);
+  svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 480 ? 4 : 6).tickSizeOuter(0).tickFormat(d3.timeFormat(state.koersBereik > 200 ? "%b %y" : "%e %b")));
+  svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(v => valutaTeken(g.valuta) + nf(v, 0)));
+  svg.selectAll(".tick line").attr("stroke", "var(--line)"); svg.selectAll(".domain").attr("stroke", "var(--line)"); svg.selectAll("text").attr("fill", "var(--muted)").attr("font-size", 11);
+  const op = p.at(-1).v >= p[0].v, kleur = op ? "#2E7D5B" : "var(--accent)";
+  svg.append("path").attr("d", d3.area().x(q => x(q.d)).y0(H - m.b).y1(q => y(q.v))(p)).attr("fill", kleur).attr("opacity", .08);
+  svg.append("path").attr("d", d3.line().x(q => x(q.d)).y(q => y(q.v))(p)).attr("fill", "none").attr("stroke", kleur).attr("stroke-width", 2);
+  for(const b of (BEURS.bewegingen || []).filter(b => b.symbool===g.symbool && b.datum >= gs))
+    svg.append("circle").attr("cx", x(new Date(b.datum))).attr("cy", y(b.naar)).attr("r", 5).attr("fill", "var(--bg)").attr("stroke", "var(--accent)").attr("stroke-width", 2).append("title").text(`${fmtShort.format(new Date(b.datum))}: ${b.pct>0?"+":""}${nf(b.pct,1)}%`);
+  const hulp = svg.append("g").style("display", "none");
+  hulp.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", "var(--muted)").attr("stroke-dasharray", "2 2");
+  const t = hulp.append("text").attr("y", m.t + 12).attr("font-size", 12).attr("font-weight", 600).attr("fill", "var(--ink)");
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
+    .on("pointermove", e => { const [px] = d3.pointer(e), i = Math.min(p.length-1, d3.bisector(q => q.d).center(p, x.invert(px))); hulp.style("display", null).attr("transform", `translate(${px},0)`); t.attr("text-anchor", px > W/2 ? "end" : "start").attr("x", px > W/2 ? -6 : 6).text(`${d3.timeFormat("%e %b")(p[i].d)}: ${valutaTeken(g.valuta)}${nf(p[i].v, 2)}`); })
+    .on("pointerleave", () => hulp.style("display", "none"));
+  box.innerHTML = ""; box.append(svg.node());
+}
+window.addEventListener("resize", () => { clearTimeout(grafiekTimer); grafiekTimer = setTimeout(() => { if(state.cat==="tech" && !location.hash) tekenKoers(); }, 250); });
+
+/* ---------- Het Alternatieve Geluid: uitgelicht en gerelateerd ---------- */
+let UITGELICHT = {};
+async function laadUitgelicht(){
+  try { const r = await fetch("/api/uitgelicht"); if(r.ok) UITGELICHT = await r.json(); } catch(e) {}
+  if(!location.hash && ["start","alles","stroom","tech"].includes(state.cat) && ARTICLES.length) renderList();
+}
+function hagArtikelen(sectie, zoek, n = 3){
+  const gepind = (UITGELICHT[sectie] || []).map(byId).filter(Boolean);
+  let rest = sectie ? sorted.filter(a => (a.dossiers || []).includes(sectie)) : [];
+  if(zoek){ const q = norm(zoek); rest = rest.concat(sorted.filter(a => norm(a.title + " " + (a.intro || "")).includes(q))); }
+  const uit = []; for(const a of [...gepind, ...rest]) if(!uit.includes(a)) uit.push(a);
+  return {lijst: uit.slice(0, n), gepind: new Set(gepind.map(a => a.id))};
+}
+function hagKaart(a, gepind){
+  return `<a class="hagkaart" href="#artikel-${esc(a.id)}">${a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="hktekst">${gepind ? `<span class="uitgelichtlabel">Uitgelicht</span>` : ""}<span class="cat">${rubriekShort(a)}</span><strong>${esc(a.title)}</strong><span class="fmeta">${fmtShort.format(new Date(a.date))} ${new Date(a.date).getFullYear()}</span></span></a>`;
+}
+function hagBlok(sectie, zoek, titel){
+  const {lijst, gepind} = hagArtikelen(sectie, zoek);
+  if(!lijst.length) return "";
+  return `<section class="hagblok"><h3><img src="/icons/logo.png" alt="" width="24" height="24">${titel || "Van Het Alternatieve Geluid"}</h3><div class="hagkaarten">${lijst.map(a => hagKaart(a, gepind.has(a.id))).join("")}</div></section>`;
+}
+function uitgelichtBlok(sectie){
+  const l = (UITGELICHT[sectie] || []).map(byId).filter(Boolean);
+  if(!l.length) return "";
+  return `<section class="hagblok"><h3><img src="/icons/logo.png" alt="" width="24" height="24">Uitgelicht in dit dossier</h3><div class="hagkaarten">${l.map(a => hagKaart(a, true)).join("")}</div></section>`;
+}
+function uitgelichtStart(){
+  const ids = [...new Set(Object.values(UITGELICHT).flat())];
+  const l = ids.map(byId).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+  if(!l.length) return "";
+  return `<section class="hagblok"><h3><img src="/icons/logo.png" alt="" width="24" height="24">Uitgelicht door de redactie</h3><div class="hagkaarten">${l.map(a => hagKaart(a, false)).join("")}</div></section>`;
+}
+function artikelFilters(){
+  const jaren = [...new Set(ARTICLES.map(a => String(a.date).slice(0, 4)))].sort().reverse();
+  const actief = state.fDossier || state.fJaar;
+  return `<div class="filters"><p class="filterkop"><img src="/icons/logo.png" alt="" width="18" height="18">Artikelen van Het Alternatieve Geluid</p>
+    <label>Onderwerp <select data-filter="fDossier"><option value="">Alle onderwerpen</option>${DOSSIERS.map(d => `<option value="${esc(d.id)}" ${state.fDossier===d.id ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select></label>
+    <label>Jaar <select data-filter="fJaar"><option value="">Alle jaren</option>${jaren.map(j => `<option ${state.fJaar===j ? "selected" : ""}>${j}</option>`).join("")}</select></label>
+    ${actief ? `<button class="chip" data-act="filterweg">Filters wissen</button>` : ""}</div>`;
+}
+document.getElementById("main").addEventListener("change", e => {
+  const s = e.target.closest("select[data-filter]"); if(!s) return;
+  state[s.dataset.filter] = s.value; renderList();
+});
+
+/* ---------- framing-check ---------- */
+const KAMPVOLGORDE = ["west","kritisch","oekraine","rusland","rusland-onafh","iran","iran-opp","israel","golf","turkije","midden-oosten","china","azie","zuidazie","afrika","latam","tech","staat","overig"];
+const kampNaam = k => (NIEUWS?.kampen || {})[k] || ({staat:"Staatsmedia", overig:"Overig"})[k] || k;
+const kampKlasse = k => ["rusland","iran","china"].includes(k) ? "staat" : k === "west" ? "west" : "overig";
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+let FRAMING_REGELS = null;
+function framingRegels(){
+  if(FRAMING_REGELS || !NIEUWS?.framing) return FRAMING_REGELS || [];
+  FRAMING_REGELS = NIEUWS.framing.map(t => ({t, re: new RegExp(`(^|[^\\p{L}])(${t.namen.map(w => escRe(w.replace(/=$/, ""))).join("|")})(?![\\p{L}])`, "giu")}));
+  return FRAMING_REGELS;
+}
+function markeer(tekst){
+  const regels = framingRegels(); if(!regels.length) return esc(tekst);
+  const hits = [];
+  for(const {t, re} of regels){ re.lastIndex = 0; let m; while((m = re.exec(tekst))){ const st = m.index + m[1].length; hits.push([st, st + m[2].length, t]); if(re.lastIndex === m.index) re.lastIndex++; } }
+  hits.sort((a, b) => a[0] - b[0]);
+  let uit = "", pos = 0;
+  for(const [st, eind, t] of hits){ if(st < pos) continue; uit += esc(tekst.slice(pos, st)) + `<mark class="framing" tabindex="0" data-uitleg="${esc(t.term + ": " + t.uitleg)}">${esc(tekst.slice(st, eind))}</mark>`; pos = eind; }
+  return uit + esc(tekst.slice(pos));
+}
+function framingOverzicht(){
+  const regels = framingRegels(); if(!regels.length) return "";
+  const grens = Date.now() - 7 * 864e5;
+  const bs = (NIEUWS.berichten || []).filter(b => new Date(b.tijd).getTime() > grens && (!state.sectie || b.secties.includes(state.sectie)));
+  const perKamp = {}; bs.forEach(b => { const k = b.kamp || "overig"; perKamp[k] = (perKamp[k] || 0) + 1; });
+  const tel = new Map();
+  for(const b of bs){
+    const tekst = " " + b.titel + " " + (b.samenvatting || "") + " ";
+    for(const {t, re} of regels){ re.lastIndex = 0; if(re.test(tekst)){ const k = b.kamp || "overig"; if(!tel.has(t)) tel.set(t, new Map()); const m = tel.get(t); m.set(k, (m.get(k) || 0) + 1); } }
+  }
+  const rijen = [...tel.entries()].map(([t, m]) => ({t, m, tot: [...m.values()].reduce((a, b) => a + b, 0)})).sort((a, b) => b.tot - a.tot).slice(0, 10);
+  if(!rijen.length) return "";
+  return `<section class="framingcheck"><h3 class="daykop">Framing-check: welke woorden gebruikt wie?</h3>
+    <p class="stroom-intro">Hoe vaak woorden met politieke lading voorkomen in de koppen en samenvattingen van de afgelopen zeven dagen${state.sectie ? ` over ${esc(sectieNaam(state.sectie))}` : ""}, per soort bron. Tussen haakjes staat het percentage van alle berichten van dat soort bron. Het zegt iets over taalgebruik, niet automatisch over wie gelijk heeft.</p>
+    <ul class="framinglijst">${rijen.map(r => `<li><button class="framingterm" data-uitleg="${esc(r.t.term + ": " + r.t.uitleg)}">${esc(r.t.term)}</button><span class="framingkampen">${[...r.m.entries()].sort((a, b) => b[1] / perKamp[b[0]] - a[1] / perKamp[a[0]]).map(([k, n]) => `<span class="fk ${kampKlasse(k)}">${esc(kampNaam(k))} <b>${n}</b> <small>(${Math.round(n / perKamp[k] * 100)}%)</small></span>`).join("")}</span></li>`).join("")}</ul></section>`;
+}
+let uitlegTimer = null;
+document.addEventListener("click", e => {
+  const m = e.target.closest("mark.framing[data-uitleg], .framingterm"); if(!m) return;
+  e.preventDefault(); e.stopPropagation();
+  let box = document.getElementById("uitlegpop");
+  if(!box){ box = document.createElement("div"); box.id = "uitlegpop"; box.setAttribute("role", "status"); document.body.append(box); }
+  box.textContent = m.dataset.uitleg; box.classList.add("zichtbaar");
+  clearTimeout(uitlegTimer); uitlegTimer = setTimeout(() => box.classList.remove("zichtbaar"), 6000);
+}, true);
+
+/* ---------- over ---------- */
+function renderOver(){
+  const main = document.getElementById("main");
+  document.getElementById("tools").hidden = true; document.getElementById("tabs").hidden = true; window.scrollTo(0,0);
+  document.title = "Over | Het Alternatieve Geluid";
+  main.innerHTML = `<article class="reader over">
+    <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Terug</button>
+    <div class="overkop"><img src="/icons/logo-groot.png" alt="" width="96" height="96"><div><p class="meta">Over</p><h1>Het Alternatieve Geluid</h1><p class="aanleiding">Voor wie verder kijkt dan de krantenkop.</p></div></div>
+    <div class="body">
+      <h2>Wie ik ben</h2>
+      <p>Ik ben Ilias Tahiri, schrijver en maker van Het Alternatieve Geluid. Ik schrijf in het Nederlands over geopolitiek: de oorlogen, onderhandelingen en machtsverschuivingen die het nieuws bepalen, en wat ze betekenen voor Nederland en Europa.</p>
+      <p>Mijn achtergrond ligt in de jeugd- en sociale zorg. Daarnaast heb ik een NTI-certificaat Bestuurskunde &amp; Management behaald.</p>
+      <h2>Wat je hier vindt</h2>
+      <p>Vier soorten stukken: <b>nieuwsartikelen</b> over de ontwikkelingen van de week, <b>onderzoeksartikelen</b>, <b>analyses</b>, en de reeks <b>Een Andere Kijk</b>. Daarnaast volgt de app het nieuws van dit moment uit bronnen wereldwijd.</p>
+      <h2>Werkwijze</h2>
+      <p>Ik maak in mijn stukken onderscheid tussen wat vaststaat, wat betrokkenen zeggen, en mijn eigen interpretatie. Beweringen van staats- of partijgebonden bronnen geef ik weer als claim, met de bron erbij. Onderaan elk nieuwsartikel staat een bronverantwoording, met wat niet onafhankelijk kon worden geverifieerd.</p>
+      <p>In de nieuwsstroom toont de app ook bronnen als TASS, Press TV en Global Times. Niet omdat zij gelijk hebben, maar omdat je pas begrijpt hoe een conflict wordt uitgevochten als je ziet hoe elke kant het vertelt. Daarom staat bij elk bericht wat voor bron het is, en zijn staatsmedia gemarkeerd. Media die in de EU onder sancties vallen, zoals RT en Sputnik, staan er niet in.</p>
+      <h2>In de media</h2>
+      <a class="videokaart" href="https://www.youtube.com/watch?v=Fd-ctuwfwGY" target="_blank" rel="noopener">
+        <span class="videobeeld"><img src="https://i.ytimg.com/vi/Fd-ctuwfwGY/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="play" aria-hidden="true">▶</span></span>
+        <span class="videotekst"><b>Te gast bij De Nieuwe Wereld</b><span>Bekijk het gesprek op YouTube</span></span>
+      </a>
+      <h2>Volgen en contact</h2>
+      <p class="overlinks"><a href="https://x.com/HetAlternatieve" target="_blank" rel="noopener">X</a><a href="https://tiktok.com/@hetalternatievegeluid" target="_blank" rel="noopener">TikTok</a><a href="https://youtube.com/@HetAlternatieveGeluid" target="_blank" rel="noopener">YouTube</a><a href="https://instagram.com/hetalternatievegeluid" target="_blank" rel="noopener">Instagram</a><a href="https://hetalternatievegeluid.substack.com/" target="_blank" rel="noopener">Substack</a><a href="https://www.hetalternatievegeluid.nl" target="_blank" rel="noopener">Website</a></p>
+      <p>Vragen, tips of reacties: <a href="mailto:hetalternatievegeluid@gmail.com">hetalternatievegeluid@gmail.com</a>.</p>
+    </div>
+  </article>`;
+  document.getElementById("back").onclick = () => history.back();
+}
+
+/* ---------- TikTok-video's ---------- */
+let VIDEOS = null, videoBezig = false;
+async function laadVideos(){
+  if(videoBezig) return; videoBezig = true;
+  try { const r = await fetch("/api/tiktok"); VIDEOS = r.ok ? (await r.json()).videos || [] : []; } catch(e){ VIDEOS = []; }
+  videoBezig = false;
+  if(!location.hash && ["video","start"].includes(state.cat)) renderList();
+}
+function videoKaart(v, klein){
+  return `<article class="vkaart${klein ? " klein" : ""}" id="vk-${esc(v.videoId)}">
+    <button class="vbeeld" data-act="videospeel" data-id="${esc(v.videoId)}" aria-label="Video afspelen: ${esc(v.titel || "TikTok-video")}">
+      ${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+      <span class="vplay" aria-hidden="true">▶</span></button>
+    <div class="vtekst"><p class="xtekst">${esc((v.titel || "").slice(0, klein ? 110 : 220))}${(v.titel || "").length > (klein ? 110 : 220) ? "…" : ""}</p>
+      ${v.omschrijving && !klein ? `<p class="fmeta">${esc(v.omschrijving)}</p>` : ""}
+      <p class="fmeta">${v.datum ? fmtShort.format(new Date(v.datum + "T12:00:00")) : ""}${sectieNaam(v.sectie) ? " · " + esc(sectieNaam(v.sectie)) : ""} · <a href="${esc(v.url)}" target="_blank" rel="noopener">Op TikTok</a></p></div>
+  </article>`;
+}
+function videoView(){
+  let html = `<section class="dhead"><h2>Video's</h2><p>De infographic-video's van Het Alternatieve Geluid op TikTok: in een paar minuten bijgepraat over een complex onderwerp. De video laadt pas als je op afspelen tikt.</p></section>`;
+  if(!VIDEOS.length) return html + `<div class="empty"><strong>Nog geen video's</strong>Kijk binnenkort weer, of volg ons op <a href="https://tiktok.com/@hetalternatievegeluid" target="_blank" rel="noopener">TikTok</a>.</div>`;
+  const secties = [...new Set(VIDEOS.map(v => v.sectie).filter(Boolean))];
+  if(secties.length > 1) html += `<div class="chips">${[["", "Alles"], ...secties.map(sid => [sid, sectieNaam(sid) || sid])].map(([k, t]) => `<button class="chip" data-act="sectie" data-id="${esc(k)}" aria-pressed="${(state.sectie || "")===k}">${esc(t)}</button>`).join("")}</div>`;
+  return html + `<div class="vgrid">${VIDEOS.filter(v => !state.sectie || v.sectie === state.sectie).map(v => videoKaart(v, false)).join("")}</div>
+    <p><a class="btn ghost" href="https://tiktok.com/@hetalternatievegeluid" target="_blank" rel="noopener">Alle video's op TikTok</a></p>`;
+}
+function videoBlok(sectie){
+  const l = (VIDEOS || []).filter(v => v.sectie === sectie).slice(0, 2);
+  if(!l.length) return "";
+  return `<section class="xblok"><h3>Video's over dit onderwerp</h3><div class="vgrid klein">${l.map(v => videoKaart(v, true)).join("")}</div></section>`;
+}
+function speelVideo(id){
+  const k = document.getElementById("vk-" + id); if(!k) return;
+  const b = k.querySelector(".vbeeld");
+  b.outerHTML = `<div class="vspeler"><iframe src="https://www.tiktok.com/player/v1/${encodeURIComponent(id)}?autoplay=1&description=1&music_info=1&rel=0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="TikTok-video"></iframe></div>`;
+}
+
+/* ---------- headlines ---------- */
+function headlinesBlok(){
+  const grens = Date.now() - 24 * 36e5;
+  const cl = (NIEUWS?.vergelijking || []).filter(c => new Date(c.laatst).getTime() > grens).slice(0, 5);
+  if(cl.length < 2) return "";
+  const kaart = (c, groot) => {
+    const beeld = c.berichten.find(b => b.beeld)?.beeld;
+    const p = [...new Set(c.berichten.map(b => b.perspectief).filter(Boolean))];
+    const eerste = c.berichten.find(b => b.titel === c.kop) || c.berichten[0];
+    return `<a class="hlkaart${groot ? " groot" : ""}" href="${esc(eerste.url)}" target="_blank" rel="noopener">
+      ${beeld ? `<span class="hlbeeld"><img src="${esc(beeld)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>` : ""}
+      <span class="hltekst"><span class="nmeta"><b>${c.berichten.length} bronnen</b>${perspStippen(p)}${c.plaats ? `<span class="nplaats">${esc(c.plaats)}</span>` : ""}<span>${nTijd(c.laatst)}</span></span>
+      <strong>${esc(c.kop)}</strong><span class="fmeta">${esc(eerste.bron)}${c.berichten.length > 1 ? ` en ${c.berichten.length - 1} andere` : ""}</span></span></a>`;
+  };
+  return `<section class="headlines"><div class="htkop"><h3>Headlines</h3><button class="btn ghost small" data-act="modus" data-id="vergelijk">Vergelijk de bronnen</button></div>
+    ${kaart(cl[0], true)}<div class="hlgrid">${cl.slice(1).map(c => kaart(c, false)).join("")}</div></section>`;
+}
+function vorigeWeekBlok(){
+  if(!HOOGTE){ laadHoogtepunten(); return ""; }
+  const vw = HOOGTE.vorigeWeek; if(!vw?.items?.length) return "";
+  const f = d => fmtShort.format(new Date(d + "T12:00:00"));
+  HT_LIJST_HUIDIG = vw.items;
+  return `<section class="htkort vorigeweek"><div class="htkop"><h3>Belangrijkste nieuws van vorige week</h3><span class="fmeta">${f(vw.vanaf)} – ${f(vw.tot)}</span></div>
+    <ol class="htlijst">${vw.items.slice(0, 5).map((h, i) => htItem(h, i, false)).join("")}</ol>
+    <p><button class="btn ghost small" data-act="htnaar" data-id="vorigeWeek">Bekijk met alle bronnen</button></p></section>`;
+}
+
+/* ---------- routing ---------- */
+function route(){ routeBinnen(); zetTerugknop(); if(location.hash && location.hash !== "#"){ try { sessionStorage.setItem("hag-nav", "1"); } catch(e) {} } }
+function routeBinnen(){
+  stopVoorlezen();
+  document.getElementById("uitlegpop")?.classList.remove("zichtbaar");
+  if(location.hash==="#meldingen"){ clearInterval(flitsTimer); clearInterval(ruimteTimer); stopBol(); renderMeldingen(); return; }
+  if(location.hash==="#over"){ clearInterval(flitsTimer); clearInterval(ruimteTimer); stopBol(); renderOver(); return; }
+  if(location.hash==="#privacy"){ clearInterval(flitsTimer); clearInterval(ruimteTimer); stopBol(); renderPrivacy(); return; }
+  if(location.hash==="#installeren"){ clearInterval(flitsTimer); clearInterval(ruimteTimer); stopBol(); renderInstalleren(); return; }
+  if(location.hash==="#agenda"){ location.hash = ""; state.cat = "agenda"; renderTabs(); return; }
+  clearInterval(flitsTimer);
+  clearInterval(ruimteTimer);
+  const rm = location.hash.match(/^#ruimte-([a-z0-9-]+)$/);
+  if(rm){ stopBol(); renderRuimte(rm[1]); return; }
+  stopBol();
+  const fm = location.hash.match(/^#flits-([a-f0-9]{12})$/);
+  if(fm){ renderFlits(fm[1]); return; }
+  const m = location.hash.match(/^#artikel-([\w-]+)$/);
+  const a = m && byId(m[1]);
+  if(a){ renderReader(a); document.title = a.title + " | Het Alternatieve Geluid"; }
+  else { renderList(); document.title = "Het Alternatieve Geluid"; }
+}
+document.getElementById("home").addEventListener("click", e=>{
+  e.preventDefault(); state.cat="start"; state.q=""; state.dossier=null; document.getElementById("q").value="";
+  renderTabs(); if(location.hash) location.hash=""; else renderList(); window.scrollTo(0,0);
+});
+document.getElementById("main").addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  e.preventDefault();
+  const act = b.dataset.act;
+  if(act==="follow"){
+    if(followed.has(b.dataset.id)) followed.delete(b.dataset.id); else followed.add(b.dataset.id);
+    persistFollow(); renderList(); return;
+  }
+  if(act==="meer"){ state.limit += 80; renderList(); return; }
+  if(act==="videospeel"){ speelVideo(b.dataset.id); return; }
+  if(act==="filterweg"){ state.fDossier = ""; state.fJaar = ""; renderList(); return; }
+  if(act==="aandeel"){ state.aandeel = b.dataset.id; renderList(); document.getElementById("koersdetail")?.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if(act==="koersbereik"){ state.koersBereik = +b.dataset.id; document.querySelectorAll('[data-act="koersbereik"]').forEach(x=>x.setAttribute("aria-pressed", x===b)); tekenKoers(); return; }
+  if(act==="htperiode"){ state.htPeriode = b.dataset.id; renderList(); return; }
+  if(act==="htnaar"){ state.stroomModus = "hoogtepunten"; state.htPeriode = b.dataset.id || "dag"; renderList(); window.scrollTo(0,0); return; }
+  if(act==="perspnaar"){ state.persp = b.dataset.id; state.stroomModus = "lijst"; state.limit = 80; renderList(); window.scrollTo(0,0); return; }
+  if(act==="persp"){ state.persp = b.dataset.id || ""; state.limit = 80; renderList(); return; }
+  if(act==="modus"){ state.stroomModus = b.dataset.id; state.limit = 80; renderList(); return; }
+  if(act==="installeer"){ installeer(); return; }
+  if(act==="installweg"){ try { localStorage.setItem("hag-install-weg", "1"); } catch(err) {} b.closest(".installbalk")?.remove(); return; }
+  if(act==="ga" && b.dataset.id==="vergelijk"){ state.cat = "stroom"; state.stroomModus = "vergelijk"; state.sectie = null; renderTabs(); renderList(); window.scrollTo(0,0); return; }
+  if(act==="ga"){ const doel = b.dataset.id; if(doel.startsWith("#")){ location.hash = doel; return; } state.cat = doel; state.dossier = null; state.sectie = null; renderTabs(); renderList(); window.scrollTo(0,0); return; }
+  if(act==="naaragenda"){ state.cat = "agenda"; renderTabs(); renderList(); window.scrollTo(0,0); return; }
+  if(act==="agendafilter"){ state.agendaFilter = b.dataset.id || ""; renderList(); return; }
+  if(act==="reeks"){ state.reeks = b.dataset.id; document.querySelectorAll('[data-act="reeks"]').forEach(x=>x.setAttribute("aria-pressed", x===b)); tekenGrafiek(); return; }
+  if(act==="bereik"){ state.bereik = +b.dataset.id; document.querySelectorAll('[data-act="bereik"]').forEach(x=>x.setAttribute("aria-pressed", x===b)); tekenGrafiek(); return; }
+  if(act==="beweging"){ const el = document.getElementById("b-" + b.dataset.id); if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"), 1600); } return; }
+  if(act==="continent"){ state.cont = b.dataset.id || ""; state.conflict = null; state.schip = null; renderList(); if(bol?.draaiNaar && state.cont){ const k = CONFLICT.continenten[state.cont]; bol.draaiNaar(k.lon, k.lat); } return; }
+  if(act==="conflict"){ state.conflict = b.dataset.id; state.schip = null; kiesConflictUI(true); return; }
+  if(act==="schip"){ state.schip = b.dataset.id; kiesConflictUI(true); return; }
+  if(act==="infodicht"){ state.conflict = null; state.schip = null; kiesConflictUI(false); return; }
+  if(act==="sectie"){ state.sectie = b.dataset.id || null; state.limit = 80; state.plek = null; renderList(); return; }
+  if(act==="stroom"){ state.cat = "stroom"; state.sectie = b.dataset.id || null; state.dossier = null; state.limit = 80; }
+  if(act==="dossier"){ state.dossier = b.dataset.id; state.cat = "alles"; state.q = ""; document.getElementById("q").value = ""; }
+  if(act==="clear-dossier"){ state.dossier = null; }
+  renderTabs();
+  if(location.hash) location.hash = ""; else renderList();
+  window.scrollTo(0,0);
+});
+window.addEventListener("hashchange", route);
+/* ---------- navigatiegeschiedenis en terugknop ---------- */
+let herstelBezig = false;
+const momentopname = () => ({cont:state.cont, htPeriode:state.htPeriode, persp:state.persp, cat:state.cat, sectie:state.sectie, dossier:state.dossier, stroomModus:state.stroomModus, fDossier:state.fDossier, fJaar:state.fJaar, aandeel:state.aandeel, agendaFilter:state.agendaFilter || ""});
+function naRender(){
+  if(location.hash && location.hash !== "#"){ zetTerugknop(); return; }
+  const nu = momentopname(), vorige = history.state?.app;
+  if(!vorige) history.replaceState({app: nu}, "", location.pathname + location.search);
+  else if(!herstelBezig && JSON.stringify(vorige) !== JSON.stringify(nu)){
+    history.pushState({app: nu}, "", location.pathname + location.search);
+    try { sessionStorage.setItem("hag-nav", "1"); } catch(e) {}
+  }
+  zetTerugknop();
+}
+function zetTerugknop(){
+  const k = document.getElementById("terug"); if(!k) return;
+  k.hidden = state.cat === "start" && (!location.hash || location.hash === "#");
+}
+window.addEventListener("popstate", e => {
+  if(e.state?.app && (!location.hash || location.hash === "#")){
+    herstelBezig = true; Object.assign(state, e.state.app); renderTabs(); renderListBinnen(); herstelBezig = false; zetTerugknop(); window.scrollTo(0,0);
+  }
+});
+document.getElementById("terug").addEventListener("click", () => {
+  let binnen = false; try { binnen = !!sessionStorage.getItem("hag-nav"); } catch(e) {}
+  if(binnen && history.length > 1) history.back();
+  else { state.cat = "start"; state.dossier = null; state.sectie = null; renderTabs(); if(location.hash && location.hash !== "#") location.hash = ""; else renderList(); window.scrollTo(0,0); }
+});
+async function load(){
+  document.getElementById("main").innerHTML = `<p class="loading">Artikelen laden…</p>`;
+  try {
+    
+    // Probeer eerst de nieuwe artikel-API.
+    // Als die niet werkt, gebruik het bestaande artikelbestand.
+    let res;
+
+    try {
+      res = await fetch("/api/artikelen", { cache: "no-store" });
+      if (!res.ok) throw new Error("Artikel-API: " + res.status);
+    } catch (apiError) {
+      console.warn("Artikel-API niet bereikbaar, statisch bestand gebruiken.", apiError);
+      res = await fetch("/data/articles.json", { cache: "no-cache" });
+    }
+
+    if (!res.ok) throw new Error(res.status);
+
+    const data = await res.json();
+    ARTICLES = data.articles || [];
+    sorted = [...ARTICLES].sort((a,b)=> b.date.localeCompare(a.date));
+    DOSSIERS = (data.dossiers || [])
+      .map(d=>({
+        ...d,
+        ids: ARTICLES.filter(a=>(a.dossiers||[]).includes(d.id)).map(a=>a.id)
+      }))
+      .filter(d=>d.ids.length);
+
+    UPDATED = data.updated;
+
+    if(UPDATED) {
+      document.getElementById("updated").textContent =
+        "Bijgewerkt op " +
+        fmtFull.format(new Date(UPDATED)) +
+        " om " +
+        fmtTime.format(new Date(UPDATED)) + ".";
+    }
+
+    renderTabs();
+    route();
+
+  } catch(e) {
+    document.getElementById("main").innerHTML = `<div class="empty"><strong>De artikelen konden niet worden geladen</strong>Controleer je internetverbinding en probeer het opnieuw.<p><button class="btn" onclick="load()">Opnieuw proberen</button></p></div>`;
+  }
+}
+load();
+loadNieuws();
+loadFlitsen();
+laadUitgelicht();
+setInterval(()=>{ loadNieuws(); loadFlitsen(); }, 5*60*1000);
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script>
+</body>
+</html>

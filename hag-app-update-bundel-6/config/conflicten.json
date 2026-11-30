@@ -1,0 +1,1318 @@
+{
+ "_uitleg": "De conflicten op de wereldbol. 'status' is actief, spanning, bevroren of vredesproces. 'landen' zijn landcodes (ISO 3166 numeriek, drie cijfers) die bij een gekozen conflict in de kleur van die partij worden ingekleurd. 'stand' is de beginstand; via de beheerpagina kun je de actuele stand en status bijwerken. 'trefwoorden' koppelen het laatste nieuws uit de nieuwsstroom.",
+ "statussen": {
+  "actief": {
+   "naam": "Actieve oorlog",
+   "kleur": "#D7263D"
+  },
+  "spanning": {
+   "naam": "Spanning of broos bestand",
+   "kleur": "#F18F01"
+  },
+  "bevroren": {
+   "naam": "Bevroren conflict",
+   "kleur": "#5B7FA6"
+  },
+  "vredesproces": {
+   "naam": "Vredesproces",
+   "kleur": "#3BA55C"
+  }
+ },
+ "continenten": {
+  "europa": {
+   "naam": "Europa",
+   "lat": 50,
+   "lon": 20
+  },
+  "midden-oosten": {
+   "naam": "Midden-Oosten",
+   "lat": 29,
+   "lon": 45
+  },
+  "afrika": {
+   "naam": "Afrika",
+   "lat": 5,
+   "lon": 20
+  },
+  "azie": {
+   "naam": "Azië",
+   "lat": 28,
+   "lon": 100
+  },
+  "amerika": {
+   "naam": "Amerika",
+   "lat": 12,
+   "lon": -80
+  }
+ },
+ "conflicten": [
+  {
+   "id": "rusland-oekraine",
+   "naam": "Rusland–Oekraïne",
+   "continent": "europa",
+   "status": "actief",
+   "lat": 48.3,
+   "lon": 37.8,
+   "partijen": [
+    {
+     "naam": "Rusland",
+     "kleur": "#B23A2E",
+     "landen": [
+      "643"
+     ]
+    },
+    {
+     "naam": "Oekraïne",
+     "kleur": "#E3B505",
+     "landen": [
+      "804"
+     ]
+    },
+    {
+     "naam": "Belarus (bondgenoot Rusland)",
+     "kleur": "#C9786F",
+     "landen": [
+      "112"
+     ]
+    }
+   ],
+   "start": "Rusland valt Oekraïne op 24 februari 2022 op grote schaal binnen. Het conflict begon al in 2014, met de annexatie van de Krim en de door Rusland gesteunde opstand in de Donbas.",
+   "geschiedenis": "Na de Euromaidan-revolutie (2013–2014) annexeerde Rusland de Krim en ontstond oorlog in Donetsk en Loehansk. De Minsk-akkoorden (2014–2015) bevroren het conflict deels. In 2022 volgde de grootschalige invasie, waarna Rusland vier Oekraïense regio's annexeerde, wat internationaal niet wordt erkend.",
+   "verloop": "Het Russische offensief op Kyiv mislukte in 2022; Oekraïne heroverde dat jaar Charkiv en Cherson. Het tegenoffensief van 2023 leverde weinig op. Sindsdien is het een uitputtingsoorlog met langzame Russische opmars in de Donbas, massale drone- en raketaanvallen op steden en energie-infrastructuur, en Oekraïense aanvallen diep in Rusland. Noord-Koreaanse troepen vochten in 2024–2025 in de regio Koersk.",
+   "stand": "In november 2026 spraken Rusland, Oekraïne en de VS in Abu Dhabi voor het eerst in negen maanden rechtstreeks; dat leverde een gevangenenruil op maar geen doorbraak. Oekraïne overlegde daarna met de VS en Europese landen; Rusland weigert de gesprekken uit te breiden. Beide kanten voerden zware lange-afstandsaanvallen uit, waaronder op de Krimbrug.",
+   "standDatum": "november 2026",
+   "trefwoorden": [
+    "Oekraïne",
+    "Ukraine",
+    "Kyiv",
+    "Kiev",
+    "Donbas",
+    "Donetsk",
+    "Zaporizh",
+    "Kharkiv",
+    "Charkiv",
+    "Zelensky",
+    "Poetin",
+    "Putin",
+    "Abu Dhabi"
+   ],
+   "sectie": "oekraine",
+   "bronnen": [
+    [
+     "Al Jazeera, 17 nov 2026",
+     "https://aljazeera.com/news/2026/11/17/ukraine-holds-peace-talks-with-us-europe-as-conflict-escalates"
+    ]
+   ]
+  },
+  {
+   "id": "transnistrie",
+   "naam": "Transnistrië (Moldavië)",
+   "continent": "europa",
+   "status": "bevroren",
+   "lat": 47.0,
+   "lon": 29.5,
+   "partijen": [
+    {
+     "naam": "Moldavië",
+     "kleur": "#4F86C6",
+     "landen": [
+      "498"
+     ]
+    },
+    {
+     "naam": "Transnistrië (door Rusland gesteund)",
+     "kleur": "#B23A2E",
+     "landen": []
+    }
+   ],
+   "start": "Na een korte oorlog in 1992 maakt de regio Transnistrië zich feitelijk los van Moldavië.",
+   "geschiedenis": "Bij het uiteenvallen van de Sovjet-Unie verklaarde de Russischtalige strook ten oosten van de Dnjestr zich onafhankelijk. Russische troepen grepen in 1992 in. Sindsdien is Transnistrië een niet-erkende staat met een Russische troepenmacht van ruim duizend man.",
+   "verloop": "Het conflict is sinds 1992 bevroren: er wordt niet gevochten, maar een oplossing ontbreekt. De oorlog in Oekraïne vergrootte de spanning. Begin 2025 stopte de Russische gaslevering via Oekraïne, wat Transnistrië in een energiecrisis bracht.",
+   "stand": "Bevroren conflict; Moldavië streeft naar EU-lidmaatschap en wil reïntegratie, Rusland houdt troepen in de regio.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Transnistr",
+    "Moldova",
+    "Moldavië",
+    "Tiraspol"
+   ],
+   "sectie": "europa",
+   "bronnen": []
+  },
+  {
+   "id": "georgie",
+   "naam": "Abchazië en Zuid-Ossetië (Georgië)",
+   "continent": "europa",
+   "status": "bevroren",
+   "lat": 42.6,
+   "lon": 43.6,
+   "partijen": [
+    {
+     "naam": "Georgië",
+     "kleur": "#4F86C6",
+     "landen": [
+      "268"
+     ]
+    },
+    {
+     "naam": "Rusland",
+     "kleur": "#B23A2E",
+     "landen": [
+      "643"
+     ]
+    }
+   ],
+   "start": "De afscheiding van Abchazië en Zuid-Ossetië begint met oorlogen in 1991–1993; in augustus 2008 volgt een vijfdaagse oorlog tussen Rusland en Georgië.",
+   "geschiedenis": "Na de oorlog van 2008 erkende Rusland beide gebieden als onafhankelijk en stationeerde er troepen. Vrijwel geen ander land erkent die onafhankelijkheid.",
+   "verloop": "Sinds 2008 bevroren. Rusland schuift de feitelijke grens soms op ('borderisation'). Binnenlandse politieke onrust in Georgië sinds 2024 maakt de verhouding met de EU en Rusland gevoelig.",
+   "stand": "Bevroren conflict, met Russische militaire aanwezigheid in beide regio's.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Abkhazia",
+    "Abchazië",
+    "South Ossetia",
+    "Zuid-Ossetië",
+    "Georgia's",
+    "Tbilisi"
+   ],
+   "sectie": "europa",
+   "bronnen": []
+  },
+  {
+   "id": "kosovo-servie",
+   "naam": "Kosovo–Servië",
+   "continent": "europa",
+   "status": "spanning",
+   "lat": 42.6,
+   "lon": 20.9,
+   "partijen": [
+    {
+     "naam": "Servië",
+     "kleur": "#8E5BA8",
+     "landen": [
+      "688"
+     ]
+    },
+    {
+     "naam": "Kosovo",
+     "kleur": "#4F86C6",
+     "landen": []
+    }
+   ],
+   "start": "De oorlog in Kosovo (1998–1999) eindigt na NAVO-bombardementen op Servië; Kosovo verklaart zich in 2008 onafhankelijk.",
+   "geschiedenis": "Servië erkent de onafhankelijkheid niet, net als onder meer Rusland, China en vijf EU-landen. In het noorden van Kosovo woont een Servische meerderheid. De NAVO-missie KFOR is er nog steeds.",
+   "verloop": "Door de EU bemiddelde gesprekken leverden afspraken op die maar deels zijn uitgevoerd. In september 2023 viel een gewapende Servische groep een dorp in Noord-Kosovo binnen (Banjska), waarbij een Kosovaarse agent omkwam.",
+   "stand": "Gespannen maar zonder gevechten; normalisatie tussen beide landen ligt stil.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Kosovo",
+    "Serbia",
+    "Servië",
+    "Pristina",
+    "Belgrade",
+    "Belgrado"
+   ],
+   "sectie": "europa",
+   "bronnen": []
+  },
+  {
+   "id": "cyprus",
+   "naam": "Cyprus",
+   "continent": "europa",
+   "status": "bevroren",
+   "lat": 35.2,
+   "lon": 33.4,
+   "partijen": [
+    {
+     "naam": "Republiek Cyprus",
+     "kleur": "#4F86C6",
+     "landen": [
+      "196"
+     ]
+    },
+    {
+     "naam": "Turkije (Noord-Cyprus)",
+     "kleur": "#C0392B",
+     "landen": [
+      "792"
+     ]
+    }
+   ],
+   "start": "In 1974 bezet Turkije het noorden van Cyprus, na een door Griekenland gesteunde staatsgreep.",
+   "geschiedenis": "Sindsdien is het eiland verdeeld door een VN-bufferzone. Het noorden riep in 1983 de alleen door Turkije erkende Turkse Republiek Noord-Cyprus uit. Een VN-plan voor hereniging werd in 2004 door Grieks-Cyprioten afgewezen.",
+   "verloop": "Bevroren sinds 1974; af en toe hervatte VN-gesprekken zonder resultaat.",
+   "stand": "Bevroren conflict; de VN probeert informele gesprekken nieuw leven in te blazen.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Cyprus",
+    "Nicosia"
+   ],
+   "sectie": "europa",
+   "bronnen": []
+  },
+  {
+   "id": "armenie-azerbeidzjan",
+   "naam": "Armenië–Azerbeidzjan",
+   "continent": "europa",
+   "status": "vredesproces",
+   "lat": 40.0,
+   "lon": 46.5,
+   "partijen": [
+    {
+     "naam": "Armenië",
+     "kleur": "#E07B24",
+     "landen": [
+      "051"
+     ]
+    },
+    {
+     "naam": "Azerbeidzjan",
+     "kleur": "#2F8F9D",
+     "landen": [
+      "031"
+     ]
+    }
+   ],
+   "start": "De strijd om Nagorno-Karabach begint eind jaren tachtig en mondt uit in een oorlog (1988–1994) die Armenië wint.",
+   "geschiedenis": "In 2020 heroverde Azerbeidzjan in een oorlog van 44 dagen een groot deel van het gebied. In september 2023 nam het in een bliksemoffensief de rest in; vrijwel alle ruim 100.000 Armeniërs ontvluchtten Nagorno-Karabach.",
+   "verloop": "In augustus 2025 ondertekenden beide landen in Washington een vredesverklaring, met afspraken over een transportcorridor door Zuid-Armenië.",
+   "stand": "Vredesproces: de oorlog is voorbij, het definitieve vredesverdrag en de grensafbakening zijn nog niet afgerond.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Armenia",
+    "Armenië",
+    "Azerbaijan",
+    "Azerbeidzjan",
+    "Karabakh",
+    "Karabach"
+   ],
+   "sectie": "europa",
+   "bronnen": []
+  },
+  {
+   "id": "vs-israel-iran",
+   "naam": "VS en Israël–Iran (incl. Hormuz)",
+   "continent": "midden-oosten",
+   "status": "actief",
+   "lat": 27.0,
+   "lon": 55.5,
+   "partijen": [
+    {
+     "naam": "Verenigde Staten",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "840"
+     ]
+    },
+    {
+     "naam": "Israël",
+     "kleur": "#5B8FD0",
+     "landen": [
+      "376"
+     ]
+    },
+    {
+     "naam": "Iran",
+     "kleur": "#2E8B57",
+     "landen": [
+      "364"
+     ]
+    }
+   ],
+   "start": "De VS en Israël beginnen in februari 2026 een oorlog tegen Iran. Iran sluit in de eerste dagen de Straat van Hormuz.",
+   "geschiedenis": "De vijandschap gaat terug tot de Iraanse revolutie van 1979. In juni 2025 voerden Israël en Iran een oorlog van twaalf dagen, waarbij de VS Iraanse nucleaire installaties bombardeerden. De onderhandelingen over het nucleaire programma liepen daarna vast.",
+   "verloop": "Een wapenstilstand van juni 2026 viel snel uiteen. De VS stelden een blokkade in die de Iraanse olie-export vrijwel stillegde, en wisten de greep van Iran op Hormuz in de zomer deels te breken, al bleef Iran schepen aanvallen. De oorlog drijft de olie- en dieselprijzen wereldwijd op.",
+   "stand": "De oorlog duurt voort op een lager pitje, met Amerikaanse aanvallen en aanvallen op scheepvaart. Volgens de USNI Fleet Tracker van 16 november 2026 opereren drie Amerikaanse vliegdekschepen in de Arabische Zee. Bemiddelaars als Oman en Qatar proberen gesprekken op gang te houden; op de top in Shenzhen in november stond de oorlog op de agenda.",
+   "standDatum": "november 2026",
+   "trefwoorden": [
+    "Iran",
+    "Tehran",
+    "Teheran",
+    "Hormuz",
+    "IRGC",
+    "Revolutionary Guard",
+    "Araghchi"
+   ],
+   "sectie": "iran",
+   "bronnen": [
+    [
+     "PBS, 11 sep 2026",
+     "https://www.pbs.org/newshour/world/the-u-s-has-made-progress-in-reopening-the-strait-of-hormuz-but-the-iran-war-is-far-from-over"
+    ],
+    [
+     "USNI Fleet Tracker, 16 nov 2026",
+     "https://news.usni.org/2026/11/16/usni-news-fleet-and-marine-tracker-nov-16-2026"
+    ]
+   ]
+  },
+  {
+   "id": "israel-gaza",
+   "naam": "Israël–Gaza",
+   "continent": "midden-oosten",
+   "status": "spanning",
+   "lat": 31.45,
+   "lon": 34.4,
+   "partijen": [
+    {
+     "naam": "Israël",
+     "kleur": "#5B8FD0",
+     "landen": [
+      "376"
+     ]
+    },
+    {
+     "naam": "Palestijnse gebieden (Hamas in Gaza)",
+     "kleur": "#2E8B57",
+     "landen": [
+      "275"
+     ]
+    }
+   ],
+   "start": "Na de aanval van Hamas op Israël op 7 oktober 2023, waarbij ongeveer 1.200 mensen omkwamen en 251 gijzelaars werden meegenomen, begint Israël een oorlog in Gaza.",
+   "geschiedenis": "Het Israëlisch-Palestijnse conflict gaat terug tot 1948. Gaza staat sinds 2007 onder Hamas en onder een Israëlische en Egyptische blokkade. Eerdere oorlogen waren er in 2008–09, 2012, 2014 en 2021.",
+   "verloop": "De oorlog verwoestte grote delen van Gaza; volgens het Palestijnse ministerie van Gezondheid vielen tienduizenden doden. Een wapenstilstand op basis van het 20-puntenplan van Trump ging in op 10 oktober 2025, met de vrijlating van de laatste levende gijzelaars en een 'Board of Peace' voor toezicht en wederopbouw.",
+   "stand": "De wapenstilstand houdt formeel stand, maar er vallen nog steeds doden door Israëlische aanvallen. Op 18 november 2026 waarschuwde de Board of Peace de VN-Veiligheidsraad dat het bestand dreigt in te storten; beide partijen komen hun afspraken niet na.",
+   "standDatum": "november 2026",
+   "trefwoorden": [
+    "Gaza",
+    "Hamas",
+    "Rafah",
+    "Khan Younis",
+    "Board of Peace"
+   ],
+   "sectie": "iran",
+   "bronnen": [
+    [
+     "Al Jazeera, 18 nov 2026",
+     "https://www.aljazeera.com/news/2026/11/18/board-of-peace-warns-gaza-ceasefire-faces-imminent-collapse-without-action"
+    ]
+   ]
+  },
+  {
+   "id": "libanon",
+   "naam": "Israël–Hezbollah (Libanon)",
+   "continent": "midden-oosten",
+   "status": "spanning",
+   "lat": 33.3,
+   "lon": 35.5,
+   "partijen": [
+    {
+     "naam": "Israël",
+     "kleur": "#5B8FD0",
+     "landen": [
+      "376"
+     ]
+    },
+    {
+     "naam": "Libanon / Hezbollah",
+     "kleur": "#2E8B57",
+     "landen": [
+      "422"
+     ]
+    }
+   ],
+   "start": "Hezbollah begint op 8 oktober 2023 met beschietingen van Noord-Israël, uit solidariteit met Hamas.",
+   "geschiedenis": "Hezbollah ontstond in de jaren tachtig, tijdens de Israëlische bezetting van Zuid-Libanon. In 2006 voerden Israël en Hezbollah al een oorlog van 34 dagen.",
+   "verloop": "In september 2024 escaleerde het conflict tot een oorlog, met de dood van Hezbollah-leider Nasrallah. Een wapenstilstand ging in op 27 november 2024. De Libanese regering nam in 2025 een plan aan om Hezbollah te ontwapenen.",
+   "stand": "Wapenstilstand met regelmatige Israëlische aanvallen in Libanon; de ontwapening van Hezbollah verloopt moeizaam.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Lebanon",
+    "Libanon",
+    "Hezbollah",
+    "Beirut",
+    "Beiroet"
+   ],
+   "sectie": "iran",
+   "bronnen": []
+  },
+  {
+   "id": "jemen-rode-zee",
+   "naam": "Jemen en de Rode Zee (Houthi's)",
+   "continent": "midden-oosten",
+   "status": "actief",
+   "lat": 15.4,
+   "lon": 43.5,
+   "partijen": [
+    {
+     "naam": "Houthi's (Ansar Allah)",
+     "kleur": "#2E8B57",
+     "landen": [
+      "887"
+     ]
+    },
+    {
+     "naam": "Saoedi-Arabië en bondgenoten",
+     "kleur": "#7A9A3B",
+     "landen": [
+      "682"
+     ]
+    },
+    {
+     "naam": "VS en Israël (aanvallen)",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "840",
+      "376"
+     ]
+    }
+   ],
+   "start": "De Houthi's nemen in september 2014 de hoofdstad Sanaa in; in maart 2015 grijpt een door Saoedi-Arabië geleide coalitie in.",
+   "geschiedenis": "De burgeroorlog maakte Jemen tot een van de ergste humanitaire crises ter wereld. Sinds 2022 geldt een feitelijk bestand tussen de Houthi's en Saoedi-Arabië. Het land is verdeeld tussen de Houthi's in het noorden en de door Saoedi-Arabië en de Emiraten gesteunde kampen in het zuiden.",
+   "verloop": "Vanaf november 2023 vielen de Houthi's koopvaardijschepen in de Rode Zee aan en schoten ze op Israël. De VS bombardeerden de Houthi's in het voorjaar van 2025 en sloten in mei 2025 via Oman een bestand voor de scheepvaart; Israël bleef aanvallen uitvoeren.",
+   "stand": "De scheepvaart door de Rode Zee en Bab el-Mandeb blijft risicovol; het conflict hangt nauw samen met de oorlog rond Iran.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Yemen",
+    "Jemen",
+    "Houthi",
+    "Red Sea",
+    "Rode Zee",
+    "Aden",
+    "Sanaa",
+    "Bab el-Mandeb"
+   ],
+   "sectie": "iran",
+   "bronnen": []
+  },
+  {
+   "id": "syrie",
+   "naam": "Syrië",
+   "continent": "midden-oosten",
+   "status": "spanning",
+   "lat": 35.0,
+   "lon": 38.5,
+   "partijen": [
+    {
+     "naam": "Syrische overgangsregering",
+     "kleur": "#3B7A57",
+     "landen": [
+      "760"
+     ]
+    },
+    {
+     "naam": "Israël (bezetting zuiden)",
+     "kleur": "#5B8FD0",
+     "landen": [
+      "376"
+     ]
+    }
+   ],
+   "start": "De Syrische burgeroorlog begint in 2011 met de onderdrukking van protesten tegen Bashar al-Assad.",
+   "geschiedenis": "De oorlog kostte honderdduizenden levens en maakte miljoenen mensen vluchteling. Rusland en Iran hielden Assad overeind. Op 8 december 2024 viel het regime na een bliksemoffensief van rebellen onder leiding van HTS.",
+   "verloop": "Ahmed al-Sharaa werd interim-president. In 2025 kwam het tot bloedige sektarische geweldsuitbarstingen, onder meer tegen alawieten aan de kust en druzen in Sweida. Israël bezette een strook in het zuiden en voerde aanvallen uit. De VS en de EU hieven de meeste sancties op.",
+   "stand": "Broze overgang: de nieuwe regering probeert gezag te vestigen, met spanningen met Koerdische troepen in het noordoosten en met Israël in het zuiden.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Syria",
+    "Syrië",
+    "Damascus",
+    "al-Sharaa",
+    "Sweida",
+    "SDF"
+   ],
+   "sectie": "iran",
+   "bronnen": []
+  },
+  {
+   "id": "turkije-pkk",
+   "naam": "Turkije–PKK",
+   "continent": "midden-oosten",
+   "status": "vredesproces",
+   "lat": 37.5,
+   "lon": 42.0,
+   "partijen": [
+    {
+     "naam": "Turkije",
+     "kleur": "#C0392B",
+     "landen": [
+      "792"
+     ]
+    },
+    {
+     "naam": "PKK",
+     "kleur": "#D4A017",
+     "landen": []
+    }
+   ],
+   "start": "De PKK begint in 1984 een gewapende strijd tegen de Turkse staat.",
+   "geschiedenis": "Het conflict kostte ongeveer 40.000 levens. Eerdere vredesprocessen strandden, het laatste in 2015.",
+   "verloop": "Na een oproep van de gevangen PKK-leider Öcalan in februari 2025 maakte de PKK in mei 2025 bekend zichzelf op te heffen. In juli 2025 vernietigden strijders symbolisch hun wapens.",
+   "stand": "Vredesproces: ontwapening en de politieke afwikkeling in Turkije lopen nog.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "PKK",
+    "Öcalan",
+    "Ocalan",
+    "Kurdish",
+    "Koerd"
+   ],
+   "sectie": "europa",
+   "bronnen": []
+  },
+  {
+   "id": "soedan",
+   "naam": "Soedan",
+   "continent": "afrika",
+   "status": "actief",
+   "lat": 13.2,
+   "lon": 30.2,
+   "partijen": [
+    {
+     "naam": "Soedanees leger (SAF)",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "729"
+     ]
+    },
+    {
+     "naam": "Rapid Support Forces (RSF)",
+     "kleur": "#B23A2E",
+     "landen": []
+    }
+   ],
+   "start": "Op 15 april 2023 breekt in Khartoem een oorlog uit tussen het leger van generaal Al-Burhan en de paramilitaire RSF van generaal Dagalo ('Hemedti').",
+   "geschiedenis": "Beide generaals pleegden in 2021 samen een staatsgreep, maar raakten in conflict over de integratie van de RSF in het leger. De RSF komt voort uit de Janjaweed-milities van de Darfur-oorlog.",
+   "verloop": "Het leger heroverde in maart 2025 Khartoem. De RSF nam in oktober 2025 na een lang beleg El Fasher in en beheerst nu heel Darfur; mensenrechtenorganisaties beschuldigen de RSF van etnische zuivering. De oorlog kostte volgens schattingen zo'n 150.000 levens; meer dan 14 miljoen mensen zijn op de vlucht.",
+   "stand": "In november 2026 boekt het leger winst in Kordofan: het brak het RSF-beleg van El Obeid en nam Al-Khuwai in. De olievelden in Kordofan staan op het spel. Er lopen geen vredesgesprekken; Al-Burhan wees onderhandelingen af.",
+   "standDatum": "november 2026",
+   "trefwoorden": [
+    "Sudan",
+    "Soedan",
+    "RSF",
+    "Khartoum",
+    "Darfur",
+    "Kordofan",
+    "El Fasher",
+    "Burhan"
+   ],
+   "sectie": "afrika",
+   "bronnen": [
+    [
+     "Al Jazeera, 14 nov 2026",
+     "https://www.aljazeera.com/news/2026/11/14/how-saf-successes-in-sudans-kordofan-could-turn-tide-against-the-rsf"
+    ]
+   ]
+  },
+  {
+   "id": "oost-congo",
+   "naam": "Oost-Congo (M23)",
+   "continent": "afrika",
+   "status": "actief",
+   "lat": -1.7,
+   "lon": 29.2,
+   "partijen": [
+    {
+     "naam": "DR Congo",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "180"
+     ]
+    },
+    {
+     "naam": "M23 / Rwanda",
+     "kleur": "#B23A2E",
+     "landen": [
+      "646"
+     ]
+    }
+   ],
+   "start": "De huidige opmars van rebellengroep M23 begint eind 2021; de oorlog in Oost-Congo zelf duurt al sinds de jaren negentig.",
+   "geschiedenis": "Na de Rwandese genocide (1994) verplaatste het geweld zich naar Oost-Congo, met twee grote oorlogen en tientallen milities rond de grondstoffenrijkdom. VN-experts stellen dat Rwanda M23 steunt; Rwanda ontkent dat.",
+   "verloop": "M23 nam in januari 2025 Goma in en in februari Bukavu. In juni 2025 ondertekenden Congo en Rwanda in Washington een vredesakkoord, gevolgd door een kader voor gesprekken tussen Congo en M23 in Doha.",
+   "stand": "Ondanks de akkoorden gaan gevechten door en houdt M23 grote gebieden in Noord- en Zuid-Kivu.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Congo",
+    "M23",
+    "Goma",
+    "Bukavu",
+    "Kivu",
+    "Rwanda"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "sahel",
+   "naam": "Sahel (Mali, Burkina Faso, Niger)",
+   "continent": "afrika",
+   "status": "actief",
+   "lat": 15.0,
+   "lon": -1.0,
+   "partijen": [
+    {
+     "naam": "Militaire junta's (AES)",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "466",
+      "854",
+      "562"
+     ]
+    },
+    {
+     "naam": "Jihadistische groepen (JNIM, IS)",
+     "kleur": "#333333",
+     "landen": []
+    }
+   ],
+   "start": "De opstand begint in 2012 in het noorden van Mali, waar Toeareg-rebellen en jihadisten de macht grijpen.",
+   "geschiedenis": "Een Franse interventie (2013) en een VN-missie konden de verspreiding naar Burkina Faso en Niger niet stoppen. Na staatsgrepen in Mali (2020–21), Burkina Faso (2022) en Niger (2023) vertrokken Franse en VN-troepen; de junta's werken samen met Rusland.",
+   "verloop": "De drie landen vormden de Alliantie van Sahelstaten en verlieten begin 2025 de regionale organisatie ECOWAS. De jihadistische groep JNIM breidt uit; in 2025 legde ze met een brandstofblokkade het leven in Mali's hoofdstad Bamako grotendeels stil.",
+   "stand": "Het geweld neemt toe en verspreidt zich richting de kuststaten van West-Afrika.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Sahel",
+    "Mali",
+    "Burkina",
+    "Niger",
+    "JNIM",
+    "Bamako"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "somalie",
+   "naam": "Somalië (al-Shabaab)",
+   "continent": "afrika",
+   "status": "actief",
+   "lat": 2.5,
+   "lon": 45.0,
+   "partijen": [
+    {
+     "naam": "Somalische regering en AU",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "706"
+     ]
+    },
+    {
+     "naam": "al-Shabaab",
+     "kleur": "#333333",
+     "landen": []
+    }
+   ],
+   "start": "Al-Shabaab, een aan al-Qaida gelieerde groep, voert sinds 2006 een opstand tegen de Somalische regering.",
+   "geschiedenis": "Somalië kent sinds de val van Siad Barre in 1991 geen stabiel centraal gezag. Een Afrikaanse vredesmacht steunt de regering. Al-Shabaab beheerst grote delen van het platteland.",
+   "verloop": "Een regeringsoffensief in 2022–23 boekte winst, maar in 2025 heroverde al-Shabaab gebieden dicht bij Mogadishu. Ook IS is actief in het noorden.",
+   "stand": "De opstand duurt voort; de financiering van de Afrikaanse vredesmacht staat onder druk.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Somalia",
+    "Somalië",
+    "al-Shabaab",
+    "Shabaab",
+    "Mogadishu"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "ethiopie",
+   "naam": "Ethiopië (Amhara, Tigray, Eritrea)",
+   "continent": "afrika",
+   "status": "spanning",
+   "lat": 12.0,
+   "lon": 38.5,
+   "partijen": [
+    {
+     "naam": "Ethiopische regering",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "231"
+     ]
+    },
+    {
+     "naam": "Fano en andere milities",
+     "kleur": "#B23A2E",
+     "landen": []
+    },
+    {
+     "naam": "Eritrea",
+     "kleur": "#8A8F99",
+     "landen": [
+      "232"
+     ]
+    }
+   ],
+   "start": "Tussen november 2020 en november 2022 woedt een verwoestende oorlog in Tigray; sinds 2023 vecht de Amhara-militie Fano tegen het leger.",
+   "geschiedenis": "De oorlog in Tigray kostte volgens schattingen honderdduizenden levens en eindigde met het akkoord van Pretoria (november 2022). Daarna keerden voormalige bondgenoten in Amhara zich tegen de regering.",
+   "verloop": "Premier Abiy wil toegang tot de zee, wat de spanning met Eritrea opvoert. In Tigray zelf is de politieke situatie instabiel.",
+   "stand": "Gewapend conflict in Amhara en Oromia, en het risico op een nieuwe oorlog met Eritrea.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Ethiopia",
+    "Ethiopië",
+    "Tigray",
+    "Amhara",
+    "Fano",
+    "Eritrea",
+    "Abiy"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "libie",
+   "naam": "Libië",
+   "continent": "afrika",
+   "status": "spanning",
+   "lat": 31.0,
+   "lon": 17.0,
+   "partijen": [
+    {
+     "naam": "Regering in Tripoli",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "434"
+     ]
+    },
+    {
+     "naam": "Haftar (Oost-Libië)",
+     "kleur": "#B23A2E",
+     "landen": []
+    }
+   ],
+   "start": "Na de val van Kadhafi in 2011 valt Libië uiteen; sinds 2014 zijn er rivaliserende regeringen.",
+   "geschiedenis": "Een offensief van generaal Haftar op Tripoli (2019–2020) mislukte. Turkije steunt het westen, Rusland en de Emiraten steunden Haftar.",
+   "verloop": "Sinds 2020 geldt een wapenstilstand, maar verkiezingen kwamen er nooit. In mei 2025 waren er zware gevechten tussen milities in Tripoli.",
+   "stand": "Verdeeld land met een broos bestand; Libië blijft een belangrijke migratieroute naar Europa.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Libya",
+    "Libië",
+    "Tripoli",
+    "Haftar",
+    "Benghazi"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "mozambique",
+   "naam": "Cabo Delgado (Mozambique)",
+   "continent": "afrika",
+   "status": "actief",
+   "lat": -12.5,
+   "lon": 40.0,
+   "partijen": [
+    {
+     "naam": "Mozambique en Rwanda",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "508"
+     ]
+    },
+    {
+     "naam": "IS-Mozambique",
+     "kleur": "#333333",
+     "landen": []
+    }
+   ],
+   "start": "In oktober 2017 begint in de noordelijke provincie Cabo Delgado een jihadistische opstand.",
+   "geschiedenis": "De regio is rijk aan gas; een groot LNG-project werd in 2021 stilgelegd na een aanval op Palma. Rwandese troepen grepen in 2021 in.",
+   "verloop": "Het geweld nam af maar flakkert steeds weer op; honderdduizenden mensen zijn ontheemd.",
+   "stand": "Aanhoudende opstand op lager niveau.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Mozambique",
+    "Cabo Delgado"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "westelijke-sahara",
+   "naam": "Westelijke Sahara",
+   "continent": "afrika",
+   "status": "bevroren",
+   "lat": 24.5,
+   "lon": -13.0,
+   "partijen": [
+    {
+     "naam": "Marokko",
+     "kleur": "#B23A2E",
+     "landen": [
+      "504"
+     ]
+    },
+    {
+     "naam": "Polisario / SADR",
+     "kleur": "#2E8B57",
+     "landen": [
+      "732"
+     ]
+    }
+   ],
+   "start": "Na het vertrek van Spanje in 1975 neemt Marokko het gebied in; het Polisario Front vecht voor onafhankelijkheid.",
+   "geschiedenis": "Een VN-wapenstilstand gold van 1991 tot 2020; het beloofde referendum kwam er nooit. In 2020 erkenden de VS de Marokkaanse soevereiniteit.",
+   "verloop": "In oktober 2025 steunde de VN-Veiligheidsraad het Marokkaanse autonomieplan als basis voor onderhandelingen.",
+   "stand": "Laagintensief conflict; diplomatiek verschuift de balans richting Marokko.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Western Sahara",
+    "Westelijke Sahara",
+    "Polisario"
+   ],
+   "sectie": "afrika",
+   "bronnen": []
+  },
+  {
+   "id": "korea",
+   "naam": "Noord- en Zuid-Korea",
+   "continent": "azie",
+   "status": "bevroren",
+   "lat": 38.0,
+   "lon": 127.0,
+   "partijen": [
+    {
+     "naam": "Noord-Korea",
+     "kleur": "#B23A2E",
+     "landen": [
+      "408"
+     ]
+    },
+    {
+     "naam": "Zuid-Korea",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "410"
+     ]
+    },
+    {
+     "naam": "VS (bondgenoot Zuid-Korea)",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "840"
+     ]
+    }
+   ],
+   "start": "De Koreaanse Oorlog (1950–1953) eindigt op 27 juli 1953 met een wapenstilstand, niet met een vredesverdrag.",
+   "geschiedenis": "Korea werd in 1945 verdeeld. Noord-Korea viel in 1950 het zuiden binnen; China en de door de VS geleide VN-troepen grepen in. Sindsdien scheidt een gedemilitariseerde zone beide landen.",
+   "verloop": "Noord-Korea bouwde een kernwapenarsenaal op en voert regelmatig rakettests uit. In 2024 noemde Kim Jong-un Zuid-Korea een 'vijandige staat' en schrapte hij het doel van hereniging. Noord-Korea stuurde troepen en munitie naar Rusland.",
+   "stand": "Bevroren conflict met hoge spanning; ongeveer 28.000 Amerikaanse militairen zijn in Zuid-Korea gelegerd.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "North Korea",
+    "Noord-Korea",
+    "Pyongyang",
+    "Kim Jong",
+    "Korean Peninsula",
+    "DMZ"
+   ],
+   "sectie": "china",
+   "bronnen": []
+  },
+  {
+   "id": "taiwan",
+   "naam": "Straat van Taiwan",
+   "continent": "azie",
+   "status": "spanning",
+   "lat": 24.0,
+   "lon": 120.5,
+   "partijen": [
+    {
+     "naam": "China",
+     "kleur": "#E07B24",
+     "landen": [
+      "156"
+     ]
+    },
+    {
+     "naam": "Taiwan",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "158"
+     ]
+    }
+   ],
+   "start": "In 1949 trekt de nationalistische regering zich na de Chinese burgeroorlog terug op Taiwan.",
+   "geschiedenis": "Peking beschouwt Taiwan als een afvallige provincie en sluit geweld niet uit. Taiwan is een democratie met een eigen leger. De VS leveren wapens maar laten in het midden of ze militair zouden ingrijpen.",
+   "verloop": "China voert steeds grotere militaire oefeningen rond Taiwan uit, onder meer in 2022, 2024 en 2025, en zet de kustwacht en grijze-zonetactieken in.",
+   "stand": "Hoge spanning zonder gevechten; Taiwan is cruciaal voor de wereldwijde chipproductie.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Taiwan",
+    "Taipei",
+    "Taiwan Strait",
+    "Straat van Taiwan",
+    "PLA"
+   ],
+   "sectie": "china",
+   "bronnen": []
+  },
+  {
+   "id": "zuid-chinese-zee",
+   "naam": "Zuid-Chinese Zee",
+   "continent": "azie",
+   "status": "spanning",
+   "lat": 12.0,
+   "lon": 114.0,
+   "partijen": [
+    {
+     "naam": "China",
+     "kleur": "#E07B24",
+     "landen": [
+      "156"
+     ]
+    },
+    {
+     "naam": "Filipijnen",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "608"
+     ]
+    },
+    {
+     "naam": "Vietnam en andere landen",
+     "kleur": "#7A9A3B",
+     "landen": [
+      "704"
+     ]
+    }
+   ],
+   "start": "China claimt sinds 1947 met de 'negen-streepjeslijn' het grootste deel van de Zuid-Chinese Zee.",
+   "geschiedenis": "Ook de Filipijnen, Vietnam, Maleisië, Brunei en Taiwan claimen delen. In 2016 oordeelde een internationaal arbitragetribunaal dat de Chinese claim geen rechtsgrond heeft; China erkent die uitspraak niet.",
+   "verloop": "China bouwde kunstmatige eilanden met militaire installaties. Rond de Second Thomas Shoal en Scarborough Shoal zijn er geregeld confrontaties tussen Chinese en Filipijnse schepen, met waterkanonnen en aanvaringen.",
+   "stand": "Aanhoudende confrontaties op zee; de VS hebben een verdedigingsverdrag met de Filipijnen.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "South China Sea",
+    "Zuid-Chinese Zee",
+    "Scarborough",
+    "Second Thomas",
+    "Spratly"
+   ],
+   "sectie": "china",
+   "bronnen": []
+  },
+  {
+   "id": "myanmar",
+   "naam": "Myanmar",
+   "continent": "azie",
+   "status": "actief",
+   "lat": 21.0,
+   "lon": 96.0,
+   "partijen": [
+    {
+     "naam": "Militaire junta",
+     "kleur": "#B23A2E",
+     "landen": [
+      "104"
+     ]
+    },
+    {
+     "naam": "Verzetsgroepen en etnische legers",
+     "kleur": "#2E8B57",
+     "landen": []
+    }
+   ],
+   "start": "Op 1 februari 2021 pleegt het leger een staatsgreep tegen de regering van Aung San Suu Kyi.",
+   "geschiedenis": "Vreedzame protesten werden met geweld neergeslagen, waarna een gewapend verzet ontstond, samen met etnische legers die al decennia vechten.",
+   "verloop": "Met 'Operatie 1027' boekten rebellen vanaf oktober 2023 grote winsten. In maart 2025 trof een zware aardbeving het land. De junta hield eind 2025 en begin 2026 verkiezingen die internationaal als schijnvertoning werden afgedaan.",
+   "stand": "Burgeroorlog; het leger heeft grote delen van de grensgebieden verloren.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Myanmar",
+    "Burma",
+    "junta",
+    "Rakhine",
+    "Arakan"
+   ],
+   "sectie": "china",
+   "bronnen": []
+  },
+  {
+   "id": "india-pakistan",
+   "naam": "India–Pakistan (Kasjmir)",
+   "continent": "azie",
+   "status": "spanning",
+   "lat": 34.0,
+   "lon": 75.0,
+   "partijen": [
+    {
+     "naam": "India",
+     "kleur": "#E07B24",
+     "landen": [
+      "356"
+     ]
+    },
+    {
+     "naam": "Pakistan",
+     "kleur": "#2E8B57",
+     "landen": [
+      "586"
+     ]
+    }
+   ],
+   "start": "Bij de deling van Brits-Indië in 1947 breekt de eerste oorlog om Kasjmir uit.",
+   "geschiedenis": "Beide landen voerden oorlogen in 1947, 1965, 1971 en 1999 (Kargil). Kasjmir is verdeeld langs een bestandslijn. Beide landen hebben kernwapens.",
+   "verloop": "Na een aanslag op toeristen in Pahalgam (april 2025) voerde India in mei 2025 raketaanvallen op Pakistan uit. Er volgden vier dagen van luchtgevechten en drone-aanvallen, tot een wapenstilstand op 10 mei.",
+   "stand": "Gespannen bestand; India schortte het Indus-waterverdrag op.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Kashmir",
+    "Kasjmir",
+    "India-Pakistan",
+    "Pahalgam",
+    "Line of Control"
+   ],
+   "sectie": "zuidazie",
+   "bronnen": []
+  },
+  {
+   "id": "afghanistan-pakistan",
+   "naam": "Afghanistan–Pakistan",
+   "continent": "azie",
+   "status": "spanning",
+   "lat": 33.5,
+   "lon": 70.5,
+   "partijen": [
+    {
+     "naam": "Pakistan",
+     "kleur": "#2E8B57",
+     "landen": [
+      "586"
+     ]
+    },
+    {
+     "naam": "Afghanistan (Taliban)",
+     "kleur": "#8A8F99",
+     "landen": [
+      "004"
+     ]
+    }
+   ],
+   "start": "De spanning loopt op nadat de Taliban in augustus 2021 de macht in Afghanistan overnemen.",
+   "geschiedenis": "Pakistan beschuldigt de Taliban ervan de Pakistaanse Taliban (TTP) onderdak te bieden, die steeds meer aanslagen pleegt. De grens (Durandlijn) wordt door Afghanistan niet erkend.",
+   "verloop": "In oktober 2025 kwam het tot zware grensgevechten en Pakistaanse luchtaanvallen in Afghanistan; Qatar en Turkije bemiddelden een wapenstilstand.",
+   "stand": "Broos bestand met terugkerende incidenten.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Afghanistan",
+    "Taliban",
+    "TTP",
+    "Durand"
+   ],
+   "sectie": "zuidazie",
+   "bronnen": []
+  },
+  {
+   "id": "thailand-cambodja",
+   "naam": "Thailand–Cambodja",
+   "continent": "azie",
+   "status": "spanning",
+   "lat": 14.4,
+   "lon": 104.0,
+   "partijen": [
+    {
+     "naam": "Thailand",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "764"
+     ]
+    },
+    {
+     "naam": "Cambodja",
+     "kleur": "#B23A2E",
+     "landen": [
+      "116"
+     ]
+    }
+   ],
+   "start": "Het grensgeschil gaat terug op koloniale kaarten; in juli 2025 escaleert het tot vijf dagen van gevechten.",
+   "geschiedenis": "Rond tempels als Preah Vihear was er al in 2008–2011 geweld. In 2025 liep de spanning op na een dodelijk incident in mei.",
+   "verloop": "Na gevechten met tientallen doden en honderdduizenden ontheemden kwam eind juli 2025 een wapenstilstand tot stand, in oktober 2025 gevolgd door een akkoord in Kuala Lumpur.",
+   "stand": "Broos bestand langs de grens.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Thailand",
+    "Cambodia",
+    "Cambodja",
+    "Preah Vihear"
+   ],
+   "sectie": "china",
+   "bronnen": []
+  },
+  {
+   "id": "vs-venezuela",
+   "naam": "VS–Venezuela en Caribisch gebied",
+   "continent": "amerika",
+   "status": "spanning",
+   "lat": 10.5,
+   "lon": -66.9,
+   "partijen": [
+    {
+     "naam": "Verenigde Staten",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "840"
+     ]
+    },
+    {
+     "naam": "Venezuela",
+     "kleur": "#B23A2E",
+     "landen": [
+      "862"
+     ]
+    }
+   ],
+   "start": "Vanaf september 2025 voeren de VS aanvallen uit op vermeende drugsboten in het Caribisch gebied en bouwen ze een grote militaire aanwezigheid op rond Venezuela.",
+   "geschiedenis": "De VS erkenden de herverkiezing van Nicolás Maduro in 2024 niet en beschuldigden hem van leiding over een drugskartel. Washington noemt het westelijk halfrond zijn invloedssfeer.",
+   "verloop": "In januari 2026 werd Maduro bij een Amerikaanse militaire operatie opgepakt en naar de VS overgebracht. Vicepresident Delcy Rodríguez werd interim-president.",
+   "stand": "Venezuela staat onder sterke Amerikaanse druk; de politieke toekomst van het land is onzeker.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Venezuela",
+    "Caracas",
+    "Maduro",
+    "Delcy Rodríguez",
+    "Caribbean",
+    "Caribisch"
+   ],
+   "sectie": "latam",
+   "bronnen": []
+  },
+  {
+   "id": "haiti",
+   "naam": "Haïti",
+   "continent": "amerika",
+   "status": "actief",
+   "lat": 18.6,
+   "lon": -72.3,
+   "partijen": [
+    {
+     "naam": "Haïtiaanse staat en internationale missie",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "332"
+     ]
+    },
+    {
+     "naam": "Bendes (Viv Ansanm)",
+     "kleur": "#B23A2E",
+     "landen": []
+    }
+   ],
+   "start": "Na de moord op president Jovenel Moïse in juli 2021 nemen gewapende bendes grote delen van het land over.",
+   "geschiedenis": "Bendes beheersen het grootste deel van de hoofdstad Port-au-Prince. Een door Kenia geleide missie (2024) was te klein om het tij te keren.",
+   "verloop": "In september 2025 gaf de VN-Veiligheidsraad groen licht voor een grotere 'Gang Suppression Force'.",
+   "stand": "Ernstige crisis met massale ontheemding en honger.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Haiti",
+    "Haïti",
+    "Port-au-Prince"
+   ],
+   "sectie": "latam",
+   "bronnen": []
+  },
+  {
+   "id": "mexico",
+   "naam": "Mexico (kartels)",
+   "continent": "amerika",
+   "status": "actief",
+   "lat": 23.5,
+   "lon": -102.5,
+   "partijen": [
+    {
+     "naam": "Mexicaanse staat",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "484"
+     ]
+    },
+    {
+     "naam": "Kartels",
+     "kleur": "#B23A2E",
+     "landen": []
+    }
+   ],
+   "start": "In december 2006 zet president Calderón het leger in tegen de drugskartels.",
+   "geschiedenis": "Het geweld kostte sindsdien honderdduizenden levens en tienduizenden verdwijningen.",
+   "verloop": "In 2025 bestempelden de VS meerdere kartels als terroristische organisaties en voerden ze de druk op Mexico op, onder meer over fentanyl.",
+   "stand": "Aanhoudend geweld, onder meer rond de strijd tussen facties van het Sinaloa-kartel.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Mexico",
+    "cartel",
+    "kartel",
+    "Sinaloa",
+    "CJNG"
+   ],
+   "sectie": "latam",
+   "bronnen": []
+  },
+  {
+   "id": "colombia",
+   "naam": "Colombia",
+   "continent": "amerika",
+   "status": "actief",
+   "lat": 8.0,
+   "lon": -73.5,
+   "partijen": [
+    {
+     "naam": "Colombiaanse staat",
+     "kleur": "#2F5D9A",
+     "landen": [
+      "170"
+     ]
+    },
+    {
+     "naam": "ELN en FARC-dissidenten",
+     "kleur": "#B23A2E",
+     "landen": []
+    }
+   ],
+   "start": "De gewapende strijd begint in de jaren zestig; het vredesakkoord met de FARC volgt in 2016.",
+   "geschiedenis": "Na het akkoord vulden andere groepen, zoals de ELN en FARC-dissidenten, het machtsvacuüm, vaak rond cocaïne en illegale mijnbouw.",
+   "verloop": "In januari 2025 brak in de regio Catatumbo zwaar geweld uit; vredesgesprekken met de ELN werden opgeschort.",
+   "stand": "Geweld van gewapende groepen in grensregio's; spanningen met de VS over drugsbeleid.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Colombia",
+    "ELN",
+    "FARC",
+    "Catatumbo"
+   ],
+   "sectie": "latam",
+   "bronnen": []
+  },
+  {
+   "id": "essequibo",
+   "naam": "Essequibo (Guyana–Venezuela)",
+   "continent": "amerika",
+   "status": "spanning",
+   "lat": 6.5,
+   "lon": -59.5,
+   "partijen": [
+    {
+     "naam": "Guyana",
+     "kleur": "#2E8B57",
+     "landen": [
+      "328"
+     ]
+    },
+    {
+     "naam": "Venezuela",
+     "kleur": "#B23A2E",
+     "landen": [
+      "862"
+     ]
+    }
+   ],
+   "start": "Venezuela betwist sinds de jaren zestig een scheidsrechterlijke uitspraak uit 1899 die de Essequibo-regio aan Brits-Guyana toewees.",
+   "geschiedenis": "Het gebied beslaat ruim twee derde van Guyana. Door grote olievondsten voor de kust sinds 2015 is de inzet gestegen. Het Internationaal Gerechtshof behandelt de zaak.",
+   "verloop": "Venezuela hield in december 2023 een referendum over annexatie. Bij de VN in september 2026 droeg interim-president Delcy Rodríguez een broche in de vorm van Venezuela inclusief de Essequibo.",
+   "stand": "Diplomatiek conflict zonder gevechten.",
+   "standDatum": "juni 2026",
+   "trefwoorden": [
+    "Essequibo",
+    "Guyana"
+   ],
+   "sectie": "latam",
+   "bronnen": []
+  }
+ ]
+}

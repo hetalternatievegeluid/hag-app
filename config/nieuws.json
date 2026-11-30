@@ -1,5 +1,5 @@
 {
- "_uitleg": "Instellingen voor de nieuwsstroom. 'secties' zijn de onderwerpen (zelfde ID's als de dossiers). Een bericht komt in een sectie als een trefwoord in de kop of samenvatting staat. Bij een bron met 'sectie' komen ALLE berichten van die bron in die sectie, ook zonder trefwoord. Een bron uitzetten: zet 'aan' op false. Een trefwoord dat eindigt op '=' moet als heel woord voorkomen (zo vindt 'Mali=' wel 'Mali' maar niet 'malicious'); zonder '=' telt ook een woord dat ermee begint (zo vindt 'Oekraïens' ook 'Oekraïense'). 'kamp' bepaalt in welke kolom een bron staat bij de bronvergelijking en framing-check. Media die onder de EU-sancties vallen (zoals RT, Sputnik, RIA Novosti, Izvestia, Lenta) mogen er niet in. 'perspectief' bepaalt in welke groep een bron in de nieuwsstroom staat (zie 'perspectieven' voor namen en kleuren).",
+ "_uitleg": "Instellingen voor de nieuwsstroom. 'secties' zijn de onderwerpen (zelfde ID's als de dossiers). Een bericht komt in een sectie als een trefwoord in de kop of samenvatting staat. Bij een bron met 'sectie' komen ALLE berichten van die bron in die sectie, ook zonder trefwoord. Een bron uitzetten: zet 'aan' op false. Een trefwoord dat eindigt op '=' moet als heel woord voorkomen (zo vindt 'Mali=' wel 'Mali' maar niet 'malicious'); zonder '=' telt ook een woord dat ermee begint (zo vindt 'Oekraïens' ook 'Oekraïense'). 'kamp' bepaalt in welke kolom een bron staat bij de bronvergelijking en framing-check. Media die onder de EU-sancties vallen (zoals RT, Sputnik, RIA Novosti, Izvestia, Lenta) mogen er niet in. 'perspectief' bepaalt in welke groep een bron in de nieuwsstroom staat (zie 'perspectieven' voor namen en kleuren). 'maxPerBron' beperkt hoeveel berichten één bron in de nieuwsstroom van drie dagen mag hebben, zodat drukke bronnen zoals TASS de stroom niet domineren. Belarussische staatsomroep (Belteleradiocompany: Belarus-1, ONT e.d.) staat op de EU-sanctielijst en zit er bewust niet in.",
  "secties": [
   {
    "id": "oekraine",
@@ -1103,6 +1103,68 @@
    "perspectief": "india",
    "aan": true,
    "sectie": "zuidazie"
+  },
+  {
+   "id": "kremlin",
+   "naam": "Kremlin (president.ru)",
+   "label": "Russische overheid (officiële verklaringen)",
+   "feed": "https://en.kremlin.ru/events/president/news/feed",
+   "kamp": "rusland",
+   "perspectief": "rusland",
+   "aan": true,
+   "sectie": "oekraine",
+   "staat": true
+  },
+  {
+   "id": "theinsider",
+   "naam": "The Insider",
+   "label": "Russische onderzoeksjournalistiek (ballingschap)",
+   "feed": "https://theins.ru/en/feed",
+   "kamp": "rusland-onafh",
+   "perspectief": "rusland",
+   "aan": true,
+   "sectie": "oekraine"
+  },
+  {
+   "id": "mediazona",
+   "naam": "Mediazona",
+   "label": "Russische onafhankelijke media (ballingschap)",
+   "feed": "https://en.zona.media/rss",
+   "kamp": "rusland-onafh",
+   "perspectief": "rusland",
+   "aan": true,
+   "sectie": "oekraine"
+  },
+  {
+   "id": "riddle",
+   "naam": "Riddle Russia",
+   "label": "Russische analyse (onafhankelijk)",
+   "feed": "https://ridl.io/feed/",
+   "kamp": "rusland-onafh",
+   "perspectief": "rusland",
+   "aan": true,
+   "sectie": "oekraine"
+  },
+  {
+   "id": "belta",
+   "naam": "BelTA",
+   "label": "Belarussisch staatspersbureau",
+   "feed": "https://eng.belta.by/rss",
+   "kamp": "belarus",
+   "perspectief": "rusland",
+   "aan": true,
+   "sectie": "oekraine",
+   "staat": true
+  },
+  {
+   "id": "belsat",
+   "naam": "Belsat",
+   "label": "Belarussische onafhankelijke media (ballingschap, Pools gefinancierd)",
+   "feed": "https://en.belsat.eu/feed/",
+   "kamp": "belarus-onafh",
+   "perspectief": "rusland",
+   "aan": true,
+   "sectie": "oekraine"
   }
  ],
  "kampen": {
@@ -1124,7 +1186,9 @@
   "kritisch": "Westers-kritisch",
   "tech": "Techmedia",
   "overig": "Overig",
-  "korea": "Koreaanse media"
+  "korea": "Koreaanse media",
+  "belarus": "Belarussische staatsmedia",
+  "belarus-onafh": "Belarussisch onafhankelijk"
  },
  "perspectieven": {
   "west": {
@@ -1132,7 +1196,7 @@
    "kleur": "#3B6FB6"
   },
   "rusland": {
-   "naam": "Russisch",
+   "naam": "Russisch en Belarussisch",
    "kleur": "#B23A2E"
   },
   "oekraine": {
@@ -1171,5 +1235,6 @@
    "naam": "Techmedia",
    "kleur": "#6B7280"
   }
- }
+ },
+ "maxPerBron": 35
 }

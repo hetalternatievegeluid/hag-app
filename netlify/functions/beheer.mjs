@@ -9,7 +9,9 @@ import { ontsleutel, herstel, laatsteBackup } from "../lib/backup.mjs";
 import { leesNieuws } from "../lib/nieuws.mjs";
 import { leesBeurs } from "../lib/beurs.mjs";
 import { leesIndex as leesArtikelIndex } from "../lib/artikelen.mjs";
-import { haalPost, bewaarPost, verwijderPost, leesPosts } from "../lib/xposts.mjs";
+import { haalVideo, bewaarVideo, verwijderVideo, leesVideos } from "../lib/tiktok.mjs";
+import { leesConflicten, bewaarOverride } from "../lib/conflicten.mjs";
+import { leesVloot, bewaarHandmatig, verversVloot, REGIO } from "../lib/vloot.mjs";
 import { leesSignalen, verversSignalen } from "../lib/signalen.mjs";
 import { leesHoogtepunten, verberg, zetVast, herstelRedactie } from "../lib/hoogtepunten.mjs";
 
@@ -242,17 +244,17 @@ export default async (req) => {
       return json(u);
     }
 
-    case "x-lijst":
-      return json({ posts: await leesPosts() });
+    case "tt-lijst":
+      return json({ videos: await leesVideos() });
 
-    case "x-ophalen":
-      try { return json(await haalPost(String(b.url || ""))); } catch (e) { return json({ fout: e.message }, 400); }
+    case "tt-ophalen":
+      try { return json(await haalVideo(b.url)); } catch (e) { return json({ fout: e.message }, 400); }
 
-    case "x-opslaan":
-      try { return json(await bewaarPost(b)); } catch (e) { return json({ fout: e.message }, 400); }
+    case "tt-opslaan":
+      try { return json(await bewaarVideo(b)); } catch (e) { return json({ fout: e.message }, 400); }
 
-    case "x-weg":
-      await verwijderPost(b.id);
+    case "tt-weg":
+      await verwijderVideo(b.id);
       return json({ ok: true });
 
     case "signalen": {
@@ -279,6 +281,38 @@ export default async (req) => {
 
     case "ht-herstel":
       return json(await herstelRedactie(String(b.id || "")));
+
+    case "conflicten":
+      return json({ ...(await leesConflicten()), regio: REGIO.map(r => r[0]) });
+
+    case "conflict-stand":
+      try {
+        const d = {};
+        if (typeof b.stand === "string") d.stand = schoon(b.stand, 2000);
+        if (["actief", "spanning", "bevroren", "vredesproces"].includes(b.status)) d.status = b.status;
+        return json(await bewaarOverride(String(b.id || ""), d));
+      } catch (e) { return json({ fout: e.message }, 400); }
+
+    case "schip-toevoegen": {
+      const r = REGIO.find(x => x[0] === b.regio);
+      const lat = r ? r[1] : Number(b.lat), lon = r ? r[2] : Number(b.lon);
+      if (!schoon(b.naam, 100) || !Number.isFinite(lat) || !Number.isFinite(lon)) return json({ fout: "Vul een naam en een gebied (of coördinaten) in." }, 400);
+      const v = await leesVloot();
+      const lijst = v.handmatig.filter(x => x.id !== b.id);
+      lijst.push({ id: b.id || nieuwId(), naam: schoon(b.naam, 100), marine: schoon(b.marine, 60), land: schoon(b.land, 40), type: schoon(b.type, 60), regio: r ? r[0] : schoon(b.regio, 60) || "Eigen positie", lat, lon,
+        bron: schoon(b.bron, 160), url: schoonUrl(b.url), datum: schoon(b.datum, 12) || new Date().toISOString().slice(0, 10), auto: false });
+      await bewaarHandmatig(lijst);
+      return json({ ok: true });
+    }
+
+    case "schip-weg": {
+      const v = await leesVloot();
+      await bewaarHandmatig(v.handmatig.filter(x => x.id !== b.id));
+      return json({ ok: true });
+    }
+
+    case "vloot-ververs":
+      try { return json(await verversVloot()); } catch (e) { return json({ fout: e.message }, 400); }
 
     default:
       return json({ fout: "Onbekende actie" }, 400);

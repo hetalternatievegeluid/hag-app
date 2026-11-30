@@ -88,7 +88,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
     <button data-view="gesprekken" aria-pressed="false">Gesprekken</button>
     <button data-view="agenda" aria-pressed="false">Agenda</button>
     <button data-view="uitlichten" aria-pressed="false">Uitlichten</button>
-    <button data-view="x" aria-pressed="false">X</button>
+    <button data-view="tiktok" aria-pressed="false">Video's</button>
+    <button data-view="conflicten" aria-pressed="false">Conflicten</button>
     <button data-view="hoogtepunten" aria-pressed="false">Hoogtepunten</button>
     <button data-view="energie" aria-pressed="false">Energie</button>
     <button data-view="meldingen" aria-pressed="false">Meldingen</button>
@@ -141,7 +142,7 @@ document.getElementById("nav").addEventListener("click", e=>{
 function kies(view){
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.view===view));
   main.onclick = null; main.onchange = null;
-  if(view==="moderatie") toonModeratie(); else if(view==="gesprekken") toonGesprekken(); else if(view==="energie") toonEnergie(); else if(view==="agenda") toonAgenda(); else if(view==="meldingen") toonMeldingen(); else if(view==="status") toonStatus(); else if(view==="uitlichten") toonUitlichten(); else if(view==="x") toonX(); else if(view==="hoogtepunten") toonHoogtepunten(); else toonFlitsen();
+  if(view==="moderatie") toonModeratie(); else if(view==="gesprekken") toonGesprekken(); else if(view==="energie") toonEnergie(); else if(view==="agenda") toonAgenda(); else if(view==="meldingen") toonMeldingen(); else if(view==="status") toonStatus(); else if(view==="uitlichten") toonUitlichten(); else if(view==="tiktok") toonTikTok(); else if(view==="conflicten") toonConflicten(); else if(view==="hoogtepunten") toonHoogtepunten(); else toonFlitsen();
 }
 
 /* ---------- flitsen-overzicht ---------- */
@@ -494,36 +495,68 @@ async function toonUitlichten(keuze){
   } catch(e){ if(/Wachtwoord/.test(e.message)) toonLogin(e.message); else melding(main, e.message, "fout"); }
 }
 
-/* ---------- X-commentaren ---------- */
-const XSOORT = {eigen:"Eigen post (Het Alternatieve Geluid op X)", quote:"Eigen quote-post (met geciteerd bericht)", repost:"Repost van een ander (Gedeeld door Het Alternatieve Geluid)"};
-async function toonX(){
+/* ---------- TikTok ---------- */
+async function toonTikTok(){
   main.innerHTML = `<p class="hint">Laden…</p>`;
   try {
-    const {posts} = await api("x-lijst");
-    let p = null;
-    const sOpt = v => SECTIES.map(x => `<option value="${esc(x.id)}" ${x.id===v ? "selected" : ""}>${esc(x.naam)}</option>`).join("");
-    main.innerHTML = `<h1>X-commentaren</h1><p class="hint">Plak de link van een post op X. De app haalt de tekst op en herkent of de post van jouw account is of van iemand anders. Controleer en kies een onderwerp; dan verschijnt hij in de app.</p>
-      <div class="card"><label for="xurl">Link naar de post</label><input id="xurl" placeholder="https://x.com/…/status/…">
-        <div class="actions"><button class="btn" id="xhaal">Ophalen</button></div><div id="xform"></div><div id="xmsg"></div></div>
-      <h2>In de app</h2>
-      ${posts.length ? posts.map(q => `<div class="card"><span class="tag ${q.soort!=="repost" ? "actief" : ""}">${q.soort==="repost" ? "Repost" : q.soort==="quote" ? "Quote" : "Eigen"}</span><span class="meta">${esc(q.datum || "")} · @${esc(q.handle)}</span><p class="quote">${esc((q.commentaar ? q.commentaar + "\n— " : "") + (q.tekst || ""))}</p><div class="actions"><a class="btn ghost small" href="${esc(q.url)}" target="_blank">Op X</a><button class="btn ghost small" data-xweg="${esc(q.id)}">Verwijderen</button></div></div>`).join("") : `<div class="card"><p class="hint" style="margin:0">Nog geen X-commentaren.</p></div>`}`;
-    document.getElementById("xhaal").onclick = async () => {
+    const {videos} = await api("tt-lijst");
+    const sOpt = SECTIES.map(x => `<option value="${esc(x.id)}">${esc(x.naam)}</option>`).join("");
+    main.innerHTML = `<h1>Video's (TikTok)</h1><p class="hint">Plak de link van een TikTok-video, ook een deellink als vm.tiktok.com. De app haalt titel en voorbeeldafbeelding op. Kies een onderwerp; dan verschijnt de video op de pagina Video's en bij dat onderwerp.</p>
+      <div class="card"><label for="tturl">Link naar de video</label><input id="tturl" placeholder="https://www.tiktok.com/@hetalternatievegeluid/video/…">
+        <div class="actions"><button class="btn" id="tthaal">Ophalen</button></div><div id="ttform"></div><div id="ttmsg"></div></div>
+      <h2>In de app (${videos.length})</h2>
+      ${videos.length ? videos.map(v => `<div class="card" style="display:flex;gap:12px">${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" style="width:64px;height:110px;object-fit:cover;border-radius:6px;flex:none" referrerpolicy="no-referrer">` : ""}<div style="min-width:0"><p class="meta">${esc(v.datum || "")}${v.sectie ? " · " + esc(v.sectie) : ""}</p><p class="quote">${esc(v.titel || "")}</p><div class="actions"><a class="btn ghost small" href="${esc(v.url)}" target="_blank">Op TikTok</a><button class="btn ghost small" data-ttweg="${esc(v.id)}">Verwijderen</button></div></div></div>`).join("") : `<div class="card"><p class="hint" style="margin:0">Nog geen video's.</p></div>`}`;
+    document.getElementById("tthaal").onclick = async () => {
       try {
-        p = await api("x-ophalen", {url: val("xurl")});
-        document.getElementById("xform").innerHTML = `${p.melding ? `<div class="msg fout">${esc(p.melding)}</div>` : ""}
-          <label for="xsoort">Soort</label><select id="xsoort">${Object.entries(XSOORT).map(([k,v]) => `<option value="${k}" ${p.soort===k ? "selected" : ""}>${v}</option>`).join("")}</select>
-          <div class="row"><div><label for="xauteur">Account-naam</label><input id="xauteur" value="${esc(p.auteur)}"></div><div><label for="xhandle">Handle (zonder @)</label><input id="xhandle" value="${esc(p.handle)}"></div></div>
-          <label for="xtekst">Tekst van de post</label><textarea id="xtekst">${esc(p.tekst)}</textarea>
-          <label for="xcomm">Jouw toelichting (bij een repost, optioneel)</label><textarea id="xcomm" style="min-height:60px"></textarea>
-          <div class="row"><div><label for="xsectie">Onderwerp</label><select id="xsectie"><option value="">Geen</option>${sOpt("")}</select></div><div><label for="xdatum">Datum</label><input id="xdatum" value="${esc(p.datum)}"></div></div>
-          <div class="actions"><button class="btn" id="xbewaar">Toevoegen aan de app</button></div>`;
-        document.getElementById("xbewaar").onclick = async () => {
-          try { await api("x-opslaan", {url: p.url, soort: val("xsoort"), auteur: val("xauteur"), handle: val("xhandle"), tekst: val("xtekst"), commentaar: val("xcomm"), sectie: val("xsectie"), datum: val("xdatum")}); toonX(); }
-          catch(e){ melding(document.getElementById("xmsg"), e.message, "fout"); }
+        const v = await api("tt-ophalen", {url: val("tturl")});
+        document.getElementById("ttform").innerHTML = `${v.melding ? `<div class="msg fout">${esc(v.melding)}</div>` : ""}
+          ${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" style="width:90px;border-radius:6px;margin-top:10px" referrerpolicy="no-referrer">` : ""}
+          <label for="tttitel">Titel</label><textarea id="tttitel" style="min-height:70px">${esc(v.titel)}</textarea>
+          <label for="ttoms">Korte toelichting (optioneel)</label><input id="ttoms" maxlength="600">
+          <div class="row"><div><label for="ttsectie">Onderwerp</label><select id="ttsectie"><option value="">Geen</option>${sOpt}</select></div><div><label for="ttdatum">Datum</label><input id="ttdatum" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div>
+          <div class="actions"><button class="btn" id="ttbewaar">Toevoegen aan de app</button></div>`;
+        document.getElementById("ttbewaar").onclick = async () => {
+          try { await api("tt-opslaan", {url: v.url, titel: val("tttitel"), omschrijving: val("ttoms"), auteur: v.auteur, thumbnail: v.thumbnail, sectie: val("ttsectie"), datum: val("ttdatum")}); toonTikTok(); }
+          catch(e){ melding(document.getElementById("ttmsg"), e.message, "fout"); }
         };
-      } catch(e){ melding(document.getElementById("xmsg"), e.message, "fout"); }
+      } catch(e){ melding(document.getElementById("ttmsg"), e.message, "fout"); }
     };
-    main.onclick = async e => { const w = e.target.closest("[data-xweg]"); if(w && confirm("Deze post uit de app halen?")){ await api("x-weg", {id: w.dataset.xweg}); toonX(); } };
+    main.onclick = async e => { const w = e.target.closest("[data-ttweg]"); if(w && confirm("Deze video uit de app halen?")){ await api("tt-weg", {id: w.dataset.ttweg}); toonTikTok(); } };
+  } catch(e){ if(/Wachtwoord/.test(e.message)) toonLogin(e.message); else melding(main, e.message, "fout"); }
+}
+
+/* ---------- conflicten ---------- */
+const CSTAT = {actief:"Actieve oorlog", spanning:"Spanning of broos bestand", bevroren:"Bevroren conflict", vredesproces:"Vredesproces"};
+async function toonConflicten(open){
+  main.innerHTML = `<p class="hint">Laden…</p>`;
+  try {
+    const d = await api("conflicten");
+    const v = d.vloot;
+    main.innerHTML = `<h1>Conflictenkaart</h1><p class="hint">Werk per conflict de actuele stand en de status bij. Begin, achtergrond en verloop staan vast in <code>config/conflicten.json</code>. Het laatste nieuws bij elk conflict komt automatisch uit de nieuwsstroom.</p>
+      ${Object.entries(d.continenten).map(([k, cn]) => `<h2>${esc(cn.naam)}</h2>${d.conflicten.filter(c => c.continent===k).map(c => `<details class="card" ${open===c.id ? "open" : ""} data-cid="${esc(c.id)}"><summary><strong>${esc(c.naam)}</strong> <span class="tag ${c.status==="actief" ? "actief" : ""}">${esc(CSTAT[c.status])}</span> <span class="meta">stand ${esc(c.standDatum || "")}${c.standRedactie ? " · door jou bijgewerkt" : ""}</span></summary>
+        <label>Status</label><select data-f="status">${Object.entries(CSTAT).map(([s, t]) => `<option value="${s}" ${c.status===s ? "selected" : ""}>${t}</option>`).join("")}</select>
+        <label>Actuele stand</label><textarea data-f="stand" style="min-height:110px">${esc(c.stand)}</textarea>
+        <div class="actions"><button class="btn small" data-cbewaar>Opslaan</button><a class="btn ghost small" href="/" target="_blank">Bekijk in app</a></div><div data-uit></div></details>`).join("")}`).join("")}
+      <h2>Marineschepen</h2>
+      <div class="card"><p class="hint">Automatisch uit de USNI Fleet Tracker (Amerikaanse vliegdekschepen en amfibische schepen): <b>${esc(v.auto.bron)}</b>${v.auto.datum ? " (" + esc(v.auto.datum) + ")" : ""}. Elke ochtend bijgewerkt.</p>
+        ${v.auto.schepen.map(s => `<div class="update"><b>${esc(s.naam)}</b> · ${esc(s.regio)}</div>`).join("")}
+        <div class="actions"><button class="btn ghost small" id="vververs">USNI nu ophalen</button></div><div id="vmsg"></div></div>
+      <div class="card"><strong>Zelf toegevoegd</strong><p class="hint">Voor schepen die USNI niet volgt, zoals Chinese, Russische of Europese vliegdekschepen. Vermeld altijd de bron en datum.</p>
+        ${v.handmatig.map(s => `<div class="update"><b>${esc(s.naam)}</b> · ${esc(s.type || "")} · ${esc(s.regio)} · ${esc(s.bron || "")} ${esc(s.datum || "")} <button class="btn ghost small" data-sweg="${esc(s.id)}">Verwijderen</button></div>`).join("") || `<p class="hint">Nog geen.</p>`}
+        <div class="row"><div><label for="snaam">Naam</label><input id="snaam" placeholder="bijv. Shandong"></div><div><label for="stype">Type</label><input id="stype" value="Vliegdekschip"></div></div>
+        <div class="row"><div><label for="smarine">Marine</label><input id="smarine" placeholder="bijv. Chinese marine"></div><div><label for="sregio">Gebied</label><select id="sregio">${d.regio.map(r => `<option>${esc(r)}</option>`).join("")}</select></div></div>
+        <div class="row"><div><label for="sbron">Bron</label><input id="sbron"></div><div><label for="surl">Link</label><input id="surl" placeholder="https://"></div></div>
+        <label for="sdatum">Datum van de melding</label><input id="sdatum" type="date" value="${new Date().toISOString().slice(0,10)}">
+        <div class="actions"><button class="btn" id="stoe">Schip toevoegen</button></div><div id="smsg"></div></div>`;
+    main.onclick = async e => {
+      const bw = e.target.closest("[data-cbewaar]"), sw = e.target.closest("[data-sweg]");
+      try {
+        if(bw){ const c = bw.closest("[data-cid]"); await api("conflict-stand", {id: c.dataset.cid, status: c.querySelector('[data-f="status"]').value, stand: c.querySelector('[data-f="stand"]').value}); melding(c.querySelector("[data-uit]"), "Opgeslagen. Binnen een kwartier zichtbaar in de app."); }
+        if(sw){ await api("schip-weg", {id: sw.dataset.sweg}); toonConflicten(); }
+      } catch(err){ alert(err.message); }
+    };
+    document.getElementById("vververs").onclick = async () => { try { const r = await api("vloot-ververs"); melding(document.getElementById("vmsg"), `${r.schepen.length} schepen ingelezen.`); setTimeout(() => toonConflicten(), 800); } catch(err){ melding(document.getElementById("vmsg"), err.message, "fout"); } };
+    document.getElementById("stoe").onclick = async () => { try { await api("schip-toevoegen", {naam: val("snaam"), type: val("stype"), marine: val("smarine"), regio: val("sregio"), bron: val("sbron"), url: val("surl"), datum: val("sdatum")}); toonConflicten(); } catch(err){ melding(document.getElementById("smsg"), err.message, "fout"); } };
   } catch(e){ if(/Wachtwoord/.test(e.message)) toonLogin(e.message); else melding(main, e.message, "fout"); }
 }
 

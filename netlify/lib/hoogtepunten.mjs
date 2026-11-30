@@ -118,9 +118,9 @@ export async function leesHoogtepunten(opties = {}) {
   const lees = async d => ((await store().get(`dag/${d}`, { type: "json" })) || []).map(i => ({ ...i, dagen: i.dagen?.length ? i.dagen : [d] }));
   const vandaag = dagVan(new Date());
   const binnen = n => dagen.filter(d => d > dagVan(new Date(Date.now() - n * 864e5)) && d <= vandaag);
-  const top = (items, n) => {
+  const top = (items, n, zonderVast = false) => {
     let lijst = groepeer(items).filter(h => !red.verborgen.some(v => lijkt(v.item, h)));
-    const vast = red.vast.map(v => {
+    const vast = (zonderVast ? [] : red.vast).map(v => {
       const live = lijst.find(h => lijkt(v.item, h));
       if (live) lijst = lijst.filter(h => h !== live);
       return { ...(live || v.item), vast: true, vastTot: v.tot };
@@ -132,12 +132,19 @@ export async function leesHoogtepunten(opties = {}) {
   if (dagLijst.length < 2 && dagen.length > 1) { dagLabel = dagen.filter(d => d < vandaag).at(-1) || vandaag; dagLijst = [...dagLijst, ...(await lees(dagLabel))]; }
   const week = (await Promise.all(binnen(7).map(lees))).flat();
   const maand = (await Promise.all(binnen(31).map(lees))).flat();
+  // vorige week: maandag t/m zondag (Amsterdam-tijd)
+  const nuA = new Date(vandaag + "T12:00:00Z"), wd = (nuA.getUTCDay() + 6) % 7;
+  const maandag = new Date(nuA.getTime() - (wd + 7) * 864e5).toISOString().slice(0, 10);
+  const zondag = new Date(nuA.getTime() - (wd + 1) * 864e5).toISOString().slice(0, 10);
+  const vwDagen = dagen.filter(d => d >= maandag && d <= zondag);
+  const vorigeWeek = (await Promise.all(vwDagen.map(lees))).flat();
   const n = opties.ruw ? 15 : null;
   const uit = {
     bijgewerkt: new Date().toISOString(),
     dag: { datum: dagLabel, items: top(dagLijst, n || 5) },
     week: { vanaf: binnen(7)[0] || vandaag, items: top(week, n || 7) },
-    maand: { vanaf: binnen(31)[0] || vandaag, dagen: binnen(31).length, items: top(maand, n || 10) }
+    maand: { vanaf: binnen(31)[0] || vandaag, dagen: binnen(31).length, items: top(maand, n || 10) },
+    vorigeWeek: { vanaf: maandag, tot: zondag, dagen: vwDagen.length, items: top(vorigeWeek, n || 7, true) }
   };
   if (opties.ruw) uit.redactie = red;
   return uit;

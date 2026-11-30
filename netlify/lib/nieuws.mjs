@@ -126,7 +126,7 @@ export function vergelijk(berichten, opties = {}) {
     const centraal = c.leden.slice().sort((a, b) => [...b.t].filter(w => k.has(w)).length - [...a.t].filter(w => k.has(w)).length)[0].b;
     const plekTelling = {}; c.leden.forEach(({ b }) => { if (b.plaats) plekTelling[b.plaats.naam] = (plekTelling[b.plaats.naam] || 0) + 1; });
     const plaats = Object.entries(plekTelling).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-    const berichten = [...perBron.values()].sort((a, b) => b.tijd.localeCompare(a.tijd)).map(b => ({ bron: b.bron, label: b.label, staat: b.staat, kamp: b.kamp || "overig", perspectief: b.perspectief || null, titel: b.titel, url: b.url, tijd: b.tijd }));
+    const berichten = [...perBron.values()].sort((a, b) => b.tijd.localeCompare(a.tijd)).map(b => ({ bron: b.bron, label: b.label, staat: b.staat, kamp: b.kamp || "overig", perspectief: b.perspectief || null, titel: b.titel, url: b.url, tijd: b.tijd, beeld: b.beeld || "" }));
     return { id: centraal.url, kop: centraal.titel, plaats, laatst: berichten[0].tijd, secties: [...new Set(c.leden.flatMap(({ b }) => b.secties))], berichten };
   }).filter(c => c.berichten.length >= 3 || (c.berichten.length >= 2 && new Set(c.berichten.map(b => b.kamp)).size >= 2))
     .sort((a, b) => (b.berichten.length - a.berichten.length) || b.laatst.localeCompare(a.laatst))

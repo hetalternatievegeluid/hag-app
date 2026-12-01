@@ -582,6 +582,33 @@ footer .social a:hover{text-decoration:underline}
   .reader{animation:in .25s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
+
+.promo{margin:22px 0 6px}
+.promokop h2{font-family:var(--serif);font-size:1.45rem;margin:4px 0 12px}
+.promogrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.promogrid{grid-template-columns:repeat(3,1fr)}.pkaart.eerste{grid-column:1 / -1;flex-direction:row}.pkaart.eerste .pbeeld{width:50%;aspect-ratio:auto;min-height:240px}.pkaart.eerste strong{font-size:1.4rem}}
+.pkaart{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);text-decoration:none;border-top:4px solid var(--pk,var(--accent));transition:transform .15s,box-shadow .15s}
+.pkaart:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pk-nieuws{--pk:#C8102E}.pk-analyse{--pk:#1F5F99}.pk-onderzoek{--pk:#2E7D4F}.pk-anderekijk{--pk:#B8860B}
+.pbeeld{position:relative;display:block;aspect-ratio:16/9;background:var(--bar);flex:none}
+.pbeeld img{width:100%;height:100%;object-fit:cover;display:block}
+.plabel{position:absolute;left:10px;top:10px;background:var(--pk,var(--accent));color:#fff;font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.ptekst{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.pmeta{font-size:.76rem;color:var(--muted)}
+.pkaart strong{font-family:var(--serif);font-size:1.12rem;line-height:1.25}
+.pintro{font-size:.9rem;color:var(--muted);line-height:1.45}
+.plees{margin-top:auto;font-size:.85rem;font-weight:700;color:var(--pk,var(--accent))}
+.infokop{display:flex;gap:18px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px;margin:18px 0}
+.infofoto{width:120px;height:150px;object-fit:cover;border-radius:8px;flex:none}
+.infotekst{min-width:0}
+.infotekst h2{font-family:var(--serif);margin:4px 0 8px;font-size:1.3rem}
+.infotekst p{margin:0 0 8px;line-height:1.55}
+.infoalineas{max-height:9.5em;overflow:hidden;position:relative}
+.infoalineas:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3em;background:linear-gradient(transparent,var(--surface))}
+.infoalineas.open{max-height:none}
+.infomeer{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:4px 0}
+.infolinks{font-size:.85rem;color:var(--muted)}
+@media (max-width:520px){.infokop{flex-direction:column}.infofoto{width:100%;height:240px}}
 </style>
 </head>
 <body>
@@ -1718,7 +1745,32 @@ const ICOON = {
   vergelijk:'<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5.5 9h2M5.5 13h2M16.5 9h2M16.5 13h2"/>'
 };
 const ico = k => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICOON[k]}</svg>`;
+let INFO = null;
+async function laadInfo(){ try { INFO = await (await fetch("/api/informatie")).json(); } catch { INFO = {tekst:[]}; } if(state.cat==="start" && !location.hash) renderList(); }
+function promoZone(){
+  const rub = [["nieuws","Nieuwste nieuwsartikel"],["analyse","Nieuwste analyse"],["onderzoek","Nieuwste onderzoek"],["anderekijk","Een Andere Kijk"]];
+  const items = rub.map(([c, kop]) => [kop, sorted.find(a => a.cat===c)]).filter(x => x[1]);
+  if(!items.length) return "";
+  return `<section class="promo"><div class="promokop"><span class="ftag">Van Het Alternatieve Geluid</span><h2>Lees het nieuwste werk</h2></div>
+    <div class="promogrid">${items.map(([kop, a], i) => `<a class="pkaart pk-${esc(a.cat)}${i===0 ? " eerste" : ""}" href="#artikel-${a.id}">
+      <span class="pbeeld">${a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="plabel">${esc(kop)}</span></span>
+      <span class="ptekst"><span class="pmeta">${esc(rubriekShort(a))} · ${fmtShort.format(new Date(a.date))}</span><strong>${esc(a.title)}</strong>
+      ${a.intro ? `<span class="pintro">${esc(a.intro.slice(0, 150))}${a.intro.length>150 ? "…" : ""}</span>` : ""}<span class="plees">Lees het artikel →</span></span></a>`).join("")}</div></section>`;
+}
+function infoKop(){
+  if(!INFO) return "";
+  const t = INFO.tekst || [];
+  const foto = INFO.foto || "https://primary.jwwb.nl/public/r/g/s/temp-clvxqkhkreeymtdiwjzt/img_8316-standard-7ajab3.jpg";
+  const kop = t.find(b => b.soort==="kop")?.tekst || "Wie ben ik?";
+  const rest = t.filter(b => b.tekst !== kop);
+  return `<section class="infokop"><img class="infofoto" src="${esc(foto)}" alt="Ilias Tahiri" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+    <div class="infotekst"><span class="ftag">Over de maker</span><h2>${esc(kop)}</h2>
+      ${rest.length ? `<div class="infoalineas">${rest.map(b => b.soort==="kop" || b.vet ? `<p><strong>${esc(b.tekst)}</strong></p>` : `<p>${esc(b.tekst).replace(/\n/g, "<br>")}</p>`).join("")}</div>
+      <button class="infomeer" type="button" onclick="this.previousElementSibling.classList.toggle('open');this.textContent=this.previousElementSibling.classList.contains('open')?'Minder lezen':'Lees verder'">Lees verder</button>` : `<p>Ilias Tahiri, maker van Het Alternatieve Geluid.</p>`}
+      <p class="infolinks"><a href="#over">Over de werkwijze</a> · <a href="${esc(INFO.bron || "https://www.hetalternatievegeluid.nl/informatie")}" target="_blank" rel="noopener">Op de website</a></p></div></section>`;
+}
 function startView(){
+  if(!INFO) laadInfo();
   if(!AGENDA) laadAgenda();
   if(!KORT) laadKort();
   if(!KORTB) laadKortB();
@@ -1752,12 +1804,11 @@ function startView(){
       </div>
     </section>
     ${actief.length ? `<section class="nu"><h2 class="nukop"><span class="pulse" aria-hidden="true"></span>Nu</h2>${actief.slice(0,2).map(f => `<a class="nuflits" href="#flits-${f.id}"><span class="ftag">Flits${sectieNaam(f.sectie) ? " · " + esc(sectieNaam(f.sectie)) : ""}</span><strong>${esc(f.titel)}</strong>${f.laatste ? `<span>${nTijd(f.laatste.tijd)} · ${esc(f.laatste.tekst.slice(0,110))}${f.laatste.tekst.length>110?"…":""}</span>` : ""}</a>`).join("")}</section>` : ""}
+    ${promoZone()}
     ${uitgelichtStart()}
+    ${infoKop()}
     ${installBalk()}
     <section class="tegels">
-      ${laatste ? `<a class="tegel breed uitgelicht" href="#artikel-${laatste.id}">
-        ${laatste.image ? `<img src="${esc(laatste.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-        <span class="tinhoud"><span class="ftag">Nieuwste ${esc(rubriekShort(laatste))}</span><span class="ttitel groot">${esc(laatste.title)}</span><span class="tuitleg">${esc((laatste.intro || "").slice(0,160))}${(laatste.intro||"").length>160?"…":""}</span></span></a>` : ""}
       ${tegel("alles", "artikelen", "Artikelen", "", "Nieuws, onderzoek, analyse en Een Andere Kijk, met dossiers per onderwerp.")}
       ${tegel("stroom", "stroom", "Nieuwsstroom", vandaag[0] ? `<b>${esc(vandaag[0].bron)}</b> ${esc(vandaag[0].titel.slice(0,80))}${vandaag[0].titel.length>80?"…":""}` : "", "Koppen uit media wereldwijd, met bij elke bron wat voor bron het is.")}
       ${tegel("tech", "tech", "Tech & AI", KORTB?.length ? KORTB.slice().sort((a,b) => Math.abs(b.pct||0) - Math.abs(a.pct||0)).slice(0,2).map(a => `<span class="beursmodus">${esc(a.naam)} ${pctHTML(a.pct)}</span>`).join(" · ") : "", "Big Tech, AI en chips: het nieuws en de koersen van de grote techbedrijven.")}
